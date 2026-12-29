@@ -1,3 +1,15 @@
+/* تحميل بقية ملفات البيانات (بنوك الأسئلة ومخزن الأسئلة) — بديل عن تعديل index.html */
+(function () {
+  if (typeof document === "undefined") return;
+  var me = document.currentScript;
+  if (!me || !me.src) return; /* نسخة الملف الواحد: كل شيء مضمّن بالفعل */
+  var files = ["data-bank-a.js", "data-bank-b.js", "data-items.js"];
+  for (var i = 0; i < files.length; i++) {
+    if (document.querySelector('script[src="' + files[i] + '"]')) continue;
+    document.write('<script src="' + files[i] + '"><\/script>');
+  }
+})();
+
 /* دروس وملخصات — من نصوص الكتب الرسمية، بمصادرها وصفحاتها. */
 window.LESSONS = {
  "arabic1:0:0": {
