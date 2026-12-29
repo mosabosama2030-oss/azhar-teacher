@@ -64,56 +64,157 @@
     { label: "٨:٠٠ – ٩:٠٠ م", minutes: 60 }
   ];
 
+  var KIND = {
+    quran: "memorise", osoul1: "memorise", osoul2: "memorise", culture: "memorise", arabic2: "memorise",
+    fiqh: "understand", arabic1: "understand", science: "understand", math: "understand",
+    english: "understand", social: "understand", computer: "understand", art: "understand", advanced: "understand"
+  };
+  var PASS_LABEL = { "new": "أول مرة", d1: "مراجعة بعد يوم", d3: "مراجعة بعد ٣ أيام", d7: "مراجعة بعد أسبوع" };
+  var PASS_GAP = { d1: 1, d3: 3, d7: 7 };
+
+  function lessonList(sid) {
+    var o = OUTLINE[sid], out = [];
+    if (!o || !o.units) return out;
+    o.units.forEach(function (u, ui) {
+      (u.lessons || []).forEach(function (l, li) {
+        out.push({ key: sid + ":" + ui + ":" + li, title: l.title, page: l.page });
+      });
+    });
+    return out;
+  }
+
+  function pickLesson(sid, day, sim, usedToday) {
+    usedToday = usedToday || {};
+    var ls = lessonList(sid);
+    if (!ls.length) return { title: "مراجعة من الكتاب الرسمي", pass: "new", key: null };
+    var due = null, fresh = null;
+    for (var i = 0; i < ls.length; i++) {
+      if (usedToday[ls[i].key]) continue;
+      var st = sim.lessons[ls[i].key];
+      if (!st) { if (!fresh) fresh = ls[i]; continue; }
+      var gaps = ["d7", "d3", "d1"];
+      for (var g = 0; g < gaps.length; g++) {
+        if (st.passes && st.passes[gaps[g]]) continue;
+        var dueAt = addDays(st.first, PASS_GAP[gaps[g]]);
+        if (day >= dueAt && !due) { due = { l: ls[i], pass: gaps[g] }; }
+        break;
+      }
+    }
+    if (due) return { title: due.l.title, pass: due.pass, key: due.l.key, page: due.l.page };
+    if (fresh) return { title: fresh.title, pass: "new", key: fresh.key, page: fresh.page };
+    return { title: ls[ls.length - 1].title, pass: "d7", key: ls[ls.length - 1].key, page: ls[ls.length - 1].page };
+  }
+
+  function markSim(sim, sid, day, pick) {
+    if (!pick.key) return;
+    var st = sim.lessons[pick.key];
+    if (!st) { sim.lessons[pick.key] = { first: day, passes: {} }; st = sim.lessons[pick.key]; }
+    if (pick.pass !== "new") {
+      st.passes[pick.pass] = day;
+      var order = ["d1", "d3", "d7"], idx = order.indexOf(pick.pass);
+      for (var k = 0; k < idx; k++) if (!st.passes[order[k]]) st.passes[order[k]] = day;
+    }
+  }
+
+  function weakBoost(sid) {
+    var r = state.progress.quizzes && state.progress.quizzes[sid];
+    var base = subj(sid) ? (subj(sid).weight || 4) : 4;
+    if (subj(sid) && subj(sid).weak) base += 1;
+    if (r && r.last != null && QUIZZES[sid]) {
+      var pct = r.last / QUIZZES[sid].questions.length;
+      if (pct < 0.6) base += 2; else if (pct > 0.85) base -= 1;
+    }
+    return Math.max(2, base);
+  }
+
   function buildPlan() {
     var exams = activeExams();
-    var bySubject = {};
-    exams.forEach(function (e) {
-      if (!bySubject[e.subjectId]) bySubject[e.subjectId] = { id: e.subjectId, date: e.date, title: e.title };
-    });
-    var subjects = Object.keys(bySubject).map(function (k) { return bySubject[k]; });
+    var bySub = {};
+    exams.forEach(function (e) { if (!bySub[e.subjectId]) bySub[e.subjectId] = { id: e.subjectId, date: e.date }; });
+    var subs = Object.keys(bySub).map(function (k) { return bySub[k]; });
     var examDates = {}; exams.forEach(function (e) { examDates[e.date] = true; });
 
     var days = [], d = CONFIG.termStart;
     while (d <= CONFIG.lastExam) { days.push(d); d = addDays(d, 1); }
+
+    var sim = { lessons: JSON.parse(JSON.stringify(state.progress.lessons || {})) };
     var capacity = days.reduce(function (n, day) { return n + (examDates[day] ? 1 : SLOT_TIMES.length); }, 0);
-
-    var wsum = subjects.reduce(function (n, s) { var w = subj(s.id); return n + (w ? w.weight : 4); }, 0);
-    var weights = {};
-    subjects.forEach(function (s) {
-      var w = subj(s.id) ? subj(s.id).weight : 4;
-      weights[s.id] = { total: Math.max(2, Math.round(w * capacity / wsum)), done: 0 };
+    var wsum = subs.reduce(function (n, s) { return n + weakBoost(s.id); }, 0);
+    var target = {}, doneCount = {};
+    subs.forEach(function (s) {
+      target[s.id] = Math.max(2, Math.round(weakBoost(s.id) * capacity / wsum));
+      doneCount[s.id] = 0;
     });
-
-    function score(s, day) {
-      var w = subj(s.id) ? subj(s.id).weight : 4;
-      return daysBetween(day, s.date) / w;
-    }
-
+    var lastDay = {};
     var plan = [];
+
     days.forEach(function (day) {
       var isExamDay = !!examDates[day];
-      var out = { date: day, weekday: weekdayOf(day), isExam: isExamDay, slots: [] };
-      if (isExamDay) {
-        var next = subjects.filter(function (s) { return s.date > day; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
-        if (next) out.slots.push({ key: day + "-0", subjectId: next.id, title: shortName(next.id), meta: "٦:٠٠ – ٧:٠٠ م · مراجعة خفيفة بعد الامتحان", minutes: 60 });
-      } else {
-        var used = {};
+      var tomorrow = addDays(day, 1);
+      var locked = subs.filter(function (s) { return s.date === tomorrow; });
+      var out = { date: day, weekday: weekdayOf(day), isExam: isExamDay, slots: [], dropped: [], locked: locked.length > 0 };
+
+      if (locked.length) {
+        var sid = locked[0].id, todayUsed = {};
         for (var i = 0; i < SLOT_TIMES.length; i++) {
-          var cands = subjects.filter(function (s) {
-            return s.date > day && !used[s.id] && weights[s.id].done < weights[s.id].total;
-          }).sort(function (a, b) {
-            var sa = score(a, day), sb = score(b, day);
-            if (Math.abs(sa - sb) > 0.001) return sa - sb;
-            return weights[b.id].done - weights[a.id].done;
+          var pick = pickLesson(sid, day, sim, todayUsed);
+          if (pick.key) todayUsed[pick.key] = 1;
+          markSim(sim, sid, day, pick);
+          out.slots.push({
+            key: day + "-L" + i, subjectId: sid, title: shortName(sid) + " · " + pick.title,
+            meta: SLOT_TIMES[i].label + " · " + PASS_LABEL[pick.pass] + " · امتحانه بكرة", minutes: 60
+          });
+        }
+        lastDay[sid] = day;
+        doneCount[sid] = (doneCount[sid] || 0) + SLOT_TIMES.length;
+        out.dropped = subs.filter(function (s) { return s.date > tomorrow; })
+          .map(function (s) { return shortName(s.id); }).slice(0, 3);
+      } else if (isExamDay) {
+        var nxt = subs.filter(function (s) { return s.date > day; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+        if (nxt) {
+          var pk = pickLesson(nxt.id, day, sim);
+          markSim(sim, nxt.id, day, pk);
+          out.slots.push({
+            key: day + "-E", subjectId: nxt.id, title: shortName(nxt.id) + " · " + pk.title,
+            meta: "٦:٠٠ – ٧:٠٠ م · مراجعة خفيفة بعد الامتحان · " + PASS_LABEL[pk.pass], minutes: 60
+          });
+          lastDay[nxt.id] = day;
+        }
+      } else {
+        var used = {}, kinds = {}, todayUsed = {};
+        for (var j = 0; j < SLOT_TIMES.length; j++) {
+          var cands = subs.filter(function (s) {
+            if (used[s.id] || !(s.date > day)) return false;
+            var gap = daysBetween(day, s.date);
+            if (lastDay[s.id] === addDays(day, -1) && gap > 2) return false;
+            return true;
           });
           if (!cands.length) break;
-          var pick = cands[0];
-          used[pick.id] = true; weights[pick.id].done++;
+          var need = j === 0 ? null : (kinds.memorise ? "understand" : (kinds.understand ? "memorise" : null));
+          var pool = cands;
+          if (need) {
+            var mixed = cands.filter(function (s) { return KIND[s.id] === need; });
+            if (mixed.length) pool = mixed;
+          }
+          pool = pool.filter(function (s) {
+            if (doneCount[s.id] < target[s.id]) return true;
+            return daysBetween(day, s.date) <= 2;
+          });
+          if (!pool.length) break;
+          pool.sort(function (a, b) {
+            var sa = daysBetween(day, a.date) / weakBoost(a.id) - 2 * (doneCount[a.id] / target[a.id]);
+            var sb = daysBetween(day, b.date) / weakBoost(b.id) - 2 * (doneCount[b.id] / target[b.id]);
+            return sa - sb;
+          });
+          var pickS = pool[0];
+          used[pickS.id] = true; kinds[KIND[pickS.id] || "understand"] = true; lastDay[pickS.id] = day;
+          doneCount[pickS.id] = (doneCount[pickS.id] || 0) + 1;
+          var pl = pickLesson(pickS.id, day, sim, todayUsed);
+          if (pl.key) todayUsed[pl.key] = 1;
+          markSim(sim, pickS.id, day, pl);
           out.slots.push({
-            key: day + "-" + i, subjectId: pick.id,
-            title: shortName(pick.id),
-            meta: SLOT_TIMES[i].label + " · " + nextTask(pick.id) + " · الامتحان " + fmtDate(pick.date),
-            minutes: SLOT_TIMES[i].minutes
+            key: day + "-" + j, subjectId: pickS.id, title: shortName(pickS.id) + " · " + pl.title,
+            meta: SLOT_TIMES[j].label + " · " + PASS_LABEL[pl.pass] + " · الامتحان " + fmtDate(pickS.date), minutes: 60
           });
         }
       }
@@ -122,18 +223,10 @@
     return plan;
   }
 
-  function nextTask(id) {
-    var o = OUTLINE[id];
-    if (o && o.units && o.units.length) {
-      for (var i = 0; i < o.units.length; i++) {
-        var ls = o.units[i].lessons || [];
-        for (var j = 0; j < ls.length; j++) {
-          if (LESSONS[id + ":" + i + ":" + j]) return "افتح: " + ls[j].title;
-        }
-      }
-      return "من فهرس الكتاب: " + o.units[0].title;
-    }
-    return "مراجعة من الكتاب الرسمي";
+  function missedCount() {
+    var plan = buildPlan(), t = todayISO(), n = 0;
+    plan.forEach(function (d) { if (d.date < t) d.slots.forEach(function (s) { if (!state.progress.slots[s.key]) n++; }); });
+    return n;
   }
 
   function shortName(id) {
@@ -252,15 +345,21 @@
   function viewPlan() {
     header("plan", "خطة المراجعة");
     var plan = buildPlan(), t = todayISO();
+    var missed = 0;
+    plan.forEach(function (d) { if (d.date < t) d.slots.forEach(function (s) { if (!state.progress.slots[s.key]) missed++; }); });
     var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">' +
       'الخطة مبنية على الجدول: كل مادة بتاخد جلسات مراجعة قبل امتحانها، والأولوية للمادة اللي امتحانها أقرب. ' +
-      'علامة ✔ بتتحفظ على الجهاز وبتفضل موجودة لما تفتح التطبيق تاني.</p></div>';
+      'علامة ✔ بتتحفظ على الجهاز وبتفضل موجودة لما تفتح التطبيق تاني.</p></div>' +
+      (missed ? '<div class="card tight" style="margin-bottom:16px;background:#fdf6e8"><strong>' + missed + ' جلسة فايتة.</strong> ' +
+        '<span class="hint">مش هتتراكم في الآخر: الدرس اللي ما اتذاكرش بيفضل مستحق، فبيتحرك تلقائيًا لأقرب يوم مناسب.</span></div>' : '');
     plan.forEach(function (d) {
       var tag = d.isExam ? '<span class="tag">يوم امتحان</span>' : "";
       h += '<div class="plan-day"><div class="plan-side"><div class="plan-date">' + fmtDate(d.date) + (d.date === t ? " · النهارده" : "") + '</div>' +
         '<div class="plan-weekday">' + d.weekday + '</div>' + tag + '</div><div>';
       if (!d.slots.length) h += '<div class="slot"><div class="s-main"><div class="s-meta">راحة</div></div></div>';
       d.slots.forEach(function (s) { h += slotRow(s); });
+      if (d.locked) h += '<p class="hint" style="margin:6px 0 0">آخر ٢٤ ساعة قبل الامتحان: اليوم كله للمادة دي. ' +
+        (d.dropped && d.dropped.length ? 'اتأجل: ' + d.dropped.join('، ') : '') + '</p>';
       h += '</div></div>';
     });
     view.innerHTML = h;
