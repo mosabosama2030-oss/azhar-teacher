@@ -14,6 +14,7 @@ window.ITEMS = (function () {
         quizId: qid,
         idx: i,
         type: item.type || "mcq",
+        ev: item.ev || null,
         format: item.format || "تعريف",
         text: item.q,
         options: item.options || null,
