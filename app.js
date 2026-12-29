@@ -421,7 +421,8 @@
       (o && o.note ? '<p class="hint" style="margin:0 0 12px">' + esc(o.note) + '</p>' : '');
     h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
       '<button class="primary-btn" data-start="' + id + '" data-mode="practice">تدريب تكيفي</button>' +
-      '<button class="ghost-btn dark" data-start="' + id + '" data-mode="mock">امتحان تجريبي</button></div>';
+      '<button class="ghost-btn dark" data-start="' + id + '" data-mode="mock">امتحان تجريبي</button>' +
+      '<button class="ghost-btn dark" data-start="' + id + '" data-mode="essay">تدريب مقالي</button></div>';
     if (window.EXAMNOTES && EXAMNOTES[id]) {
       h += '<button class="ghost-btn dark" data-route-go="examday:' + id + '" style="margin-top:4px">📋 ملخص ليلة الامتحان</button>';
     }
@@ -613,7 +614,9 @@
     var cfg = engCfg();
     var codes = Object.keys(window.ITEMS || {}).filter(function (c) {
       var it = ITEMS[c];
-      return it.subjectId === sid && it.type !== "essay";
+      if (it.subjectId !== sid) return false;
+      if (mode === "essay") return it.type === "essay";
+      return it.type !== "essay";
     });
     var scored = codes.map(function (c) { return { c: c, s: itemScore(c, ITEMS[c]) }; });
     scored.sort(function (x, y) { return y.s - x.s; });
@@ -646,13 +649,38 @@
     var it = ITEMS[ss.queue[ss.idx]];
     if (!it) { ss.idx = 0; it = ITEMS[ss.queue[0]]; }
     var total = ss.queue.length;
-    header(ss.mode === "mock" ? "quizzes" : "quizzes", (ss.mode === "mock" ? "امتحان تجريبي — " : "تدريب تكيفي — ") + shortName(ss.sid));
+    header("quizzes", (ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid));
     if (ss.done) return viewSessionSummary();
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
-      ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : 'وضع التدريب: التصحيح بعد كل سؤال') +
+      ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : (ss.mode === "essay" ? 'وضع المقالي: كتابة ثم تقييم بالنموذج' : 'وضع التدريب: التصحيح بعد كل سؤال')) +
       (ss.limitSec ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div><div id="qclock" class="clock"></div></div>';
     var answered = ss.answers.length > ss.idx;
     h += '<div class="card"><h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>';
+    if (it.type === "essay") {
+      var ea = ss.answers[ss.idx];
+      h += '<p class="hint" style="margin:0 0 8px">سؤال مقالي · اكتب إجابتك ثم قارنها بالنموذج وقيّم نفسك بنقاط الروبرك.</p>' +
+        '<textarea id="essaybox" rows="7" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,.15);font-family:inherit;font-size:15px" ' +
+        (ea ? 'disabled' : '') + '>' + (ea && ea.written ? esc(ea.written) : '') + '</textarea>';
+      if (!ea) {
+        h += '<div style="margin-top:12px"><button class="primary-btn" data-essayshow="1">أظهر النموذج والتقييم</button></div>';
+      } else {
+        h += '<div class="card tight" style="margin-top:14px;background:#f7f9f7"><strong>النموذج:</strong>' +
+          '<p style="margin:8px 0 0;line-height:1.9">' + esc(it.model || "") + '</p>' +
+          '<p class="hint" style="margin:8px 0 0">' + esc(it.source || "") + ' — ' + esc(it.page) + '</p></div>';
+        h += '<div class="card tight" style="margin-top:10px"><strong>التقييم:</strong>';
+        (it.rubric || []).forEach(function (r, ri) {
+          h += '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)">' +
+            '<input type="checkbox" data-rub="' + ri + '"' + (ea.rub && ea.rub[ri] ? " checked" : "") + '>' +
+            '<span style="flex:1">' + esc(r.point) + '</span><span class="badge muted">' + r.mark + '</span></label>';
+        });
+        h += '<p class="hint" style="margin:10px 0 0">الدرجة: ' + (ea.mark || 0) + ' من ' + (ea.total || 0) + '</p></div>';
+        h += '<div style="margin-top:14px"><button class="primary-btn" data-essaysave="1">حفظ الدرجة والانتقال</button></div>';
+      }
+      h += '</div>';
+      view.innerHTML = h;
+      bind();
+      return;
+    }
     (it.options || []).forEach(function (o, i) {
       var cls = "option";
       if (answered && ss.mode !== "mock") {
@@ -899,6 +927,36 @@
     bind();
     Array.prototype.forEach.call(view.querySelectorAll("[data-start]"), function (b) {
       b.addEventListener("click", function () { startSession(b.getAttribute("data-start"), b.getAttribute("data-mode")); });
+    });
+    var eshow = view.querySelector("[data-essayshow]");
+    if (eshow) eshow.addEventListener("click", function () {
+      var ss = state.session, it = ITEMS[ss.queue[ss.idx]];
+      var txt = (document.getElementById("essaybox") || {}).value || "";
+      var total = (it.rubric || []).reduce(function (n, r) { return n + r.mark; }, 0);
+      ss.times[ss.idx] = Math.round((Date.now() - (ss.qStart || Date.now())) / 1000);
+      ss.answers.push({ i: ss.idx, written: txt, rub: {}, mark: 0, total: total, correct: false });
+      render();
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-rub]"), function (cb) {
+      cb.addEventListener("change", function () {
+        var ss = state.session, a = ss.answers[ss.idx], it = ITEMS[ss.queue[ss.idx]];
+        a.rub = a.rub || {};
+        a.rub[cb.getAttribute("data-rub")] = cb.checked;
+        var mark = 0;
+        (it.rubric || []).forEach(function (r, ri) { if (a.rub[ri]) mark += r.mark; });
+        a.mark = mark;
+        a.correct = a.total ? (mark / a.total) >= 0.5 : false;
+        render();
+      });
+    });
+    var esave = view.querySelector("[data-essaysave]");
+    if (esave) esave.addEventListener("click", function () {
+      var ss = state.session, a = ss.answers[ss.idx], it = ITEMS[ss.queue[ss.idx]];
+      recordAttempt({ code: it.code, subjectId: it.subjectId, chosen: null, correct: a.correct,
+        secs: ss.times[ss.idx], mode: ss.mode, type: "essay", mark: a.mark, total: a.total });
+      ss.idx++; ss.qStart = Date.now();
+      if (ss.idx >= ss.queue.length) ss.done = true;
+      render();
     });
     Array.prototype.forEach.call(view.querySelectorAll("[data-sopt]"), function (b) {
       b.addEventListener("click", function () {
@@ -1241,6 +1299,7 @@
     if (state.route === "how") return viewHow();
     if (state.route.indexOf("practice:") === 0) return startSession(state.route.split(":")[1], "practice");
     if (state.route.indexOf("mock:") === 0) return startSession(state.route.split(":")[1], "mock");
+    if (state.route.indexOf("essay:") === 0) return startSession(state.route.split(":")[1], "essay");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
     if (state.route === "assistant") return viewAssistant();
