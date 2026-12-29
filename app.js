@@ -342,6 +342,27 @@
     });
   }
 
+  function viewExamDay(sid) {
+    var n = window.EXAMNOTES && EXAMNOTES[sid]; if (!n) return viewPlan();
+    var s = subj(sid);
+    header("plan", n.title);
+    var h = '<button class="ghost-btn dark" data-route-go="plan" style="margin-bottom:16px">← رجوع للخطة</button>';
+    h += '<div class="card"><h2 style="margin:0 0 10px;font-size:20px">' + esc(n.title) + '</h2>' +
+      '<p class="hint" style="margin:0">' + esc(n.source) + '</p></div>';
+    h += '<h2 class="section">أهم النقاط</h2><div class="card"><ul style="margin:0;padding-inline-start:20px;line-height:2">';
+    n.summary.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+    h += '</ul></div>';
+    h += '<h2 class="section">أسئلة متوقعة وإجابتها</h2>';
+    n.top.forEach(function (q, i) {
+      h += '<div class="unit" data-unit="x' + i + '"><div class="unit-head"><strong>' + (i + 1) + '. ' + esc(q.q) + '</strong>' +
+        '<span class="badge muted">' + esc(q.page) + '</span></div>' +
+        '<div class="unit-body"><p style="margin:0;line-height:1.9">' + esc(q.a) + '</p></div></div>';
+    });
+    if (s) h += '<button class="ghost-btn dark" data-route-go="subject:' + sid + '" style="margin-top:14px">افتح دروس ' + esc(shortName(sid)) + '</button>';
+    view.innerHTML = h;
+    bind();
+  }
+
   function viewPlan() {
     header("plan", "خطة المراجعة");
     var plan = buildPlan(), t = todayISO();
@@ -360,6 +381,10 @@
       d.slots.forEach(function (s) { h += slotRow(s); });
       if (d.locked) h += '<p class="hint" style="margin:6px 0 0">آخر ٢٤ ساعة قبل الامتحان: اليوم كله للمادة دي. ' +
         (d.dropped && d.dropped.length ? 'اتأجل: ' + d.dropped.join('، ') : '') + '</p>';
+      if (d.locked && d.slots.length && window.EXAMNOTES && EXAMNOTES[d.slots[0].subjectId]) {
+        h += '<button class="ghost-btn dark" data-route-go="examday:' + d.slots[0].subjectId + '" style="margin-top:10px">' +
+          '📋 ملخص ليلة الامتحان — ' + esc(shortName(d.slots[0].subjectId)) + '</button>';
+      }
       h += '</div></div>';
     });
     view.innerHTML = h;
@@ -389,7 +414,11 @@
     var o = OUTLINE[id];
     var h = '<button class="ghost-btn dark" data-route-go="subjects" style="margin-bottom:16px">← رجوع للمواد</button>';
     h += '<div class="card"><h2 style="margin:0 0 8px;font-size:20px">' + esc(s.name) + '</h2>' +
-      '<p class="hint" style="margin:0 0 12px">' + (o && o.verified ? "المنهج من الكتاب الرسمي نفسه." : "لم يُستخرج المنهج بعد من الكتاب الرسمي — معروض كغير متحقق.") + '</p>';
+      '<p class="hint" style="margin:0 0 12px">' + (o && o.verified ? "المنهج من الكتاب الرسمي نفسه." : "لم يُستخرج المنهج بعد من الكتاب الرسمي — معروض كغير متحقق.") + '</p>' +
+      (o && o.note ? '<p class="hint" style="margin:0 0 12px">' + esc(o.note) + '</p>' : '');
+    if (window.EXAMNOTES && EXAMNOTES[id]) {
+      h += '<button class="ghost-btn dark" data-route-go="examday:' + id + '" style="margin-top:4px">📋 ملخص ليلة الامتحان</button>';
+    }
     if (s.books.length) {
       h += '<div class="hint">المرجع الرسمي: ';
       s.books.filter(function (b) { return !b.madhhab || b.madhhab === state.settings.madhhab; }).forEach(function (b) {
@@ -788,6 +817,7 @@
     if (state.route === "home") return viewHome();
     if (state.route === "schedule") return viewSchedule();
     if (state.route === "plan") return viewPlan();
+    if (state.route.indexOf("examday:") === 0) return viewExamDay(state.route.split(":")[1]);
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
     if (state.route === "assistant") return viewAssistant();
