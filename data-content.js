@@ -165,10 +165,49 @@ window.OUTLINE = {
     ]
   },
   english: {
+    termScope: "term1",
+    book: "English for Preparatory 3 — SB 3 (مقرر اللغة الأجنبية)",
+    verified: true,
+    note: "مقرر الترم الأول من خطة توزيع المنهج الرسمية لقطاع المعاهد الأزهرية: الوحدات ١–٦ مع المراجعتين الأولى والثانية، ثم امتحان الفصل الأول في يناير.",
+    units: [
+      { title:"Term 1 — September/October", page:null, lessons:[
+        { title:"Unit 1", page:null },
+        { title:"Unit 2", page:null }
+      ]},
+      { title:"Term 1 — November", page:null, lessons:[
+        { title:"Unit 3", page:null },
+        { title:"Revision 1", page:null },
+        { title:"Unit 4", page:null }
+      ]},
+      { title:"Term 1 — December", page:null, lessons:[
+        { title:"Unit 5", page:null },
+        { title:"Unit 6", page:null }
+      ]},
+      { title:"Term 1 — January", page:null, lessons:[
+        { title:"Revision 2", page:null },
+        { title:"First Term Exam", page:null }
+      ]}
+    ]
+  },
+  culture: {
     termScope: "year",
-    book: "Rays of Wisdom — Prep.3",
-    verified: false,
-    note: "فهرس كتاب الطالب لم يُستخرج بعد.",
-    units: []
+    book: "الثقافة الإسلامية — الصف الثالث الإعدادي",
+    verified: true,
+    note: "فهرس الكتاب الرسمي. الكتاب للعام كله، ومقرر الترم الأول منه لم يُثبت بعد.",
+    units: [
+      { title:"طليعة الكتاب", page:5, lessons:[] },
+      { title:"الموضوع الأول: سماحة الإسلام في معاملة أهل الأديان الأخرى", page:9, lessons:[] },
+      { title:"الموضوع الثاني: التطرف والإرهاب", page:37, lessons:[] },
+      { title:"الموضوع الثالث: المذهب الأشعري", page:43, lessons:[] },
+      { title:"الموضوع الرابع: حوارات أخلاقية", page:50, lessons:[
+        { title:"الحوار الأول: حوار طالب ومعلمه", page:50 },
+        { title:"الحوار الثاني: الحياء والعفة", page:54 },
+        { title:"الحوار الثالث: الأمانة", page:63 },
+        { title:"الحوار الرابع: الرحمة", page:68 },
+        { title:"الحوار الخامس: العدل والظلم", page:76 },
+        { title:"الحوار السادس: الحلم", page:82 },
+        { title:"الحوار السابع: إسبال الثوب وإعفاء اللحية", page:87 }
+      ]}
+    ]
   }
 };
