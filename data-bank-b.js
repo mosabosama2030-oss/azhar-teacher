@@ -842,6 +842,136 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
       "mark": 3
      }
     ]
+   },
+   {
+    "q": "ما تعريف الخوارزمية؟",
+    "options": [
+     "مجموعة من الخطوات المرتبة ترتيبًا منطقيًا لحل مشكلة معينة",
+     "لغة برمجة حديثة",
+     "جهاز حاسوب سريع",
+     "نوع من الذكاء الاصطناعي"
+    ],
+    "answer": 0,
+    "page": "ص ١٩",
+    "explain": "«الخوارزمية: هي مجموعة من الخطوات المرتبة ترتيبًا منطقيًا لحل مشكلة معينة».",
+    "ev": "text"
+   },
+   {
+    "q": "في خريطة التدفق، الشكل البيضاوي يُستخدم لـ:",
+    "options": [
+     "البداية والنهاية",
+     "العمليات الحسابية",
+     "الإدخال والإخراج",
+     "اتخاذ القرار"
+    ],
+    "answer": 0,
+    "page": "ص ١٩",
+    "explain": "«الشكل البيضاوي: للبداية والنهاية».",
+    "ev": "text"
+   },
+   {
+    "q": "في خريطة التدفق، المستطيل يُستخدم لـ:",
+    "options": [
+     "العمليات الحسابية أو الخطوات الثابتة",
+     "البداية والنهاية",
+     "اتخاذ القرار",
+     "الإدخال والإخراج"
+    ],
+    "answer": 0,
+    "page": "ص ١٩",
+    "explain": "«المستطيل: للعمليات الحسابية أو الخطوات الثابتة».",
+    "ev": "text"
+   },
+   {
+    "q": "في خريطة التدفق، متوازي الأضلاع يُستخدم لـ:",
+    "options": [
+     "الإدخال والإخراج",
+     "البداية والنهاية",
+     "العمليات الحسابية",
+     "القرار"
+    ],
+    "answer": 0,
+    "page": "ص ١٩",
+    "explain": "«المتوازي أضلاع: للإدخال والإخراج».",
+    "ev": "text"
+   },
+   {
+    "q": "في خريطة التدفق، المعين يُستخدم لـ:",
+    "options": [
+     "اتخاذ القرار (الشرط)",
+     "الإدخال والإخراج",
+     "العمليات الحسابية",
+     "النهاية"
+    ],
+    "answer": 0,
+    "page": "ص ١٩",
+    "explain": "«المعين: لاتخاذ القرار (الشرط)».",
+    "ev": "text"
+   },
+   {
+    "q": "الخوارزميات التسلسلية (Sequential) هي التي:",
+    "options": [
+     "تنفذ خطوة بعد خطوة بترتيب ثابت وتعتمد كل خطوة على ما قبلها",
+     "تعتمد على شرط If",
+     "تتكرر عددًا معروفًا من المرات",
+     "تعمل بالذكاء الاصطناعي"
+    ],
+    "answer": 0,
+    "page": "ص ٢٠",
+    "explain": "«تنفذ خطوة بعد خطوة بترتيب ثابت، حيث تعتمد كل خطوة على التي قبلها».",
+    "ev": "text"
+   },
+   {
+    "q": "الخوارزميات الشرطية (Conditional) تعتمد على:",
+    "options": [
+     "شرط جملة If",
+     "ترتيب ثابت بلا شروط",
+     "التكرار حتى نهاية القائمة",
+     "الشبكات العصبية"
+    ],
+    "answer": 0,
+    "page": "ص ٢٠",
+    "explain": "«تعتمد على شرط جملة (If)».",
+    "ev": "text"
+   },
+   {
+    "q": "خوارزمية معرفة هل الرقم زوجي أم فردي تبدأ بـ:",
+    "options": [
+     "أدخل الرقم، ثم إذا كان يقبل القسمة على ٢ فهو زوجي وإلا فهو فردي",
+     "اطبع الرقم مباشرة",
+     "اقسم الرقم على ٣",
+     "احسب مجموع الأرقام"
+    ],
+    "answer": 0,
+    "page": "ص ١٩",
+    "explain": "مثال الكتاب: «1. أدخل الرقم 2. إذا كان يقبل القسمة على 2 ← زوجي 3. غير ذلك ← فردي».",
+    "ev": "text"
+   },
+   {
+    "q": "لغة البرمجة التي يُكتب بها في هذا الدرس خوارزميات بسيطة هي:",
+    "options": [
+     "Python",
+     "Java",
+     "C++",
+     "Visual Basic"
+    ],
+    "answer": 0,
+    "page": "ص ١٨",
+    "explain": "من أهداف الدرس: «يكتب خوارزميات بسيطة بلغة Python».",
+    "ev": "text"
+   },
+   {
+    "q": "مثال الكتاب على الخوارزمية التسلسلية هو:",
+    "options": [
+     "إدخال الاسم ثم طباعته مسبوقًا بكلمة Hello",
+     "معرفة هل الرقم موجب أم سالب",
+     "حساب متوسط الدرجات",
+     "ترتيب قائمة أسماء"
+    ],
+    "answer": 0,
+    "page": "ص ٢٠",
+    "explain": "«مثال: ادخل الاسم ثم اطبع الاسم مسبوق بكلمة Hello».",
+    "ev": "text"
    }
   ],
   "evidence": "text"
@@ -1218,6 +1348,162 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "answer": 0,
     "page": "p. 17",
     "explain": "الاقتباس المعروض للمناقشة في نهاية الفصل، ومعناه أن سلوك الأطفال نتاج تربيتهم — وهو ما يمهّد لتغيّر ماري."
+   },
+   {
+    "q": "What was changing on the moor in spring?",
+    "options": [
+     "The air softened and the brown earth began to turn green",
+     "The snow was falling heavily",
+     "The river had dried up",
+     "The garden was covered in flowers"
+    ],
+    "answer": 0,
+    "page": "p. 26",
+    "explain": "«Spring was changing the moor… the brown earth was beginning to blush green».",
+    "ev": "text"
+   },
+   {
+    "q": "What did Mary carry with her to the garden?",
+    "options": [
+     "Her bundle of seeds and trowel, and the key",
+     "A basket of food",
+     "A lantern and a map",
+     "A spade and a bucket"
+    ],
+    "answer": 0,
+    "page": "p. 26",
+    "explain": "«She carried her bundle of seeds and trowel, and she always checked that the key was safe in her pocket».",
+    "ev": "text"
+   },
+   {
+    "q": "Why did Mary want to meet Dickon?",
+    "options": [
+     "She needed someone who understood how to tend plants",
+     "She wanted him to fix the door",
+     "She was lonely and wanted a friend of her own age",
+     "Martha told her to give him a message"
+    ],
+    "answer": 0,
+    "page": "p. 26",
+    "explain": "«She needed someone who understood the language of growing things. She needed Dickon».",
+    "ev": "text"
+   },
+   {
+    "q": "How old is Dickon?",
+    "options": [
+     "Twelve",
+     "Ten",
+     "Fourteen",
+     "Sixteen"
+    ],
+    "answer": 0,
+    "page": "p. 27",
+    "explain": "«Dickon Sowerby was twelve, with a broad, weather-worn face and kind brown eyes».",
+    "ev": "text"
+   },
+   {
+    "q": "Which animals walked with Dickon when Mary first met him?",
+    "options": [
+     "A fox, a crow and a lamb",
+     "A dog and two horses",
+     "A cat and a rabbit",
+     "A goat and a duck"
+    ],
+    "answer": 0,
+    "page": "p. 27",
+    "explain": "«He was walking with a small fox trotting beside him… a crow perched calmly on his shoulder, and a small skipping lamb following behind».",
+    "ev": "text"
+   },
+   {
+    "q": "What did Dickon say when Mary asked if the fox was his?",
+    "options": [
+     "That the fox was his own self, but they were friendly",
+     "That he had bought the fox",
+     "That the fox belonged to Martha",
+     "That the fox was lost"
+    ],
+    "answer": 0,
+    "page": "p. 27",
+    "explain": "«Nay, he's not mine. He's his own self. But we're friendly, he and I».",
+    "ev": "text"
+   },
+   {
+    "q": "How does Dickon treat animals?",
+    "options": [
+     "He never scares them and talks to them like friends",
+     "He keeps them in cages",
+     "He trains them with food only",
+     "He ignores them"
+    ],
+    "answer": 0,
+    "page": "p. 28",
+    "explain": "«I never scare 'em. I talk to 'em like friends. Most creatures understand if you speak gentle-like».",
+    "ev": "text"
+   },
+   {
+    "q": "What secret did Mary tell Dickon?",
+    "options": [
+     "The secret garden",
+     "The key to the house",
+     "Her life in India",
+     "Mr. Craven's letters"
+    ],
+    "answer": 0,
+    "page": "p. 28",
+    "explain": "«I found a garden… A secret one. No one knows it's there. I've been working in it».",
+    "ev": "text"
+   },
+   {
+    "q": "What did Dickon say when he first saw the garden?",
+    "options": [
+     "That it was grand, wild but not dead",
+     "That it was too small to fix",
+     "That it belonged to someone else",
+     "That they should tell Mr. Craven"
+    ],
+    "answer": 0,
+    "page": "p. 29",
+    "explain": "«It's grand… It's wild, but not dead. Not at all. The roots are holdin' on».",
+    "ev": "text"
+   },
+   {
+    "q": "Which plants did Dickon name in the garden?",
+    "options": [
+     "Crocus, narcissus and heliotrope",
+     "Roses, lilies and tulips",
+     "Palms, ferns and cactus",
+     "Wheat, barley and oats"
+    ],
+    "answer": 0,
+    "page": "p. 29",
+    "explain": "«Dickon pointed out plants by name: crocus, narcissus, heliotrope».",
+    "ev": "text"
+   },
+   {
+    "q": "When did Dickon say they would have blooms?",
+    "options": [
+     "By May, if the sun stayed kind",
+     "By next winter",
+     "In two weeks",
+     "After a year"
+    ],
+    "answer": 0,
+    "page": "p. 29",
+    "explain": "«We'll have blooms by May if the sun stays kind».",
+    "ev": "text"
+   },
+   {
+    "q": "What made Mary happiest while working with Dickon?",
+    "options": [
+     "The work itself and the company of someone who understood it",
+     "The money she would earn",
+     "The praise from Mrs. Medlock",
+     "The idea of leaving the manor"
+    ],
+    "answer": 0,
+    "page": "p. 29",
+    "explain": "«She didn't know what felt better—the work itself, or the company of someone who understood it so completely».",
+    "ev": "text"
    }
   ],
   "evidence": "text"
