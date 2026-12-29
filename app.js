@@ -6,7 +6,8 @@
   var state = {
     route: "home",
     settings: { track: "model", madhhab: "shafii", oralQuran: "", oralArabic: "" },
-    progress: { slots: {}, quizzes: {}, opened: {} }
+    progress: { slots: {}, quizzes: {}, opened: {} },
+    log: []
   };
 
   function load() {
@@ -16,11 +17,12 @@
         var d = JSON.parse(raw);
         if (d.settings) state.settings = Object.assign(state.settings, d.settings);
         if (d.progress) state.progress = Object.assign(state.progress, d.progress);
+        if (d.log) state.log = d.log;
       }
     } catch (e) {}
   }
   function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ settings: state.settings, progress: state.progress })); } catch (e) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ settings: state.settings, progress: state.progress, log: state.log })); } catch (e) {}
   }
 
   /* ---------- helpers ---------- */
@@ -566,6 +568,77 @@
     startQuizClock(st, mins, q.questions.length);
   }
 
+  function recordAttempt(rec) {
+    rec.at = new Date().toISOString();
+    state.log = state.log || [];
+    state.log.push(rec);
+    if (state.log.length > 5000) state.log = state.log.slice(-5000);
+    save();
+  }
+
+  function logStats() {
+    var bySub = {}, total = 0, right = 0;
+    (state.log || []).forEach(function (r) {
+      total++; if (r.correct) right++;
+      var s = bySub[r.subjectId] || (bySub[r.subjectId] = { n: 0, ok: 0, secs: 0 });
+      s.n++; if (r.correct) s.ok++; s.secs += (r.secs || 0);
+    });
+    return { total: total, right: right, bySub: bySub };
+  }
+
+  function exportLog() {
+    var payload = { exportedAt: new Date().toISOString(), settings: state.settings, progress: state.progress, log: state.log || [] };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "azhar-log-" + todayISO() + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function viewLog() {
+    header("log", "السجل والتحليلات");
+    var st = logStats(), rows = (state.log || []).slice().reverse();
+    var sortKey = state.logSort || "recent";
+    if (sortKey === "subject") rows.sort(function (a, b) { return a.subjectId < b.subjectId ? -1 : 1; });
+    if (sortKey === "wrong") rows.sort(function (a, b) { return (a.correct ? 1 : 0) - (b.correct ? 1 : 0); });
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل إجابة تُسجَّل بكود السؤال ومصدره والزمن والنتيجة. السجل محفوظ على الجهاز، ويُصدَّر ملفًا في أي وقت.</p></div>';
+    h += '<div class="grid two"><div class="card"><div class="stat"><span class="v">' + st.total + '</span><span class="k">إجابة مسجلة</span></div></div>' +
+      '<div class="card"><div class="stat"><span class="v">' + (st.total ? Math.round(st.right / st.total * 100) : 0) + '%</span><span class="k">دقة كلية</span></div></div></div>';
+    h += '<h2 class="section">بالمادة</h2><div class="card"><table class="tbl"><thead><tr><th>المادة</th><th>محاولات</th><th>صحيحة</th><th>دقة</th><th>متوسط الزمن</th></tr></thead><tbody>';
+    Object.keys(st.bySub).forEach(function (sid) {
+      var s = st.bySub[sid];
+      h += '<tr><td>' + esc(shortName(sid)) + '</td><td>' + s.n + '</td><td>' + s.ok + '</td><td>' + Math.round(s.ok / s.n * 100) + '%</td><td>' + mmss(s.secs / s.n) + '</td></tr>';
+    });
+    if (!Object.keys(st.bySub).length) h += '<tr><td colspan="5" class="hint">لا يوجد سجل بعد.</td></tr>';
+    h += '</tbody></table></div>';
+    h += '<h2 class="section">آخر الإجابات</h2>' +
+      '<div class="card tight" style="margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
+      '<button class="ghost-btn dark" data-logsort="recent">الأحدث</button>' +
+      '<button class="ghost-btn dark" data-logsort="subject">بالمادة</button>' +
+      '<button class="ghost-btn dark" data-logsort="wrong">الأخطاء أولًا</button>' +
+      '<button class="primary-btn" data-logexport="1">تصدير السجل</button></div>';
+    h += '<div class="card"><table class="tbl"><thead><tr><th>التاريخ</th><th>المادة</th><th>السؤال</th><th>النتيجة</th><th>الزمن</th><th>المصدر</th></tr></thead><tbody>';
+    rows.slice(0, 40).forEach(function (r) {
+      var it = (window.ITEMS || {})[r.code];
+      var when = r.at ? new Date(r.at) : null;
+      var ds = when ? (when.getDate() + "/" + (when.getMonth() + 1) + " " + (when.getHours() < 10 ? "0" : "") + when.getHours() + ":" + (when.getMinutes() < 10 ? "0" : "") + when.getMinutes()) : "";
+      h += '<tr><td class="hint">' + ds + '</td><td>' + esc(shortName(r.subjectId)) + '</td>' +
+        '<td>' + esc(it ? it.text.slice(0, 60) : r.code) + '</td>' +
+        '<td>' + (r.correct ? "✔" : "✘") + '</td><td>' + mmss(r.secs || 0) + '</td>' +
+        '<td class="hint">' + esc(it ? (it.source + " — " + it.page) : "") + '</td></tr>';
+    });
+    if (!rows.length) h += '<tr><td colspan="6" class="hint">لا يوجد سجل بعد. ابدأ اختبارًا ليظهر هنا.</td></tr>';
+    h += '</tbody></table></div>';
+    view.innerHTML = h;
+    bind();
+    Array.prototype.forEach.call(view.querySelectorAll("[data-logsort]"), function (b) {
+      b.addEventListener("click", function () { state.logSort = b.getAttribute("data-logsort"); render(); });
+    });
+    var ex = view.querySelector("[data-logexport]");
+    if (ex) ex.addEventListener("click", exportLog);
+  }
+
   function viewProgress() {
     header("progress", "التقدم");
     var plan = buildPlan(), total = 0, done = 0, per = {};
@@ -836,6 +909,11 @@
         state.quiz.answers.push({ picked: i, correct: i === qq.answer });
         state.quiz.times = state.quiz.times || [];
         state.quiz.times[state.quiz.idx] = Math.round((Date.now() - (state.quiz.qStart || Date.now())) / 1000);
+        recordAttempt({
+          code: (window.itemCode ? itemCode(state.quiz.id, state.quiz.idx) : state.quiz.id + ":q" + (state.quiz.idx + 1)),
+          subjectId: q.subjectId, chosen: i, correct: i === qq.answer,
+          secs: state.quiz.times[state.quiz.idx], mode: "practice"
+        });
         render();
       });
     });
@@ -867,6 +945,7 @@
     if (state.route === "schedule") return viewSchedule();
     if (state.route === "plan") return viewPlan();
     if (state.route.indexOf("examday:") === 0) return viewExamDay(state.route.split(":")[1]);
+    if (state.route === "log") return viewLog();
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
     if (state.route === "assistant") return viewAssistant();
