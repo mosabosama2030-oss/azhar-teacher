@@ -5,7 +5,7 @@
   var STORE_KEY = "azhar-teacher-v1";
   var state = {
     route: "home",
-    settings: { track: "model", madhhab: "shafii" },
+    settings: { track: "model", madhhab: "shafii", oralQuran: "", oralArabic: "" },
     progress: { slots: {}, quizzes: {}, opened: {} }
   };
 
@@ -59,8 +59,8 @@
 
   /* ---------- plan generation ---------- */
   var SLOT_TIMES = [
-    { label: "٤:٠٠ – ٥:٣٠ م", minutes: 90 },
-    { label: "٦:٠٠ – ٧:٣٠ م", minutes: 90 },
+    { label: "٤:٠٠ – ٥:٠٠ م", minutes: 60 },
+    { label: "٦:٠٠ – ٧:٠٠ م", minutes: 60 },
     { label: "٨:٠٠ – ٩:٠٠ م", minutes: 60 }
   ];
 
@@ -71,44 +71,71 @@
       if (!bySubject[e.subjectId]) bySubject[e.subjectId] = { id: e.subjectId, date: e.date, title: e.title };
     });
     var subjects = Object.keys(bySubject).map(function (k) { return bySubject[k]; });
+    var examDates = {}; exams.forEach(function (e) { examDates[e.date] = true; });
+
+    var days = [], d = CONFIG.termStart;
+    while (d <= CONFIG.lastExam) { days.push(d); d = addDays(d, 1); }
+    var capacity = days.reduce(function (n, day) { return n + (examDates[day] ? 1 : SLOT_TIMES.length); }, 0);
+
+    var wsum = subjects.reduce(function (n, s) { var w = subj(s.id); return n + (w ? w.weight : 4); }, 0);
     var weights = {};
     subjects.forEach(function (s) {
       var w = subj(s.id) ? subj(s.id).weight : 4;
-      weights[s.id] = { total: Math.max(2, Math.round(w * 1.2)), done: 0 };
+      weights[s.id] = { total: Math.max(2, Math.round(w * capacity / wsum)), done: 0 };
     });
-    var examDates = {}; exams.forEach(function (e) { examDates[e.date] = true; });
-    var plan = [], d = CONFIG.termStart;
-    while (d <= CONFIG.lastExam) {
-      var isExamDay = !!examDates[d];
-      var day = { date: d, weekday: weekdayOf(d), isExam: isExamDay, slots: [] };
+
+    function score(s, day) {
+      var w = subj(s.id) ? subj(s.id).weight : 4;
+      return daysBetween(day, s.date) / w;
+    }
+
+    var plan = [];
+    days.forEach(function (day) {
+      var isExamDay = !!examDates[day];
+      var out = { date: day, weekday: weekdayOf(day), isExam: isExamDay, slots: [] };
       if (isExamDay) {
-        var next = subjects.filter(function (s) { return s.date > d; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
-        if (next) day.slots.push({ key: d + "-0", subjectId: next.id, title: "بعد الامتحان: مراجعة " + shortName(next.id), meta: "٦:٠٠ – ٧:٣٠ م · مراجعة خفيفة", minutes: 60 });
+        var next = subjects.filter(function (s) { return s.date > day; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+        if (next) out.slots.push({ key: day + "-0", subjectId: next.id, title: shortName(next.id), meta: "٦:٠٠ – ٧:٠٠ م · مراجعة خفيفة بعد الامتحان", minutes: 60 });
       } else {
         var used = {};
         for (var i = 0; i < SLOT_TIMES.length; i++) {
           var cands = subjects.filter(function (s) {
-            return s.date > d && !used[s.id] && weights[s.id].done < weights[s.id].total;
+            return s.date > day && !used[s.id] && weights[s.id].done < weights[s.id].total;
           }).sort(function (a, b) {
-            if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+            var sa = score(a, day), sb = score(b, day);
+            if (Math.abs(sa - sb) > 0.001) return sa - sb;
             return weights[b.id].done - weights[a.id].done;
           });
           if (!cands.length) break;
           var pick = cands[0];
           used[pick.id] = true; weights[pick.id].done++;
-          day.slots.push({
-            key: d + "-" + i, subjectId: pick.id,
+          out.slots.push({
+            key: day + "-" + i, subjectId: pick.id,
             title: shortName(pick.id),
-            meta: SLOT_TIMES[i].label + " · امتحانه " + fmtDate(pick.date) + " (" + daysBetween(d, pick.date) + " يوم)",
+            meta: SLOT_TIMES[i].label + " · " + nextTask(pick.id) + " · الامتحان " + fmtDate(pick.date),
             minutes: SLOT_TIMES[i].minutes
           });
         }
       }
-      plan.push(day);
-      d = addDays(d, 1);
-    }
+      plan.push(out);
+    });
     return plan;
   }
+
+  function nextTask(id) {
+    var o = OUTLINE[id];
+    if (o && o.units && o.units.length) {
+      for (var i = 0; i < o.units.length; i++) {
+        var ls = o.units[i].lessons || [];
+        for (var j = 0; j < ls.length; j++) {
+          if (LESSONS[id + ":" + i + ":" + j]) return "افتح: " + ls[j].title;
+        }
+      }
+      return "من فهرس الكتاب: " + o.units[0].title;
+    }
+    return "مراجعة من الكتاب الرسمي";
+  }
+
   function shortName(id) {
     var s = subj(id);
     if (!s) return id;
@@ -205,8 +232,21 @@
     h += '<div class="card" style="margin-top:18px"><h3 style="margin:0 0 10px;font-size:15px">ملاحظات</h3><ul class="hint" style="margin:0;padding-inline-start:18px">';
     CONFIG.notes.forEach(function (n) { h += "<li>" + esc(n) + "</li>"; });
     h += '</ul></div>';
+    h += '<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px;font-size:15px">الامتحانات الشفهية</h3>' +
+      '<p class="hint" style="margin:0 0 12px">موعد الشفهي في القرآن والمطالعة بيحدده المعهد. سجّله هنا لما يعلنوه، وهيظهر في الجدول والخطة.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">' +
+      '<label class="field" style="margin:0"><span>القرآن والتجويد (شفهي)</span><input type="date" id="oral-quran" value="' + esc(state.settings.oralQuran || "") + '"></label>' +
+      '<label class="field" style="margin:0"><span>المطالعة والنصوص (شفهي)</span><input type="date" id="oral-arabic" value="' + esc(state.settings.oralArabic || "") + '"></label>' +
+      '<button class="primary-btn" id="oral-save">حفظ</button></div></div>';
     view.innerHTML = h;
     bind();
+    var os = document.getElementById("oral-save");
+    if (os) os.addEventListener("click", function () {
+      state.settings.oralQuran = document.getElementById("oral-quran").value;
+      state.settings.oralArabic = document.getElementById("oral-arabic").value;
+      save();
+      os.textContent = "تم الحفظ";
+    });
   }
 
   function viewPlan() {
