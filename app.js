@@ -422,6 +422,148 @@
     bind();
   }
 
+
+  /* ---------- المساعد: بحث في مادة التطبيق فقط ---------- */
+  function normAr(t) {
+    return String(t == null ? "" : t)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .toLowerCase();
+  }
+  function stem(w) {
+    var pre = ["وال", "بال", "كال", "فال", "لل", "ال", "و", "ف", "ب", "ك", "ل"];
+    for (var i = 0; i < pre.length; i++) {
+      var p = pre[i];
+      if (w.length - p.length >= 3 && w.indexOf(p) === 0) { w = w.slice(p.length); break; }
+    }
+    return w;
+  }
+  function toks(t) {
+    return normAr(t).split(/\s+/)
+      .filter(function (w) { return w.length > 1; })
+      .map(stem);
+  }
+
+  var IDX = null;
+  function buildIndex() {
+    var docs = [];
+    Object.keys(LESSONS).forEach(function (k) {
+      var L = LESSONS[k], sid = k.split(":")[0];
+      L.summary.forEach(function (par, i) {
+        docs.push({ kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages, text: par, idx: i, source: L.source });
+      });
+      (L.keyPoints || []).forEach(function (kp) {
+        docs.push({ kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages, text: kp, idx: 99, source: L.source });
+      });
+    });
+    Object.keys(OUTLINE).forEach(function (sid) {
+      var o = OUTLINE[sid];
+      (o.units || []).forEach(function (u, ui) {
+        docs.push({ kind: "outline", sid: sid, title: u.title, page: u.page ? "ص " + u.page : "", text: u.title, unit: ui });
+        (u.lessons || []).forEach(function (l, li) {
+          docs.push({ kind: "outline", sid: sid, title: l.title, page: "ص " + l.page, text: l.title, unit: ui, lesson: li, key: sid + ":" + ui + ":" + li });
+        });
+      });
+    });
+    Object.keys(QUIZZES).forEach(function (qid) {
+      QUIZZES[qid].questions.forEach(function (q) {
+        docs.push({ kind: "quiz", sid: qid, title: q.q, page: q.page, text: q.q + " " + q.options.join(" "), answer: q.options[q.answer], explain: q.explain, qref: q.q });
+      });
+    });
+    var df = {}, totalLen = 0;
+    docs.forEach(function (d) {
+      var seen = {}, ts = toks(d.text);
+      d.len = ts.length; totalLen += d.len;
+      ts.forEach(function (t) { if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; } });
+      d.tf = {};
+      ts.forEach(function (t) { d.tf[t] = (d.tf[t] || 0) + 1; });
+    });
+    var avgLen = totalLen / Math.max(1, docs.length);
+    IDX = { docs: docs, df: df, n: docs.length, avg: avgLen };
+  }
+
+  function search(q) {
+    if (!IDX) buildIndex();
+    var qs = toks(q);
+    if (!qs.length) return [];
+    var k1 = 1.2, b = 0.75;
+    var scored = IDX.docs.map(function (d) {
+      var sc = 0;
+      qs.forEach(function (t) {
+        var f = d.tf[t] || 0;
+        if (!f) return;
+        var idf = Math.log(1 + IDX.n / (1 + (IDX.df[t] || 0)));
+        sc += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / Math.max(1, IDX.avg)));
+      });
+      var tl = normAr(d.title);
+      qs.forEach(function (t) { if (tl.indexOf(t) >= 0) sc += 0.9; });
+      if (d.kind === "lesson") sc *= 1.15;
+      return { d: d, sc: sc };
+    }).filter(function (x) { return x.sc > 0; });
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, 6);
+  }
+
+  function viewAssistant() {
+    header("assistant", "المساعد");
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">' +
+      'المساعد ده بيدور في مادة التطبيق نفسه — فهارس المنهج، والدروس المكتوبة، وبنك الأسئلة — وبيجاوب من اللي موجود بس. ' +
+      'مفيش موديل لغوي ولا إنترنت: لو السؤال مش في المادة، هيقولك إنه مش موجود بدل ما يخترع.</p></div>';
+    h += '<div class="card"><div style="display:flex;gap:10px">' +
+      '<input id="ask-input" class="ask" placeholder="اسأل عن حاجة في المنهج… مثال: إيه أنواع الإضافة؟" />' +
+      '<button class="primary-btn" id="ask-btn">اسأل</button></div>' +
+      '<div id="ask-out" style="margin-top:16px"></div></div>';
+    view.innerHTML = h;
+    bind();
+    var inp = document.getElementById("ask-input");
+    var go = function () { answer(inp.value); };
+    document.getElementById("ask-btn").addEventListener("click", go);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+    if (state.ask) { inp.value = state.ask; answer(state.ask); }
+  }
+
+  function answer(q) {
+    var out = document.getElementById("ask-out");
+    if (!q || !q.trim()) { out.innerHTML = ""; return; }
+    var res = search(q);
+    if (!res.length) {
+      out.innerHTML = '<div class="card tight" style="background:#fdf6e8"><strong>مفيش حاجة في المادة اللي عندي عن السؤال ده.</strong>' +
+        '<p class="hint" style="margin:6px 0 0">مش هخمّن. اللي متاح دلوقتي: ' + Object.keys(LESSONS).length + ' درسًا مكتوبًا، وفهارس المنهج، وبالنك أسئلة. لو السؤال عن درس لسه مش مكتوب، افتحه من صفحة المادة.</p></div>';
+      return;
+    }
+    var top = res[0].d;
+    var html = "";
+    if (top.kind === "lesson") {
+      var L = LESSONS[top.key];
+      html += '<div class="card tight"><div class="hint">من درس</div><h3 style="margin:4px 0 10px">' + esc(L.title) + '</h3>';
+      res.filter(function (r) { return r.d.kind === "lesson" && r.d.key === top.key; }).slice(0, 3).forEach(function (r) {
+        html += '<p style="margin:0 0 10px;line-height:1.9">' + esc(r.d.text) + '</p>';
+      });
+      html += '<p class="hint" style="margin:0">' + esc(L.source) + ' — ' + esc(L.pages) + '</p>' +
+        '<div style="margin-top:12px"><button class="go" data-lesson="' + top.key + '">افتح الدرس</button></div></div>';
+    } else if (top.kind === "quiz") {
+      html += '<div class="card tight"><div class="hint">من بنك الأسئلة</div><h3 style="margin:4px 0 10px">' + esc(top.title) + '</h3>' +
+        '<p style="margin:0 0 8px"><strong>الإجابة: </strong>' + esc(top.answer) + '</p>' +
+        '<p class="hint" style="margin:0">' + esc(top.explain) + ' (' + esc(top.page) + ')</p></div>';
+    } else {
+      html += '<div class="card tight"><div class="hint">من فهرس المنهج</div><h3 style="margin:4px 0 8px">' + esc(top.title) + '</h3>' +
+        '<p style="margin:0"><strong>' + esc(subj(top.sid) ? subj(top.sid).name : top.sid) + '</strong> — ' + esc(top.page) + '</p>' +
+        '<p class="hint" style="margin:8px 0 0">الدرس ده موجود في الكتاب، ولسه ملخصه مش مكتوب في التطبيق.</p></div>';
+    }
+    var others = res.filter(function (r) { return r.d !== top; }).slice(0, 3);
+    if (others.length) {
+      html += '<p class="hint" style="margin:14px 0 6px">كمان قريب من السؤال:</p>';
+      others.forEach(function (r) {
+        html += '<div class="lesson"><span>' + esc(r.d.title) + '</span><span class="pg">' + esc(subj(r.d.sid) ? subj(r.d.sid).name : "") + ' ' + esc(r.d.page || "") + '</span></div>';
+      });
+    }
+    out.innerHTML = html;
+    bind();
+  }
+
   /* ---------- focus mode ---------- */
   var focusTimer = null, focusStart = 0;
   function openFocus(subjectId, unitIndex) {
@@ -545,6 +687,7 @@
     if (state.route === "plan") return viewPlan();
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
+    if (state.route === "assistant") return viewAssistant();
     if (state.route === "progress") return viewProgress();
     return viewHome();
   }
@@ -552,7 +695,8 @@
   function boot() {
     load();
     var h = decodeURIComponent((location.hash || "").slice(1));
-    if (h) state.route = h;
+    if (h.indexOf("?") > -1) { var parts = h.split("?"); state.route = parts[0]; state.ask = parts.slice(1).join("?"); }
+    else if (h) state.route = h;
     Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function (b) {
       b.addEventListener("click", function () { state.route = b.getAttribute("data-route"); render(); });
     });
