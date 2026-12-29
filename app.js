@@ -451,6 +451,35 @@
     bind();
   }
 
+  function paperMinutes(sid) {
+    var e = (window.EXAMS || []).filter(function (x) { return x.subjectId === sid; })[0];
+    if (!e || !e.start || !e.end) return null;
+    var a = e.start.split(":"), b = e.end.split(":");
+    var m = (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]);
+    return m > 0 ? m : null;
+  }
+
+  function mmss(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s2 = sec % 60;
+    return m + ":" + (s2 < 10 ? "0" : "") + s2;
+  }
+
+  function startQuizClock(st, mins, nq) {
+    if (window.__qc) { clearInterval(window.__qc); window.__qc = null; }
+    if (!mins) return;
+    window.__qc = setInterval(function () {
+      var el = document.getElementById("qclock"); if (!el) return;
+      var used = (Date.now() - st.startedAt) / 1000;
+      var left = mins * 60 - used;
+      var per = mins * 60 / nq;
+      var qused = (Date.now() - st.qStart) / 1000;
+      el.className = "clock " + (left < 0 ? "over" : (qused > per * 1.5 ? "warn" : ""));
+      el.innerHTML = (left < 0 ? "خلص وقت الورقة بزيادة " + mmss(-left) : "الباقي من وقت الورقة " + mmss(left)) +
+        " · السؤال الحالي " + mmss(qused) + " من نحو " + Math.round(per) + " ثانية";
+    }, 1000);
+  }
+
   function viewQuizzes() {
     header("quizzes", "الاختبارات");
     var ids = Object.keys(QUIZZES);
@@ -477,7 +506,9 @@
     var q = QUIZZES[id];
     if (!q) return viewQuizzes();
     header("quizzes", q.title);
-    if (!state.quiz || state.quiz.id !== id) state.quiz = { id: id, idx: 0, answers: [], done: false };
+    if (!state.quiz || state.quiz.id !== id) state.quiz = { id: id, idx: 0, answers: [], done: false, startedAt: Date.now(), qStart: Date.now(), times: [] };
+    if (!state.quiz.startedAt) state.quiz.startedAt = Date.now();
+    if (!state.quiz.qStart) state.quiz.qStart = Date.now();
     var st = state.quiz;
     var h = '<button class="ghost-btn dark" data-route-go="quizzes" style="margin-bottom:16px">← رجوع</button>';
 
@@ -487,11 +518,18 @@
       prev.best = Math.max(prev.best || 0, score);
       prev.last = score; prev.attempts = (prev.attempts || 0) + 1; prev.at = new Date().toISOString();
       state.progress.quizzes[id] = prev; save();
+      var tmin = paperMinutes(q.subjectId), used = Math.round((Date.now() - (st.startedAt || Date.now())) / 1000);
+      var perTarget = tmin ? Math.round(tmin * 60 / q.questions.length) : null;
       h += '<div class="card"><h2 style="margin:0 0 10px">النتيجة: ' + score + ' / ' + q.questions.length + '</h2>' +
+        (tmin ? '<p class="hint">الوقت المستغرق ' + mmss(used) + ' من ' + tmin + ' دقيقة (' + (used > tmin * 60 ? 'تجاوزت وقت الورقة بـ ' + mmss(used - tmin * 60) : 'داخل الوقت') + ').</p>' : '') +
         '<p class="hint">أفضل نتيجة محفوظة: ' + prev.best + ' من ' + q.questions.length + ' · عدد المحاولات: ' + prev.attempts + '</p>';
       st.answers.forEach(function (a, i) {
         var qq = q.questions[i];
-        h += '<div class="lesson"><span>' + (a.correct ? '✔' : '✘') + ' ' + esc(qq.q) + '</span><span class="pg">' + esc(qq.page) + '</span></div>';
+        var tsec = (st.times && st.times[i]) || 0;
+        var over = perTarget && tsec > perTarget * 1.5;
+        h += '<div class="lesson"><span>' + (a.correct ? '✔' : '✘') + ' ' + esc(qq.q) +
+          (tsec ? ' <span class="hint" style="opacity:.8">(' + mmss(tsec) + (over ? ' — أطول من المتوقع' : '') + ')</span>' : '') +
+          '</span><span class="pg">' + esc(qq.page) + '</span></div>';
       });
       h += '<div style="margin-top:16px"><button class="primary-btn" data-retry="' + id + '">أعد الاختبار</button></div></div>';
       view.innerHTML = h; return bind();
@@ -499,6 +537,12 @@
 
     var qq = q.questions[st.idx];
     var answered = st.answers.length > st.idx;
+    var mins = paperMinutes(q.subjectId);
+    if (mins) {
+      h += '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">⏱ زمن الورقة الرسمي ' + mins +
+        ' دقيقة · ' + q.questions.length + ' سؤال · نحو ' + Math.round(mins * 60 / q.questions.length) + ' ثانية للسؤال</div>' +
+        '<div id="qclock" class="clock"></div></div>';
+    }
     h += '<div class="card"><div class="hint" style="margin-bottom:8px">سؤال ' + (st.idx + 1) + ' من ' + q.questions.length + '</div>' +
       '<h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(qq.q) + '</h2>';
     qq.options.forEach(function (o, i) {
@@ -519,6 +563,7 @@
     h += '</div>';
     view.innerHTML = h;
     bind();
+    startQuizClock(st, mins, q.questions.length);
   }
 
   function viewProgress() {
@@ -789,12 +834,15 @@
         var q = QUIZZES[state.quiz.id], qq = q.questions[state.quiz.idx], i = +b.getAttribute("data-opt");
         if (state.quiz.answers.length > state.quiz.idx) return;
         state.quiz.answers.push({ picked: i, correct: i === qq.answer });
+        state.quiz.times = state.quiz.times || [];
+        state.quiz.times[state.quiz.idx] = Math.round((Date.now() - (state.quiz.qStart || Date.now())) / 1000);
         render();
       });
     });
     Array.prototype.forEach.call(view.querySelectorAll("[data-next]"), function (b) {
       b.addEventListener("click", function () {
         state.quiz.idx++;
+        state.quiz.qStart = Date.now();
         if (state.quiz.idx >= QUIZZES[state.quiz.id].questions.length) state.quiz.done = true;
         render();
       });
@@ -811,6 +859,7 @@
   }
 
   function render() {
+    if (window.__qc) { clearInterval(window.__qc); window.__qc = null; }
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
