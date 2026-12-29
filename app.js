@@ -266,8 +266,11 @@
         h += '<div class="unit" data-unit="' + i + '"><div class="unit-head"><strong>' + esc(u.title) + '</strong>' +
           '<span class="badge muted">' + (u.page ? "ص " + u.page : "—") + '</span></div><div class="unit-body">';
         if (u.note) h += '<p class="hint">' + esc(u.note) + '</p>';
-        (u.lessons || []).forEach(function (l) {
-          h += '<div class="lesson"><span>' + esc(l.title) + '</span><span class="pg">ص ' + l.page + '</span></div>';
+        (u.lessons || []).forEach(function (l, li) {
+          var key = id + ':' + i + ':' + li;
+          var has = !!LESSONS[key];
+          h += '<div class="lesson"><span>' + esc(l.title) + '</span><span class="pg">ص ' + l.page +
+            (has ? ' · <button class="go" data-lesson="' + key + '">افتح</button>' : '') + '</span></div>';
         });
         h += '<div style="margin-top:12px"><button class="go" data-focus="' + id + '" data-unit-index="' + i + '">وضع التركيز</button></div>';
         h += '</div></div>';
@@ -282,9 +285,70 @@
 
   function viewQuizzes() {
     header("quizzes", "الاختبارات");
-    var h = '<div class="card empty"><div class="big">✎</div><div>بنك الأسئلة بيتجهز.</div>' +
-      '<p class="hint" style="margin-top:8px">كل سؤال لازم إجابته تكون من الكتاب الرسمي بصفحته، مش من الذاكرة. ' +
-      'لما أسئلة أول مادة تخلص هتلاقيها هنا، والنتيجة بتتحفظ وتظهر في صفحة التقدم.</p></div>';
+    var ids = Object.keys(QUIZZES);
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل سؤال إجابته من نص الكتاب الرسمي بصفحته. النتيجة بتتحفظ على الجهاز.</p></div>';
+    if (!ids.length) {
+      h += '<div class="card empty"><div class="big">✎</div><div>بنك الأسئلة بيتجهز.</div></div>';
+      view.innerHTML = h; return bind();
+    }
+    h += '<div class="grid auto">';
+    ids.forEach(function (id) {
+      var q = QUIZZES[id], r = state.progress.quizzes[id];
+      h += '<div class="subj-card" data-quiz="' + id + '"><div class="subj-icon">✎</div>' +
+        '<div class="subj-name">' + esc(q.title) + '</div>' +
+        '<div class="subj-meta">' + q.questions.length + ' سؤال · ' + esc(q.source) + '</div>' +
+        (r ? '<span class="badge ok">أفضل نتيجة ' + r.best + ' / ' + q.questions.length + '</span>' : '<span class="badge muted">لسه ما اتعملش</span>') +
+        '</div>';
+    });
+    h += '</div>';
+    view.innerHTML = h;
+    bind();
+  }
+
+  function viewQuiz(id) {
+    var q = QUIZZES[id];
+    if (!q) return viewQuizzes();
+    header("quizzes", q.title);
+    if (!state.quiz || state.quiz.id !== id) state.quiz = { id: id, idx: 0, answers: [], done: false };
+    var st = state.quiz;
+    var h = '<button class="ghost-btn dark" data-route-go="quizzes" style="margin-bottom:16px">← رجوع</button>';
+
+    if (st.done) {
+      var score = st.answers.filter(function (a) { return a.correct; }).length;
+      var prev = state.progress.quizzes[id] || { best: 0, attempts: 0 };
+      prev.best = Math.max(prev.best || 0, score);
+      prev.last = score; prev.attempts = (prev.attempts || 0) + 1; prev.at = new Date().toISOString();
+      state.progress.quizzes[id] = prev; save();
+      h += '<div class="card"><h2 style="margin:0 0 10px">النتيجة: ' + score + ' / ' + q.questions.length + '</h2>' +
+        '<p class="hint">أفضل نتيجة محفوظة: ' + prev.best + ' من ' + q.questions.length + ' · عدد المحاولات: ' + prev.attempts + '</p>';
+      st.answers.forEach(function (a, i) {
+        var qq = q.questions[i];
+        h += '<div class="lesson"><span>' + (a.correct ? '✔' : '✘') + ' ' + esc(qq.q) + '</span><span class="pg">' + esc(qq.page) + '</span></div>';
+      });
+      h += '<div style="margin-top:16px"><button class="primary-btn" data-retry="' + id + '">أعد الاختبار</button></div></div>';
+      view.innerHTML = h; return bind();
+    }
+
+    var qq = q.questions[st.idx];
+    var answered = st.answers.length > st.idx;
+    h += '<div class="card"><div class="hint" style="margin-bottom:8px">سؤال ' + (st.idx + 1) + ' من ' + q.questions.length + '</div>' +
+      '<h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(qq.q) + '</h2>';
+    qq.options.forEach(function (o, i) {
+      var cls = "option";
+      if (answered) {
+        if (i === qq.answer) cls += " correct";
+        else if (i === st.answers[st.idx].picked) cls += " wrong";
+      }
+      h += '<button class="' + cls + '" data-opt="' + i + '" ' + (answered ? "disabled" : "") + '>' + esc(o) + '</button>';
+    });
+    if (answered) {
+      var a = st.answers[st.idx];
+      h += '<div class="card tight" style="margin-top:14px;background:' + (a.correct ? "#eef7f2" : "#fdf0ea") + '">' +
+        '<strong>' + (a.correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + esc(qq.options[qq.answer])) + '</strong>' +
+        '<p class="hint" style="margin:6px 0 0">' + esc(qq.explain) + ' <span style="opacity:.7">(' + esc(qq.page) + ')</span></p></div>' +
+        '<div style="margin-top:14px"><button class="primary-btn" data-next="1">' + (st.idx + 1 < q.questions.length ? "السؤال التالي" : "اعرض النتيجة") + '</button></div>';
+    }
+    h += '</div>';
     view.innerHTML = h;
     bind();
   }
@@ -299,6 +363,15 @@
     var h = '<div class="grid two"><div class="card"><div class="stat"><span class="v">' + pct + '%</span><span class="k">إنجاز الخطة</span></div>' +
       '<div class="bar" style="margin-top:12px"><span style="width:' + pct + '%"></span></div></div>' +
       '<div class="card"><div class="stat"><span class="v">' + done + " / " + total + '</span><span class="k">جلسة مراجعة</span></div></div></div>';
+    var qids = Object.keys(state.progress.quizzes || {});
+    if (qids.length) {
+      h += '<h2 class="section">الاختبارات</h2><div class="card">';
+      qids.forEach(function (id) {
+        var r = state.progress.quizzes[id], q = QUIZZES[id];
+        h += '<div class="lesson"><span>' + esc(q ? q.title : id) + '</span><span class="pg">أفضل ' + r.best + ' من ' + (q ? q.questions.length : '?') + '</span></div>';
+      });
+      h += '</div>';
+    }
     h += '<h2 class="section">بالمواد</h2><div class="card">';
     Object.keys(per).forEach(function (k) {
       h += '<div class="lesson"><span>' + esc(shortName(k)) + '</span><span class="pg">' + per[k] + ' جلسة</span></div>';
@@ -333,6 +406,32 @@
     }, 1000);
     if (document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen(); } catch (e) {} }
   }
+  function openLesson(key) {
+    var L = LESSONS[key];
+    if (!L) return;
+    document.getElementById("focus-title").textContent = L.title;
+    var body = '<h2>' + esc(L.title) + '</h2>';
+    body += '<div class="card">';
+    L.summary.forEach(function (p) { body += '<p style="margin:0 0 14px">' + esc(p) + '</p>'; });
+    body += '</div>';
+    if (L.keyPoints && L.keyPoints.length) {
+      body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">خلاصة سريعة</h3><ul style="line-height:2;margin:0;padding-inline-start:22px">';
+      L.keyPoints.forEach(function (k) { body += '<li>' + esc(k) + '</li>'; });
+      body += '</ul>';
+    }
+    body += '<p class="muted" style="margin-top:26px;font-size:13px">المصدر: ' + esc(L.source) + ' — ' + esc(L.pages) + '</p>';
+    document.getElementById("focus-body").innerHTML = body;
+    document.getElementById("focus-overlay").hidden = false;
+    document.body.classList.add("focusing");
+    focusStart = Date.now();
+    clearInterval(focusTimer);
+    focusTimer = setInterval(function () {
+      var s2 = Math.floor((Date.now() - focusStart) / 1000);
+      document.getElementById("focus-timer").textContent = pad(Math.floor(s2 / 60)) + ":" + pad(s2 % 60);
+    }, 1000);
+    if (document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen(); } catch (e) {} }
+  }
+
   function closeFocus() {
     document.getElementById("focus-overlay").hidden = true;
     document.body.classList.remove("focusing");
@@ -365,6 +464,30 @@
     Array.prototype.forEach.call(view.querySelectorAll(".unit-head"), function (h) {
       h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
     });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-quiz]"), function (el) {
+      el.addEventListener("click", function () { state.quiz = null; state.route = "quiz:" + el.getAttribute("data-quiz"); render(); });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-retry]"), function (b) {
+      b.addEventListener("click", function () { state.quiz = null; render(); });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-opt]"), function (b) {
+      b.addEventListener("click", function () {
+        var q = QUIZZES[state.quiz.id], qq = q.questions[state.quiz.idx], i = +b.getAttribute("data-opt");
+        if (state.quiz.answers.length > state.quiz.idx) return;
+        state.quiz.answers.push({ picked: i, correct: i === qq.answer });
+        render();
+      });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-next]"), function (b) {
+      b.addEventListener("click", function () {
+        state.quiz.idx++;
+        if (state.quiz.idx >= QUIZZES[state.quiz.id].questions.length) state.quiz.done = true;
+        render();
+      });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-lesson]"), function (b) {
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); openLesson(b.getAttribute("data-lesson")); });
+    });
     Array.prototype.forEach.call(view.querySelectorAll("[data-focus]"), function (b) {
       b.addEventListener("click", function (ev) {
         ev.stopPropagation();
@@ -376,6 +499,7 @@
   function render() {
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
+    if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
     if (state.route === "home") return viewHome();
     if (state.route === "schedule") return viewSchedule();
     if (state.route === "plan") return viewPlan();
