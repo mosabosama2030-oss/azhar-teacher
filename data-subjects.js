@@ -4,8 +4,8 @@ window.SUBJECTS = [
   { id:"fiqh", name:"الفقه", icon:"⚖", weight:6, status:"partial",
     examIds:["fiqh"],
     books:[
-      { title:"الفقه الحنفي — الصف الثالث الإعدادي (كتاب الطالب)", url:"https://mtrl.azhar.gov.eg/education/books-2026/prep/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%AD%D9%86%D9%81%D9%8A%20-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A.pdf", madhhab:"hanafi" },
       { title:"الفقه الشافعي — الصف الثالث الإعدادي (كتاب الطالب)", url:"https://mtrl.azhar.gov.eg/education/books-2026/prep/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A.pdf", madhhab:"shafii" },
+      { title:"الفقه الحنفي — الصف الثالث الإعدادي (كتاب الطالب)", url:"https://mtrl.azhar.gov.eg/education/books-2026/prep/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%AD%D9%86%D9%81%D9%8A%20-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A.pdf", madhhab:"hanafi" },
       { title:"الفقه المالكي — الصف الثالث الإعدادي (كتاب الطالب)", url:"https://mtrl.azhar.gov.eg/education/books-2026/prep/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A.pdf", madhhab:"maliki" }
     ]},
   { id:"arabic1", name:"اللغة العربية — النحو والصرف", icon:"✒", weight:6, status:"verified",
