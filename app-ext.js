@@ -288,9 +288,17 @@
       if (par.trim()) h += '<p style="margin:8px 0 0;line-height:1.95">' + esc(par) + '</p>';
     });
     h += '</div>';
-    if (r.refs && r.refs.length) {
+    var seenRef = {};
+    var refs = (r.refs || []).filter(function (d) {
+      var k = (d.key || d.title || "") + "|" + (d.page || "");
+      if (seenRef[k]) return false;
+      seenRef[k] = 1;
+      if (r.doc && (d.key === r.doc.key) && (d.title === r.doc.title)) return false;
+      return true;
+    }).slice(0, 3);
+    if (refs.length) {
       h += '<p class="hint" style="margin:14px 0 6px">كمان قريب من السؤال:</p>';
-      r.refs.forEach(function (d) {
+      refs.forEach(function (d) {
         h += '<div class="lesson"><span>' + esc(d.title || d.qtext || "") + '</span><span class="pg">' +
           esc(d.meta && d.meta.subject ? d.meta.subject : (subj(d.sid) ? subj(d.sid).name : "")) + ' ' + esc(d.page || "") + '</span></div>';
       });
