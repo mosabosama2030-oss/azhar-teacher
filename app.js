@@ -590,18 +590,22 @@
     if (!qs.length) return [];
     var k1 = 1.2, b = 0.75;
     var scored = IDX.docs.map(function (d) {
-      var sc = 0;
+      var sc = 0, hits = 0;
       qs.forEach(function (t) {
         var f = d.tf[t] || 0;
         if (!f) return;
+        hits++;
         var idf = Math.log(1 + IDX.n / (1 + (IDX.df[t] || 0)));
         sc += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / Math.max(1, IDX.avg)));
       });
       var tl = normAr(d.title);
       qs.forEach(function (t) { if (tl.indexOf(t) >= 0) sc += 0.9; });
       if (d.kind === "lesson") sc *= 1.15;
-      return { d: d, sc: sc };
-    }).filter(function (x) { return x.sc > 0; });
+      return { d: d, sc: sc, hits: hits };
+    }).filter(function (x) {
+      var need = qs.length >= 3 ? 2 : 1;
+      return x.sc >= 1.2 && x.hits >= need;
+    });
     scored.sort(function (a, b) { return b.sc - a.sc; });
     return scored.slice(0, 6);
   }
