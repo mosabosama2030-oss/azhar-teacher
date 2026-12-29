@@ -418,6 +418,9 @@
     h += '<div class="card"><h2 style="margin:0 0 8px;font-size:20px">' + esc(s.name) + '</h2>' +
       '<p class="hint" style="margin:0 0 12px">' + (o && o.verified ? "المنهج من الكتاب الرسمي نفسه." : "لم يُستخرج المنهج بعد من الكتاب الرسمي — معروض كغير متحقق.") + '</p>' +
       (o && o.note ? '<p class="hint" style="margin:0 0 12px">' + esc(o.note) + '</p>' : '');
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
+      '<button class="primary-btn" data-start="' + id + '" data-mode="practice">تدريب تكيفي</button>' +
+      '<button class="ghost-btn dark" data-start="' + id + '" data-mode="mock">امتحان تجريبي</button></div>';
     if (window.EXAMNOTES && EXAMNOTES[id]) {
       h += '<button class="ghost-btn dark" data-route-go="examday:' + id + '" style="margin-top:4px">📋 ملخص ليلة الامتحان</button>';
     }
@@ -568,6 +571,144 @@
     startQuizClock(st, mins, q.questions.length);
   }
 
+  /* ---------- محرك التدريب التكيفي ---------- */
+  function engCfg() {
+    if (!state.settings.engine) state.settings.engine = {
+      recentPenaltyHours: 48, ladder: true, missDueDays: 1,
+      intervals: [1, 3, 7, 14], practiceCount: 10, mockCount: 20, overFactor: 1.5
+    };
+    return state.settings.engine;
+  }
+
+  function subjectAccuracy(sid) {
+    var n = 0, ok = 0;
+    (state.log || []).forEach(function (r) { if (r.subjectId === sid) { n++; if (r.correct) ok++; } });
+    return n ? ok / n : null;
+  }
+
+  function itemHistory(code) {
+    var h = { n: 0, ok: 0, last: 0, secs: 0 };
+    (state.log || []).forEach(function (r) {
+      if (r.code !== code) return;
+      h.n++; if (r.correct) h.ok++;
+      var t = r.at ? Date.parse(r.at) : 0; if (t > h.last) h.last = t;
+      h.secs += (r.secs || 0);
+    });
+    return h;
+  }
+
+  function itemScore(code, it) {
+    var h = itemHistory(code), now = Date.now(), cfg = engCfg();
+    var err = h.n ? 1 - (h.ok / h.n) : 0.6;
+    var days = h.last ? (now - h.last) / 86400000 : 99;
+    var due = Math.min(3, days / (cfg.intervals[0] || 1));
+    var acc = subjectAccuracy(it.subjectId);
+    var weak = acc == null ? 0.5 : (1 - acc);
+    var recent = (h.last && (now - h.last) < cfg.recentPenaltyHours * 3600000) ? 1.2 : 0;
+    return err * 3 + due * 1.2 + weak - recent;
+  }
+
+  function buildSession(sid, mode) {
+    var cfg = engCfg();
+    var codes = Object.keys(window.ITEMS || {}).filter(function (c) {
+      var it = ITEMS[c];
+      return it.subjectId === sid && it.type !== "essay";
+    });
+    var scored = codes.map(function (c) { return { c: c, s: itemScore(c, ITEMS[c]) }; });
+    scored.sort(function (x, y) { return y.s - x.s; });
+    var n = mode === "mock" ? Math.min(cfg.mockCount, scored.length) : Math.min(cfg.practiceCount, scored.length);
+    var picked = scored.slice(0, n).map(function (x) { return x.c; });
+    if (mode === "mock") {
+      for (var i = picked.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = picked[i]; picked[i] = picked[j]; picked[j] = t;
+      }
+    }
+    return picked;
+  }
+
+  function startSession(sid, mode) {
+    var queue = buildSession(sid, mode);
+    if (!queue.length) { state.route = "subject:" + sid; return render(); }
+    var mins = paperMinutes(sid);
+    state.session = {
+      sid: sid, mode: mode, queue: queue, idx: 0, answers: [],
+      startedAt: Date.now(), qStart: Date.now(), times: [],
+      limitSec: mode === "mock" && mins ? mins * 60 : null
+    };
+    state.route = "session";
+    render();
+  }
+
+  function viewSession() {
+    var ss = state.session;
+    if (!ss) return viewQuizzes();
+    var it = ITEMS[ss.queue[ss.idx]];
+    if (!it) { ss.idx = 0; it = ITEMS[ss.queue[0]]; }
+    var total = ss.queue.length;
+    header(ss.mode === "mock" ? "quizzes" : "quizzes", (ss.mode === "mock" ? "امتحان تجريبي — " : "تدريب تكيفي — ") + shortName(ss.sid));
+    if (ss.done) return viewSessionSummary();
+    var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
+      ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : 'وضع التدريب: التصحيح بعد كل سؤال') +
+      (ss.limitSec ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div><div id="qclock" class="clock"></div></div>';
+    var answered = ss.answers.length > ss.idx;
+    h += '<div class="card"><h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>';
+    (it.options || []).forEach(function (o, i) {
+      var cls = "option";
+      if (answered && ss.mode !== "mock") {
+        if (i === it.answer) cls += " correct";
+        else if (i === ss.answers[ss.idx].chosen) cls += " wrong";
+      } else if (answered && ss.mode === "mock" && i === ss.answers[ss.idx].chosen) cls += " correct";
+      h += '<button class="' + cls + '" data-sopt="' + i + '" ' + (answered ? "disabled" : "") + '>' + esc(o) + '</button>';
+    });
+    if (answered && ss.mode !== "mock") {
+      var a = ss.answers[ss.idx];
+      h += '<div class="card tight" style="margin-top:14px;background:' + (a.correct ? "#eef7f2" : "#fdf0ea") + '">' +
+        '<strong>' + (a.correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + esc(it.options[it.answer])) + '</strong>' +
+        '<p class="hint" style="margin:6px 0 0">' + esc(it.explain) + ' <span style="opacity:.7">(' + esc(it.source) + ' — ' + esc(it.page) + ')</span></p></div>';
+    }
+    if (answered) {
+      h += '<div style="margin-top:14px"><button class="primary-btn" data-snext="1">' + (ss.idx + 1 < total ? "السؤال التالي" : "اعرض النتيجة") + '</button></div>';
+    }
+    h += '</div>';
+    view.innerHTML = h;
+    bind();
+    startQuizClock({ startedAt: ss.startedAt, qStart: ss.qStart }, ss.limitSec ? ss.limitSec / 60 : paperMinutes(ss.sid), total);
+  }
+
+  function viewSessionSummary() {
+    var ss = state.session, total = ss.queue.length;
+    var right = ss.answers.filter(function (a) { return a.correct; }).length;
+    var used = Math.round((Date.now() - ss.startedAt) / 1000);
+    var byLesson = {};
+    ss.answers.forEach(function (a) {
+      var it = ITEMS[ss.queue[a.i]];
+      var k = it.quizId + " · " + (it.page || "");
+      var o = byLesson[k] || (byLesson[k] = { n: 0, ok: 0 });
+      o.n++; if (a.correct) o.ok++;
+    });
+    var weak = Object.keys(byLesson).map(function (k) { return { k: k, r: byLesson[k].ok / byLesson[k].n }; })
+      .sort(function (x, y) { return x.r - y.r; }).slice(0, 3);
+    var over = ss.answers.filter(function (a, i) { return (ss.times[i] || 0) > 90; }).length;
+    var h = '<button class="ghost-btn dark" data-route-go="quizzes" style="margin-bottom:16px">← رجوع للاختبارات</button>';
+    h += '<div class="card"><h2 style="margin:0 0 10px">النتيجة: ' + right + ' / ' + total + '</h2>' +
+      '<p class="hint">الزمن المستغرق ' + mmss(used) + (ss.limitSec ? ' من ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') +
+      ' · أسئلة أخذت وقتًا أطول من ٩٠ ثانية: ' + over + '</p></div>';
+    h += '<h2 class="section">أضعف النقاط</h2><div class="card">';
+    weak.forEach(function (w) { h += '<div class="lesson"><span>' + esc(w.k) + '</span><span class="pg">' + Math.round(w.r * 100) + '%</span></div>'; });
+    h += '</div>';
+    h += '<h2 class="section">التفصيل</h2><div class="card">';
+    ss.answers.forEach(function (a, i) {
+      var it = ITEMS[ss.queue[a.i]];
+      h += '<div class="lesson"><span>' + (a.correct ? "✔" : "✘") + ' ' + esc(it.text.slice(0, 70)) +
+        ' <span class="hint">(' + mmss(ss.times[i] || 0) + ')</span></span><span class="pg">' + esc(it.page) + '</span></div>';
+    });
+    h += '</div>';
+    h += '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="primary-btn" data-again="' + ss.sid + '" data-mode="' + ss.mode + '">جلسة أخرى</button>' +
+      '<button class="ghost-btn dark" data-route-go="log">افتح السجل</button></div>';
+    view.innerHTML = h;
+    bind();
+  }
+
   function recordAttempt(rec) {
     rec.at = new Date().toISOString();
     state.log = state.log || [];
@@ -632,6 +773,31 @@
     h += '</tbody></table></div>';
     view.innerHTML = h;
     bind();
+    Array.prototype.forEach.call(view.querySelectorAll("[data-start]"), function (b) {
+      b.addEventListener("click", function () { startSession(b.getAttribute("data-start"), b.getAttribute("data-mode")); });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-sopt]"), function (b) {
+      b.addEventListener("click", function () {
+        var ss = state.session; if (!ss) return;
+        if (ss.answers.length > ss.idx) return;
+        var it = ITEMS[ss.queue[ss.idx]], i = +b.getAttribute("data-sopt");
+        ss.times[ss.idx] = Math.round((Date.now() - (ss.qStart || Date.now())) / 1000);
+        ss.answers.push({ i: ss.idx, chosen: i, correct: i === it.answer });
+        recordAttempt({ code: it.code, subjectId: it.subjectId, chosen: i, correct: i === it.answer, secs: ss.times[ss.idx], mode: ss.mode });
+        render();
+      });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-snext]"), function (b) {
+      b.addEventListener("click", function () {
+        var ss = state.session; if (!ss) return;
+        ss.idx++; ss.qStart = Date.now();
+        if (ss.idx >= ss.queue.length) { ss.done = true; }
+        render();
+      });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll("[data-again]"), function (b) {
+      b.addEventListener("click", function () { startSession(b.getAttribute("data-again"), b.getAttribute("data-mode")); });
+    });
     Array.prototype.forEach.call(view.querySelectorAll("[data-logsort]"), function (b) {
       b.addEventListener("click", function () { state.logSort = b.getAttribute("data-logsort"); render(); });
     });
@@ -946,6 +1112,9 @@
     if (state.route === "plan") return viewPlan();
     if (state.route.indexOf("examday:") === 0) return viewExamDay(state.route.split(":")[1]);
     if (state.route === "log") return viewLog();
+    if (state.route === "session") return viewSession();
+    if (state.route.indexOf("practice:") === 0) return startSession(state.route.split(":")[1], "practice");
+    if (state.route.indexOf("mock:") === 0) return startSession(state.route.split(":")[1], "mock");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
     if (state.route === "assistant") return viewAssistant();
