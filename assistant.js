@@ -162,7 +162,7 @@
           kind: "quiz", key: code, sid: bank.subjectId || qid, title: q.q,
           page: q.page || "", source: q.source || bank.source || "",
           text: [q.q].concat(opts).join(" ") + " " + (q.explain || ""),
-          qtext: q.q, options: opts, answer: q.answer != null ? opts[q.answer] : null,
+          qtext: q.q, qtype: q.type || "mcq", options: opts, answer: q.answer != null ? opts[q.answer] : null,
           explain: q.explain || "", meta: { sid: bank.subjectId || qid, subject: subjectName(bank.subjectId || qid) }
         });
       });
@@ -232,7 +232,15 @@
         if (!exHits) return null;
         sc = 1.2 * exHits;
         extra.forEach(function (t) { if (tl0(d).indexOf(t) >= 0) sc += 0.9; });
-        if (d.kind === "lesson") sc *= 1.12;
+        /* سؤال البنك: نص السؤال نفسه أهم من نص الخيارات */
+      if (d.kind === "quiz" && d.qtext) {
+        var qtl = normalize(d.qtext), qhits = 0;
+        uniq.forEach(function (t) { if (qtl.indexOf(t) >= 0) qhits++; });
+        if (qhits) sc += 0.5 * qhits;
+        /* السؤال المقالي إجابة موسّعة: ما يُفضّل إلا لو الطالب طلب شرحًا أو تعدادًا */
+        if (d.qtype === "essay" && !/اشرح|اذكر|بين|عدد|وضح|علل/.test(normalize(q))) sc *= 0.75;
+      }
+      if (d.kind === "lesson") sc *= 1.12;
         return { d: d, sc: sc, cover: 0.5, hits: 1, cross: true };
       }
       var cover = hits / uniq.length;
