@@ -1,0 +1,36 @@
+{
+  "name": "azhar-teacher",
+  "version": "1.0.0",
+  "description": "معلمة الأزهر - الصف الثالث الإعدادي الأزهري، الترم الأول",
+  "main": "main.js",
+  "author": "Mosaab",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "bundle": "node bundle.mjs",
+    "dist": "electron-builder --win nsis --ia32"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "eg.azhar.teacher.prep3",
+    "productName": "AzharTeacher",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.js", "index.html", "styles.css", "app.js", "data-*.js"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["ia32"] }],
+      "artifactName": "AzharTeacher-Setup-${version}-ia32.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "معلمة الأزهر"
+    }
+  }
+}
