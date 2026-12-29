@@ -1,0 +1,425 @@
+/* مساعد المادة — بحث محلي بالكامل في مادة التطبيق: الدروس المكتوبة، فهارس المنهج، وبنك الأسئلة.
+   لا إنترنت ولا نموذج لغوي: كل إجابة مربوطة بنص موجود ومصدره وصفحته، ولو السؤال خارج المادة يرفض صراحة.
+   يُستخدم من التطبيق (window.ASSIST) ومن حزمة قياس الدقة (node) بنفس الكود. */
+(function (root) {
+  "use strict";
+
+  /* ---------- تطبيع النص العربي كما يكتبه الطالب ---------- */
+  var DIACRITICS = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
+
+  function normalize(t) {
+    return String(t == null ? "" : t)
+      .replace(DIACRITICS, "")                 // تشكيل وتطويل
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627") // أ إ آ ٱ → ا
+      .replace(/\u0624/g, "\u0648")            // ؤ → و
+      .replace(/\u0626/g, "\u064A")            // ئ → ي
+      .replace(/\u0649/g, "\u064A")            // ى → ي
+      .replace(/\u0629/g, "\u0647")            // ة → ه
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); }) // ٠-٩ → 0-9
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  /* كلمات وظيفية وأدوات سؤال: لا تحمل المضمون، فلا تُحسب في التغطية ولا في الترتيب. */
+  var STOP = {};
+  ("من في على عن الى إلى مع هذا هذه ذلك تلك التي الذي التى الذى هو هي هم ان أن إن كان كانت يكون تكون ما ماذا لماذا ليه ليش ازاي إزاي كيف متى اين أين فين يعني يعنى هل ثم او أو و ف ب ك ل يا ايها أيها "
+   + "اشرح اشرحلي شرح فسر فسرلي وضح وضحلي ابسط أبسط بسط فهمني عرف عرفني تعريف ايه إيه معنى يعرف قول قولي اذكر اذكرلي بين بينلي "
+   + "درس الدرس صفحه صفحة الكتاب كتاب الفصل الوحده الوحدة الجزء الباب ماده مادة منهج المنهج موجوده موجودة كام رقم "
+   + "دي ده دا تاني تانيه تانية تانى الاختيار الخيار اجابه إجابة صح صحيحه صحيحة غلط غلطخ خطا خطأ "
+   + "عايز عاوز اريد أريد ممكن لو عشان علشان بس كمان ايضا أيضا جدا "
+   + "what who why how when where which does did do is was were are the a an of in to for about with and or that this these those it its he she they them his her their there here mean meaning means word words chapter story pass"
+   ).split(/\s+/).forEach(function (w) {
+    if (w) STOP[normalize(w)] = 1;
+  });
+
+  /* جوانب السؤال: الطالب يسأل «كام/معنى/شروط/أنواع» والكتاب يجيب بصيغة أخرى.
+     نُبقيها كلمات مضمون (لا تُحذف) لكن نُعزّز الوثيقة التي تحمل نفس الجانب. */
+  var ASPECTS = {
+    "كم": ["عدد", "اربع", "ثلاث", "اثنتين", "خمس", "سته", "سبعه", "ثمان", "تسع", "عشر", "مائه", "الف", "كام"],
+    "كام": ["عدد", "كام", "اربع", "ثلاث", "خمس", "سته", "عشر"],
+    "معني": ["معني", "يعني", "اي", "المراد", "تعريف"],
+    "تعريف": ["تعريف", "هو", "المراد", "معني"],
+    "شروط": ["شرط", "شروط", "يشترط"],
+    "شرط": ["شرط", "شروط", "يشترط"],
+    "انواع": ["نوع", "انواع", "اقسام", "قسم"],
+    "اركان": ["ركن", "اركان"],
+    "حكم": ["حكم", "واجب", "حرام", "مباح", "مكروه", "فرض", "سنه", "جائز", "يجوز", "لا يجوز"],
+    "دليل": ["قال تعالي", "قوله", "الايه", "حديث", "دليل"],
+    "اسباب": ["سبب", "اسباب", "لان", "لذلك"],
+    "فرق": ["فرق", "بين", "بخلاف", "اما"],
+    "مده": ["مده", "اشهر", "ايام", "سنه", "حول"]
+  };
+
+  var PREFIX = ["وال", "بال", "كال", "فال", "لل", "ال", "و", "ف", "ب", "ك", "ل"];
+
+  var SUFFIX = ["هما", "هم", "هن", "كما", "كم", "نا", "ها", "ات", "ون", "ين", "ان", "يه", "ه", "ي"];
+
+  function stem(w) {
+    for (var i = 0; i < PREFIX.length; i++) {
+      var p = PREFIX[i];
+      if (w.length - p.length >= 3 && w.indexOf(p) === 0) { w = w.slice(p.length); break; }
+    }
+    /* لاحقات شائعة: أنواعه/أنواعها/الهمزات… حتى يلتقي ما يكتبه الطالب بما في الكتاب */
+    for (var j = 0; j < SUFFIX.length; j++) {
+      var sfx = SUFFIX[j];
+      if (w.length - sfx.length >= 3 && w.slice(-sfx.length) === sfx) { w = w.slice(0, -sfx.length); break; }
+    }
+    return w;
+  }
+
+  function tokens(t) {
+    var out = [];
+    normalize(t).split(" ").forEach(function (w) {
+      if (!w) return;
+      /* الأرقام مضمون حتى لو خانة واحدة: معادلات الرياضيات تُعرف بأرقامها */
+      if (/^\d+$/.test(w)) { out.push(w); return; }
+      if (w.length < 2) return;
+      if (STOP[w]) return;
+      var s = stem(w);
+      if (STOP[s]) return;
+      if (s.length < 2) return;
+      out.push(s);
+    });
+    return out;
+  }
+
+  function contentTokens(t) { return tokens(t); }
+
+  /* ---------- بناء الفهرس ---------- */
+  var IDX = null;
+
+  function subjectName(sid) {
+    var list = root.SUBJECTS || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === sid) return list[i].name;
+    return sid;
+  }
+
+  function lessonMeta(key) {
+    var parts = String(key).split(":");
+    var sid = parts[0], ui = +parts[1], li = +parts[2];
+    var o = (root.OUTLINE || {})[sid];
+    var unit = o && o.units && o.units[ui] ? o.units[ui] : null;
+    var les = unit && unit.lessons && unit.lessons[li] ? unit.lessons[li] : null;
+    return {
+      sid: sid, subject: subjectName(sid),
+      unit: unit ? unit.title : "", unitPage: unit && unit.page ? "ص " + unit.page : "",
+      lesson: les ? les.title : "", lessonPage: les && les.page ? "ص " + les.page : ""
+    };
+  }
+
+  function buildIndex() {
+    var docs = [];
+    var LESSONS = root.LESSONS || {}, OUTLINE = root.OUTLINE || {}, QUIZZES = root.QUIZZES || {};
+
+    Object.keys(LESSONS).forEach(function (k) {
+      var L = LESSONS[k], sid = k.split(":")[0], meta = lessonMeta(k);
+      (L.summary || []).forEach(function (par, i) {
+        docs.push({
+          kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages || "", idx: i,
+          text: par, source: L.source || "", meta: meta, simple: false
+        });
+      });
+      (L.keyPoints || []).forEach(function (kp) {
+        docs.push({
+          kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages || "", idx: 90,
+          text: kp, source: L.source || "", meta: meta, simple: false
+        });
+      });
+      (L.simple || []).forEach(function (sp, i) {
+        docs.push({
+          kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages || "", idx: 200 + i,
+          text: sp, source: L.source || "", meta: meta, simple: true
+        });
+      });
+    });
+
+    Object.keys(OUTLINE).forEach(function (sid) {
+      var o = OUTLINE[sid] || {};
+      (o.units || []).forEach(function (u, ui) {
+        docs.push({
+          kind: "outline", sid: sid, title: u.title, page: u.page ? "ص " + u.page : "",
+          text: u.title, unit: ui, meta: lessonMeta(sid + ":" + ui + ":0")
+        });
+        (u.lessons || []).forEach(function (l, li) {
+          docs.push({
+            kind: "outline", sid: sid, title: l.title, page: l.page ? "ص " + l.page : "",
+            text: l.title, unit: ui, lesson: li, key: sid + ":" + ui + ":" + li,
+            meta: lessonMeta(sid + ":" + ui + ":" + li)
+          });
+        });
+      });
+    });
+
+    Object.keys(QUIZZES).forEach(function (qid) {
+      var bank = QUIZZES[qid];
+      (bank.questions || []).forEach(function (q, i) {
+        var code = qid + ":q" + (i + 1);
+        var opts = q.options || [];
+        docs.push({
+          kind: "quiz", key: code, sid: bank.subjectId || qid, title: q.q,
+          page: q.page || "", source: q.source || bank.source || "",
+          text: [q.q].concat(opts).join(" ") + " " + (q.explain || ""),
+          qtext: q.q, options: opts, answer: q.answer != null ? opts[q.answer] : null,
+          explain: q.explain || "", meta: { sid: bank.subjectId || qid, subject: subjectName(bank.subjectId || qid) }
+        });
+      });
+    });
+
+    var df = {}, total = 0;
+    docs.forEach(function (d) {
+      var seen = {}, ts = tokens(d.text + " " + d.title);
+      d.len = ts.length; total += d.len;
+      d.tf = {};
+      ts.forEach(function (t) {
+        d.tf[t] = (d.tf[t] || 0) + 1;
+        if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; }
+      });
+      d.ntext = normalize(d.text + " " + d.title);
+    });
+
+    IDX = { docs: docs, df: df, n: docs.length, avg: total / Math.max(1, docs.length) };
+    return IDX;
+  }
+
+  function idx() { return IDX || buildIndex(); }
+
+  function tl0(d) { return d.__tl || (d.__tl = normalize(d.title)); }
+
+  /* مسرد عبور بين العربي والإنجليزي لمادة القارئ الإنجليزي: الطالب يسأل بالعربي والكتاب بالإنجليزية.
+     مسرد فقط (أسماء الأعلام وكلمات المتن)، وليس ترجمة آلية. */
+  var CROSS = {
+    "ماري": "mary", "مارثا": "martha", "ديكون": "dickon", "كرافن": "craven", "ميدلوك": "medlock",
+    "جنينه": "garden", "حديقه": "garden", "مفتاح": "key", "كوليرا": "cholera", "عصفور": "robin",
+    "عم": "uncle", "خادمه": "maid", "بيت": "manor", "قصر": "manor", "باب": "door", "بذور": "seeds",
+    "شجره": "tree", "غرفه": "room", "انجلترا": "england", "الهند": "india", "يتيم": "orphan",
+    "قصه": "story", "فصل": "chapter", "شخصيه": "character", "معني": "mean", "كلمه": "word"
+  };
+
+  /* ---------- بحث BM25 + تعزيز العبارة والعنوان ---------- */
+  function search(q, opts) {
+    opts = opts || {};
+    var ix = idx();
+    var qs = tokens(q);
+    if (!qs.length) return [];
+    var uniq = [];
+    qs.forEach(function (t) { if (uniq.indexOf(t) < 0) uniq.push(t); });
+    var phrase = normalize(q);
+    var k1 = 1.2, b = 0.75;
+
+    /* توسيع بالمسرد: كلمات إنجليزية مكافئة لكلمات عربية في السؤال */
+    var extra = [];
+    normalize(q).split(" ").forEach(function (w) {
+      var e = CROSS[w] || CROSS[stem(w)];
+      if (e && extra.indexOf(e) < 0) extra.push(e);
+    });
+
+    var scored = ix.docs.map(function (d) {
+      var sc = 0, hits = 0;
+      uniq.forEach(function (t) {
+        var f = d.tf[t] || 0;
+        if (!f) return;
+        hits++;
+        var idf = Math.log(1 + ix.n / (1 + (ix.df[t] || 0)));
+        sc += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / Math.max(1, ix.avg)));
+      });
+      if (!hits) {
+        /* لا مطابقة عربية: قد يكون السؤال عربيًّا والمادة إنجليزية */
+        var exHits = 0;
+        extra.forEach(function (t) { if (d.tf[t]) exHits++; });
+        if (!exHits) return null;
+        sc = 1.2 * exHits;
+        extra.forEach(function (t) { if (tl0(d).indexOf(t) >= 0) sc += 0.9; });
+        if (d.kind === "lesson") sc *= 1.12;
+        return { d: d, sc: sc, cover: 0.5, hits: 1, cross: true };
+      }
+      var cover = hits / uniq.length;
+      extra.forEach(function (t) { if (d.tf[t]) sc += 0.6; });
+      var tl = normalize(d.title);
+      var titleHits = 0;
+      uniq.forEach(function (t) { if (tl.indexOf(t) >= 0) titleHits++; });
+      if (titleHits) {
+        /* مطابقة عنوان الدرس أهم من تكرار الكلمة داخل نصه */
+        sc += 1.6 * titleHits * (d.kind === "lesson" ? 1 : 0.6);
+        if (titleHits === uniq.length) sc += 1.5;
+      }
+      if (tl && phrase && tl.indexOf(phrase) >= 0) sc += 1.2;
+      if (phrase.length > 8 && d.ntext.indexOf(phrase) >= 0) sc += 1.6;
+      sc *= 0.55 + 0.45 * cover;                       // تغطية كلمات السؤال
+      /* سؤال رقمي: الخيارات التي فيها أرقام هي المقصودة */
+      if (/\b(كام|كم)\b/.test(normalize(q)) && d.options) {
+        var nums = d.options.filter(function (o) { return /[0-9\u0660-\u0669]/.test(String(o)); }).length;
+        if (nums) sc += 0.7 + 0.1 * nums;
+      }
+      /* تعزيز الجانب: «كام/شروط/معنى/حكم» */
+      var qn = normalize(q);
+      Object.keys(ASPECTS).forEach(function (k) {
+        if (qn.indexOf(k) < 0) return;
+        var words = ASPECTS[k], hitA = 0;
+        words.forEach(function (w) { if (d.ntext.indexOf(normalize(w)) >= 0) hitA++; });
+        if (hitA) sc += 0.5 + 0.12 * hitA;
+      });
+      if (d.kind === "lesson") sc *= 1.12;
+      if (opts.preferSimple && d.simple) sc *= 1.4;
+      if (opts.kind && d.kind !== opts.kind) sc *= 0.35;
+      return { d: d, sc: sc, cover: cover, hits: hits };
+    }).filter(function (x) {
+      if (!x || x.sc <= 0) return false;
+      var need = uniq.length >= 3 ? 0.4 : (uniq.length === 2 ? 0.5 : 1);
+      return x.cover >= need;
+    });
+
+    scored.sort(function (a, b2) { return b2.sc - a.sc; });
+    return scored.slice(0, opts.limit || 8);
+  }
+
+  /* ---------- تحديد نوع السؤال ---------- */
+  var RE_LOCATE = /(فين|فىن|اين|أين|مكان الدرس|مكانه في المنهج|صفحه كام|صفحة كام|رقم الصفح|في اي درس|في أى درس|في انهي درس|في انهى درس|في أي وحده|في اي وحده|في أي فصل)/;
+  var RE_WHY = /(ليه|لماذا|ليش|علشان ايه|عشان ايه|ازاي صح|إزاي صح|ازاى صح|صح ليه|غلط ليه|الخيار التاني|الاختيار التاني|الاجابه دي|الإجابة دي|تصحيح)/;
+  var RE_SIMPLE = /(ابسط|أبسط|بسط|اشرح|اشرحلي|فسر|وضح|فهمني|مبسط|بسيط|بشرح بسيط|قوللي ببساطه|ببساطة)/;
+
+  function intentOf(q) {
+    var n = normalize(q);
+    if (/اذكر|عدّد|عدد|بين |وضح/.test(n) && !/ابسط|أبسط|فهمني|بسط/.test(n)) return "lookup";
+    if (RE_LOCATE.test(n)) return "locate";
+    if (RE_WHY.test(n)) return "why";
+    if (RE_SIMPLE.test(n)) return "simplify";
+    return "lookup";
+  }
+
+  /* ---------- الإجابة ---------- */
+  var REFUSAL = "السؤال ده مش في المادة اللي عندي، ومش هخمّن. اللي أقدر أجاوب منه: الدروس المكتوبة، فهارس المنهج بصفحاتها، وبنك الأسئلة بمصادره. جرّب تسأل عن درس أو قاعدة أو سؤال منهم.";
+
+  function bestLessonDocs(res) {
+    var byKey = {};
+    res.forEach(function (r) {
+      if (r.d.kind !== "lesson") return;
+      if (!byKey[r.d.key]) byKey[r.d.key] = { key: r.d.key, docs: [], score: 0 };
+      byKey[r.d.key].docs.push(r.d);
+      byKey[r.d.key].score = Math.max(byKey[r.d.key].score, r.sc);
+    });
+    var list = Object.keys(byKey).map(function (k) { return byKey[k]; });
+    list.sort(function (a, b) { return b.score - a.score; });
+    return list;
+  }
+
+  function bestQuizDocs(res) {
+    var byKey = {};
+    res.forEach(function (r) {
+      if (r.d.kind !== "quiz") return;
+      if (!byKey[r.d.key] || byKey[r.d.key].score < r.sc) byKey[r.d.key] = { doc: r.d, score: r.sc };
+    });
+    return Object.keys(byKey).map(function (k) { return byKey[k]; })
+      .sort(function (a, b) { return b.score - a.score; });
+  }
+
+  function ask(q) {
+    var intent = intentOf(q);
+    var res = search(q, { preferSimple: intent === "simplify", limit: 12 });
+    if (!res.length || res[0].sc < 1.0) {
+      return { intent: intent, refused: true, text: REFUSAL, refs: [] };
+    }
+    /* سؤال غامض: تغطية ضعيفة وسؤال قصير ⇒ رفض بدل أقرب شيء */
+    if (!res[0].cross && res[0].cover < 0.6 && res[0].sc < 3.2 && res[0].d.kind === "quiz") {
+      return { intent: intent, refused: true, text: REFUSAL, refs: [] };
+    }
+
+    if (intent === "locate") {
+      var ol = res.filter(function (r) { return r.d.kind === "outline" || r.d.kind === "lesson"; });
+      var pickLoc = ol[0] || res[0];
+      var m = pickLoc.d.meta || lessonMeta(pickLoc.d.key || "");
+      var title = pickLoc.d.kind === "outline" ? pickLoc.d.title : pickLoc.d.title;
+      var text = "المادة: " + (m.subject || subjectName(pickLoc.d.sid)) +
+        (m.unit ? " · " + m.unit : "") +
+        " · الدرس: " + (m.lesson || title) +
+        (pickLoc.d.page || m.lessonPage ? " · " + (pickLoc.d.page || m.lessonPage) : "");
+      return { intent: intent, refused: false, text: text, doc: pickLoc.d, refs: res.slice(1, 4).map(function (r) { return r.d; }) };
+    }
+
+    if (intent === "why") {
+      var qs = bestQuizDocs(res);
+      if (qs.length) {
+        var it = qs[0].doc;
+        var out = "الإجابة الصحيحة: " + (it.answer || "—") + ".\n" + it.explain +
+          "\nالمصدر: " + it.source + " — " + it.page;
+        var ruleDoc = res.filter(function (r) { return r.d.kind === "lesson" && !r.d.simple; })[0];
+        if (ruleDoc) out += "\nالقاعدة المنصوصة: " + ruleDoc.d.text + "\n(" + (ruleDoc.d.source || "") + " — " + (ruleDoc.d.page || "") + ")";
+        return { intent: intent, refused: false, text: out, doc: it, refs: res.slice(1, 4).map(function (r) { return r.d; }) };
+      }
+    }
+
+    if (intent === "simplify") {
+      var lessons = bestLessonDocs(res);
+      if (lessons.length) {
+        var L = root.LESSONS[lessons[0].key];
+        var body;
+        if (L && L.simple && L.simple.length) {
+          body = L.simple.slice(0, 3).map(function (p, i) { return (i + 1) + ". " + p; }).join("\n");
+        } else {
+          /* مفيش نسخة مبسطة مكتوبة: نركّز إجابة الدرس على الجملة/الجملتين اللي بتجاوب السؤال
+             بدل ما نرمي الدرس كله، ونقول إن ده مقتطف من نص الكتاب. */
+          var qs2 = tokens(q);
+          var sents = [];
+          (L ? L.summary : []).forEach(function (par) {
+            String(par).split(/(?<=[.؛!؟])\s+|\n/).forEach(function (sn) {
+              sn = String(sn).trim();
+              if (sn.length > 25) sents.push(sn);
+            });
+          });
+          var ranked = sents.map(function (sn) {
+            var ts = tokens(sn), hit = 0;
+            qs2.forEach(function (t) { if (ts.indexOf(t) >= 0) hit++; });
+            return { sn: sn, sc: hit + (sn.length < 220 ? 0.3 : 0) };
+          }).sort(function (a, b) { return b.sc - a.sc; });
+          var pick = ranked.filter(function (r) { return r.sc > 0; }).slice(0, 2);
+          if (!pick.length) pick = ranked.slice(0, 2);
+          body = pick.map(function (r, i) { return (i + 1) + ". " + r.sn; }).join("\n") +
+            "\n(مقتطف من نص الدرس؛ افتح الدرس للشرح الكامل.)";
+        }
+        var meta = lessonMeta(lessons[0].key);
+        return {
+          intent: intent, refused: false,
+          text: L.title + "\n" + body + "\nالمصدر: " + (L.source || "") + " — " + (L.pages || ""),
+          doc: lessons[0].docs[0], lessonKey: lessons[0].key,
+          refs: res.slice(1, 4).map(function (r) { return r.d; })
+        };
+      }
+    }
+
+    /* lookup: تعريف/قاعدة/معلومة */
+    var lessons2 = bestLessonDocs(res), quizzes = bestQuizDocs(res);
+    var bestL = lessons2[0], bestQ = quizzes[0];
+    if (bestL && (!bestQ || bestL.score >= bestQ.score * 0.72)) {
+      var LD = root.LESSONS[bestL.key] || {};
+      var mm = lessonMeta(bestL.key);
+      var paras = bestL.docs.slice(0, 3).map(function (d) { return d.text; });
+      return {
+        intent: intent, refused: false,
+        text: (LD.title || "") + "\n" + paras.join("\n") +
+          "\nالمصدر: " + (LD.source || "") + " — " + (LD.pages || "") +
+          (mm.unit ? "\n" + mm.subject + " · " + mm.unit : ""),
+        doc: bestL.docs[0], lessonKey: bestL.key,
+        refs: res.slice(1, 4).map(function (r) { return r.d; })
+      };
+    }
+    if (bestQ) {
+      var it2 = bestQ.doc;
+      return {
+        intent: intent, refused: false,
+        text: it2.qtext + "\nالإجابة الصحيحة: " + (it2.answer || "—") + ".\n" + it2.explain +
+          "\nالمصدر: " + it2.source + " — " + it2.page,
+        doc: it2, refs: res.slice(1, 4).map(function (r) { return r.d; })
+      };
+    }
+    return { intent: intent, refused: true, text: REFUSAL, refs: [] };
+  }
+
+  root.ASSIST = {
+    normalize: normalize, tokens: tokens, stem: stem,
+    search: search, ask: ask, buildIndex: buildIndex,
+    intentOf: intentOf, lessonMeta: lessonMeta, subjectName: subjectName,
+    size: function () { return idx().docs.length; }
+  };
+})(typeof window !== "undefined" ? window : globalThis);
