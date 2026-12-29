@@ -197,3 +197,5 @@ body.focusing{overflow:hidden}
 .option.correct{border-color:#2f7d5d;background:#eef7f2}
 .option.wrong{border-color:#b4452f;background:#fdf0ea}
 .option:disabled{cursor:default;opacity:.95}
+.ask{flex:1;font-family:inherit;font-size:15px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fcfbf7}
+.ask:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,165,60,.15)}
