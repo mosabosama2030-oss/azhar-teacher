@@ -50,6 +50,18 @@
     return h12 + ":" + m + " " + suf;
   }
   function subj(id) { for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].id === id) return SUBJECTS[i]; return null; }
+
+  /* نوع مصدر المادة: كتب الأزهر الرسمية أو منهج الوزارة للمواد التي لا كتاب أزهري لها. */
+  function srcTypeOf(sid) {
+    var o = (typeof OUTLINE !== "undefined" && OUTLINE) ? OUTLINE[sid] : null;
+    return (o && o.sourceType) || "azhar";
+  }
+  function srcAllowed(sid) {
+    var s = state.settings.sources || {}, t = srcTypeOf(sid);
+    if (t === "ministry") return s.ministry !== false;
+    if (t === "external") return s.external !== false;
+    return s.azhar !== false;
+  }
   function activeExams() { return EXAMS.filter(function (e) { return !(e.optional && state.settings.track !== "model"); }); }
   function examsByDate() {
     var out = [], map = {};
@@ -61,11 +73,29 @@
   }
 
   /* ---------- plan generation ---------- */
-  var SLOT_TIMES = [
-    { label: "٤:٠٠ – ٥:٠٠ م", minutes: 60 },
-    { label: "٦:٠٠ – ٧:٠٠ م", minutes: 60 },
-    { label: "٨:٠٠ – ٩:٠٠ م", minutes: 60 }
-  ];
+  function planCfg() {
+    var p = state.settings.plan || {};
+    return {
+      hours: Math.min(6, Math.max(1, p.hours == null ? 3 : p.hours)),
+      start: /^\d{1,2}:\d{2}$/.test(p.start || "") ? p.start : "16:00",
+      rest: p.rest === undefined ? "friday" : p.rest
+    };
+  }
+
+  function hhmm12(m) {
+    var h = Math.floor(m / 60) % 24, mm = m % 60;
+    return clock(pad(h) + ":" + pad(mm));
+  }
+
+  /* مواعيد الجلسات تُحسب من إعدادات الخطة: عدد الساعات وبداية أول جلسة، بفاصل ساعة بين الجلستين. */
+  function slots() {
+    var cfg = planCfg(), out = [], base = minutes(cfg.start);
+    for (var i = 0; i < cfg.hours; i++) {
+      var a = base + i * 120;
+      out.push({ label: hhmm12(a) + " – " + hhmm12(a + 60), minutes: 60 });
+    }
+    return out;
+  }
 
   var KIND = {
     quran: "memorise", osoul1: "memorise", osoul2: "memorise", culture: "memorise", arabic2: "memorise",
@@ -131,6 +161,7 @@
   }
 
   function buildPlan() {
+    var SLOTS = slots(), pcfg = planCfg();
     var exams = activeExams();
     var bySub = {};
     exams.forEach(function (e) { if (!bySub[e.subjectId]) bySub[e.subjectId] = { id: e.subjectId, date: e.date }; });
@@ -141,7 +172,7 @@
     while (d <= CONFIG.lastExam) { days.push(d); d = addDays(d, 1); }
 
     var sim = { lessons: JSON.parse(JSON.stringify(state.progress.lessons || {})) };
-    var capacity = days.reduce(function (n, day) { return n + (examDates[day] ? 1 : SLOT_TIMES.length); }, 0);
+    var capacity = days.reduce(function (n, day) { return n + (examDates[day] ? 1 : SLOTS.length); }, 0);
     var wsum = subs.reduce(function (n, s) { return n + weakBoost(s.id); }, 0);
     var target = {}, doneCount = {};
     subs.forEach(function (s) {
@@ -157,19 +188,26 @@
       var locked = subs.filter(function (s) { return s.date === tomorrow; });
       var out = { date: day, weekday: weekdayOf(day), isExam: isExamDay, slots: [], dropped: [], locked: locked.length > 0 };
 
+      /* يوم الراحة الأسبوعي: لا جلسات فيه إلا لو كان يوم امتحان. */
+      if (!isExamDay && pcfg.rest !== "none" && weekdayOf(day) === pcfg.rest) {
+        out.rest = true;
+        plan.push(out);
+        return;
+      }
+
       if (locked.length) {
         var sid = locked[0].id, todayUsed = {};
-        for (var i = 0; i < SLOT_TIMES.length; i++) {
+        for (var i = 0; i < SLOTS.length; i++) {
           var pick = pickLesson(sid, day, sim, todayUsed);
           if (pick.key) todayUsed[pick.key] = 1;
           markSim(sim, sid, day, pick);
           out.slots.push({
             key: day + "-L" + i, subjectId: sid, title: shortName(sid) + " · " + pick.title,
-            meta: SLOT_TIMES[i].label + " · " + PASS_LABEL[pick.pass] + " · امتحانه بكرة", minutes: 60
+            meta: SLOTS[i].label + " · " + PASS_LABEL[pick.pass] + " · امتحانه بكرة", minutes: 60
           });
         }
         lastDay[sid] = day;
-        doneCount[sid] = (doneCount[sid] || 0) + SLOT_TIMES.length;
+        doneCount[sid] = (doneCount[sid] || 0) + SLOTS.length;
         out.dropped = subs.filter(function (s) { return s.date > tomorrow; })
           .map(function (s) { return shortName(s.id); }).slice(0, 3);
       } else if (isExamDay) {
@@ -179,13 +217,13 @@
           markSim(sim, nxt.id, day, pk);
           out.slots.push({
             key: day + "-E", subjectId: nxt.id, title: shortName(nxt.id) + " · " + pk.title,
-            meta: "٦:٠٠ – ٧:٠٠ م · مراجعة خفيفة بعد الامتحان · " + PASS_LABEL[pk.pass], minutes: 60
+            meta: (SLOTS[1] || SLOTS[0]).label + " · مراجعة خفيفة بعد الامتحان · " + PASS_LABEL[pk.pass], minutes: 60
           });
           lastDay[nxt.id] = day;
         }
       } else {
         var used = {}, kinds = {}, todayUsed = {};
-        for (var j = 0; j < SLOT_TIMES.length; j++) {
+        for (var j = 0; j < SLOTS.length; j++) {
           var cands = subs.filter(function (s) {
             if (used[s.id] || !(s.date > day)) return false;
             var gap = daysBetween(day, s.date);
@@ -217,7 +255,7 @@
           markSim(sim, pickS.id, day, pl);
           out.slots.push({
             key: day + "-" + j, subjectId: pickS.id, title: shortName(pickS.id) + " · " + pl.title,
-            meta: SLOT_TIMES[j].label + " · " + PASS_LABEL[pl.pass] + " · الامتحان " + fmtDate(pickS.date), minutes: 60
+            meta: SLOTS[j].label + " · " + PASS_LABEL[pl.pass] + " · الامتحان " + fmtDate(pickS.date), minutes: 60
           });
         }
       }
@@ -396,7 +434,14 @@
 
   function viewSubjects() {
     header("subjects", "المواد");
-    var h = '<div class="grid auto">';
+    var hidden = SUBJECTS.filter(function (s) { return !srcAllowed(s.id); });
+    var h = "";
+    if (hidden.length) {
+      h += '<div class="card tight" style="margin-bottom:16px;background:#fdf6e8"><span class="hint">' +
+        'مخفي حسب إعدادات المصادر: ' + hidden.map(function (s) { return s.name; }).join("، ") +
+        ' <button class="ghost-btn dark" data-route-go="settings" style="margin-inline-start:8px">الإعدادات</button></span></div>';
+    }
+    h += '<div class="grid auto">';
     SUBJECTS.forEach(function (s) {
       if (s.optional && state.settings.track !== "model") return;
       var badge = s.status === "verified" ? '<span class="badge ok">المنهج مستخرج</span>'
@@ -489,7 +534,8 @@
 
   function viewQuizzes() {
     header("quizzes", "الاختبارات");
-    var ids = Object.keys(QUIZZES);
+    var all = Object.keys(QUIZZES);
+    var ids = all.filter(function (id) { return srcAllowed(QUIZZES[id].subjectId); });
     var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل سؤال إجابته من نص الكتاب الرسمي بصفحته. النتيجة بتتحفظ على الجهاز.</p></div>';
     if (!ids.length) {
       h += '<div class="card empty"><div class="big">✎</div><div>بنك الأسئلة بيتجهز.</div></div>';
@@ -573,6 +619,7 @@
     startQuizClock(st, mins, q.questions.length);
   }
 
+
   /* ---------- محرك التدريب التكيفي ---------- */
   function engCfg() {
     if (!state.settings.engine) state.settings.engine = {
@@ -615,8 +662,13 @@
     var codes = Object.keys(window.ITEMS || {}).filter(function (c) {
       var it = ITEMS[c];
       if (it.subjectId !== sid) return false;
+      if (!srcAllowed(it.subjectId)) return false;
       if (mode === "essay") return it.type === "essay";
-      return it.type !== "essay";
+      if (mode === "mock") return it.type !== "essay";
+      var pm = cfg.mode || "mixed";
+      if (pm === "mcq") return it.type !== "essay";
+      if (pm === "essay") return it.type === "essay";
+      return true;
     });
     var scored = codes.map(function (c) { return { c: c, s: itemScore(c, ITEMS[c]) }; });
     scored.sort(function (x, y) { return y.s - x.s; });
@@ -788,6 +840,20 @@
 
   function settingsSpec() {
     var spec = [
+      { g: "الخطة", k: "plan.hours", label: "ساعات المذاكرة في اليوم", type: "num", min: 1, max: 6, def: 3,
+        help: "عدد الجلسات اليومية، كل جلسة ساعة. القيمة الافتراضية ٣ ساعات." },
+      { g: "الخطة", k: "plan.start", label: "بداية أول جلسة", type: "time", def: "16:00",
+        help: "تُبنى مواعيد الجلسات من هذه الساعة، بفاصل ساعة بين كل جلستين." },
+      { g: "الخطة", k: "plan.rest", label: "يوم الراحة الأسبوعي", type: "select",
+        options: [["friday", "الجمعة"], ["saturday", "السبت"], ["sunday", "الأحد"], ["none", "بدون يوم راحة"]], def: "friday",
+        help: "اليوم الذي لا تُجدول فيه جلسات. أيام الامتحانات تظل كما هي." },
+      { g: "المصادر", k: "sources.azhar", label: "محتوى كتب الأزهر الرسمية", type: "bool", def: true,
+        help: "دروس وأسئلة المواد المستخرجة من كتب الأزهر. إيقافه يخفي هذه المواد من التدريب وقوائم المتوقع." },
+      { g: "المصادر", k: "sources.ministry", label: "محتوى منهج الوزارة (مواد بلا كتاب أزهري)", type: "bool", def: true,
+        help: "العلوم والرياضيات والدراسات والكمبيوتر من كتب الوزارة؛ امتحان الأزهر قد لا يغطي كل فصولها." },
+      { g: "محرك التدريب", k: "engine.mode", label: "نوع جلسة التدريب", type: "select",
+        options: [["mixed", "مختلط (اختيار من متعدد ومقالي)"], ["mcq", "اختيار من متعدد فقط"], ["essay", "مقالي فقط"]], def: "mixed",
+        help: "يحدد نوع الأسئلة في جلسة التدريب التكيفي. الامتحان التجريبي يظل اختيارًا من متعدد." },
       { g: "محرك التدريب", k: "engine.practiceCount", label: "عدد أسئلة جلسة التدريب", type: "num", min: 5, max: 30, def: 10,
         help: "عدد الأسئلة في كل جلسة تدريب تكيفي." },
       { g: "محرك التدريب", k: "engine.mockCount", label: "عدد أسئلة الامتحان التجريبي", type: "num", min: 10, max: 40, def: 20,
@@ -842,6 +908,8 @@
           h += '</select>';
         } else if (e.type === "text") {
           h += '<input type="date" data-set="' + e.k + '" data-type="text" value="' + esc(v || "") + '" style="padding:8px;border-radius:8px">';
+        } else if (e.type === "time") {
+          h += '<input type="time" data-set="' + e.k + '" data-type="time" value="' + esc(v || "16:00") + '" style="padding:8px;border-radius:8px">';
         } else {
           h += '<input type="number" data-set="' + e.k + '" data-type="num" min="' + (e.min || 0) + '" max="' + (e.max || 999) + '" step="' + (e.step || 1) + '" value="' + (v === "" ? "" : v) + '" style="width:90px;padding:8px;border-radius:8px">';
         }
@@ -866,300 +934,6 @@
     });
     var ex2 = view.querySelector("[data-logexport2]");
     if (ex2) ex2.addEventListener("click", exportLog);
-  }
-
-  function viewHow() {
-    header("how", "كيف يعمل");
-    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">شرح بالعربية لما يفعله التطبيق فعلًا، وبجانب كل شرح الرقم الذي يستخدمه الآن.</p></div>';
-    var cfg = engCfg();
-    var blocks = [
-      { t: "اختيار الأسئلة", d: "لكل سؤال في المادة درجة: نسبة الخطأ فيه، وكم مضى على آخر مرة، وضعف المادة، وعقوبة إن كان قريب العهد. الأعلى درجة يُختار أولًا، فلا تكرار ولا ترتيب ثابت.", v: "عقوبة التكرار القريب: " + cfg.recentPenaltyHours + " ساعة" },
-      { t: "المراجعة المتباعدة", d: "السؤال الذي أخطأت فيه يعود في اليوم التالي، والذي أجبت عنه صحيحًا يتأخر عوده. الفواصل: " + (cfg.intervals || []).join(" / ") + " يومًا.", v: "أول فاصل: " + (cfg.intervals ? cfg.intervals[0] : 1) + " يوم" },
-      { t: "توزيع الوقت", d: "زمن كل ورقة من الجدول المعتمد، وزمن السؤال = زمن الورقة ÷ عدد الأسئلة. الساعة تتحول إلى تحذير عند تجاوز زمن السؤال، وإلى أحمر عند تجاوز زمن الورقة.", v: "حد التحذير: " + cfg.overFactor + " × زمن السؤال" },
-      { t: "الأوزان", d: "الخطة توزّع الجلسات بحسب وزن كل مادة، والمادة الضعيفة تزيد أولويتها. يمكن تغيير كل وزن من صفحة الإعدادات.", v: "عدد المواد: " + SUBJECTS.length },
-      { t: "التصحيح", d: "اختيار من متعدد يُصحح تلقائيًا. كل إجابة تُسجل بكود السؤال ومصدره والزمن، فتظهر في السجل وتؤثر في الجلسة التالية.", v: "أسئلة مسجلة: " + Object.keys(window.ITEMS || {}).length },
-      { t: "التكيف", d: "نتيجة كل جلسة تغيّر ترتيب الأسئلة في الجلسة التالية، وأضعف النقاط تُعرض في نهاية كل جلسة.", v: "طول جلسة التدريب: " + cfg.practiceCount + " سؤال" }
-    ];
-    blocks.forEach(function (b) {
-      h += '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px;font-size:17px">' + esc(b.t) + '</h3>' +
-        '<p style="margin:0 0 8px;line-height:1.9">' + esc(b.d) + '</p>' +
-        '<span class="badge muted">' + esc(b.v) + '</span></div>';
-    });
-    view.innerHTML = h;
-    bind();
-  }
-
-  function viewLog() {
-    header("log", "السجل والتحليلات");
-    var st = logStats(), rows = (state.log || []).slice().reverse();
-    var sortKey = state.logSort || "recent";
-    if (sortKey === "subject") rows.sort(function (a, b) { return a.subjectId < b.subjectId ? -1 : 1; });
-    if (sortKey === "wrong") rows.sort(function (a, b) { return (a.correct ? 1 : 0) - (b.correct ? 1 : 0); });
-    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل إجابة تُسجَّل بكود السؤال ومصدره والزمن والنتيجة. السجل محفوظ على الجهاز، ويُصدَّر ملفًا في أي وقت.</p></div>';
-    h += '<div class="grid two"><div class="card"><div class="stat"><span class="v">' + st.total + '</span><span class="k">إجابة مسجلة</span></div></div>' +
-      '<div class="card"><div class="stat"><span class="v">' + (st.total ? Math.round(st.right / st.total * 100) : 0) + '%</span><span class="k">دقة كلية</span></div></div></div>';
-    h += '<h2 class="section">بالمادة</h2><div class="card"><table class="tbl"><thead><tr><th>المادة</th><th>محاولات</th><th>صحيحة</th><th>دقة</th><th>متوسط الزمن</th></tr></thead><tbody>';
-    Object.keys(st.bySub).forEach(function (sid) {
-      var s = st.bySub[sid];
-      h += '<tr><td>' + esc(shortName(sid)) + '</td><td>' + s.n + '</td><td>' + s.ok + '</td><td>' + Math.round(s.ok / s.n * 100) + '%</td><td>' + mmss(s.secs / s.n) + '</td></tr>';
-    });
-    if (!Object.keys(st.bySub).length) h += '<tr><td colspan="5" class="hint">لا يوجد سجل بعد.</td></tr>';
-    h += '</tbody></table></div>';
-    h += '<h2 class="section">آخر الإجابات</h2>' +
-      '<div class="card tight" style="margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
-      '<button class="ghost-btn dark" data-logsort="recent">الأحدث</button>' +
-      '<button class="ghost-btn dark" data-logsort="subject">بالمادة</button>' +
-      '<button class="ghost-btn dark" data-logsort="wrong">الأخطاء أولًا</button>' +
-      '<button class="primary-btn" data-logexport="1">تصدير السجل</button></div>';
-    h += '<div class="card"><table class="tbl"><thead><tr><th>التاريخ</th><th>المادة</th><th>السؤال</th><th>النتيجة</th><th>الزمن</th><th>المصدر</th></tr></thead><tbody>';
-    rows.slice(0, 40).forEach(function (r) {
-      var it = (window.ITEMS || {})[r.code];
-      var when = r.at ? new Date(r.at) : null;
-      var ds = when ? (when.getDate() + "/" + (when.getMonth() + 1) + " " + (when.getHours() < 10 ? "0" : "") + when.getHours() + ":" + (when.getMinutes() < 10 ? "0" : "") + when.getMinutes()) : "";
-      h += '<tr><td class="hint">' + ds + '</td><td>' + esc(shortName(r.subjectId)) + '</td>' +
-        '<td>' + esc(it ? it.text.slice(0, 60) : r.code) + '</td>' +
-        '<td>' + (r.correct ? "✔" : "✘") + '</td><td>' + mmss(r.secs || 0) + '</td>' +
-        '<td class="hint">' + esc(it ? (it.source + " — " + it.page) : "") + '</td></tr>';
-    });
-    if (!rows.length) h += '<tr><td colspan="6" class="hint">لا يوجد سجل بعد. ابدأ اختبارًا ليظهر هنا.</td></tr>';
-    h += '</tbody></table></div>';
-    view.innerHTML = h;
-    bind();
-    Array.prototype.forEach.call(view.querySelectorAll("[data-start]"), function (b) {
-      b.addEventListener("click", function () { startSession(b.getAttribute("data-start"), b.getAttribute("data-mode")); });
-    });
-    var eshow = view.querySelector("[data-essayshow]");
-    if (eshow) eshow.addEventListener("click", function () {
-      var ss = state.session, it = ITEMS[ss.queue[ss.idx]];
-      var txt = (document.getElementById("essaybox") || {}).value || "";
-      var total = (it.rubric || []).reduce(function (n, r) { return n + r.mark; }, 0);
-      ss.times[ss.idx] = Math.round((Date.now() - (ss.qStart || Date.now())) / 1000);
-      ss.answers.push({ i: ss.idx, written: txt, rub: {}, mark: 0, total: total, correct: false });
-      render();
-    });
-    Array.prototype.forEach.call(view.querySelectorAll("[data-rub]"), function (cb) {
-      cb.addEventListener("change", function () {
-        var ss = state.session, a = ss.answers[ss.idx], it = ITEMS[ss.queue[ss.idx]];
-        a.rub = a.rub || {};
-        a.rub[cb.getAttribute("data-rub")] = cb.checked;
-        var mark = 0;
-        (it.rubric || []).forEach(function (r, ri) { if (a.rub[ri]) mark += r.mark; });
-        a.mark = mark;
-        a.correct = a.total ? (mark / a.total) >= 0.5 : false;
-        render();
-      });
-    });
-    var esave = view.querySelector("[data-essaysave]");
-    if (esave) esave.addEventListener("click", function () {
-      var ss = state.session, a = ss.answers[ss.idx], it = ITEMS[ss.queue[ss.idx]];
-      recordAttempt({ code: it.code, subjectId: it.subjectId, chosen: null, correct: a.correct,
-        secs: ss.times[ss.idx], mode: ss.mode, type: "essay", mark: a.mark, total: a.total });
-      ss.idx++; ss.qStart = Date.now();
-      if (ss.idx >= ss.queue.length) ss.done = true;
-      render();
-    });
-    Array.prototype.forEach.call(view.querySelectorAll("[data-sopt]"), function (b) {
-      b.addEventListener("click", function () {
-        var ss = state.session; if (!ss) return;
-        if (ss.answers.length > ss.idx) return;
-        var it = ITEMS[ss.queue[ss.idx]], i = +b.getAttribute("data-sopt");
-        ss.times[ss.idx] = Math.round((Date.now() - (ss.qStart || Date.now())) / 1000);
-        ss.answers.push({ i: ss.idx, chosen: i, correct: i === it.answer });
-        recordAttempt({ code: it.code, subjectId: it.subjectId, chosen: i, correct: i === it.answer, secs: ss.times[ss.idx], mode: ss.mode });
-        render();
-      });
-    });
-    Array.prototype.forEach.call(view.querySelectorAll("[data-snext]"), function (b) {
-      b.addEventListener("click", function () {
-        var ss = state.session; if (!ss) return;
-        ss.idx++; ss.qStart = Date.now();
-        if (ss.idx >= ss.queue.length) { ss.done = true; }
-        render();
-      });
-    });
-    Array.prototype.forEach.call(view.querySelectorAll("[data-again]"), function (b) {
-      b.addEventListener("click", function () { startSession(b.getAttribute("data-again"), b.getAttribute("data-mode")); });
-    });
-    Array.prototype.forEach.call(view.querySelectorAll("[data-logsort]"), function (b) {
-      b.addEventListener("click", function () { state.logSort = b.getAttribute("data-logsort"); render(); });
-    });
-    var ex = view.querySelector("[data-logexport]");
-    if (ex) ex.addEventListener("click", exportLog);
-  }
-
-  function viewProgress() {
-    header("progress", "التقدم");
-    var plan = buildPlan(), total = 0, done = 0, per = {};
-    plan.forEach(function (d) { d.slots.forEach(function (s) {
-      total++; if (state.progress.slots[s.key]) { done++; per[s.subjectId] = (per[s.subjectId] || 0) + 1; }
-    }); });
-    var pct = total ? Math.round(done / total * 100) : 0;
-    var h = '<div class="grid two"><div class="card"><div class="stat"><span class="v">' + pct + '%</span><span class="k">إنجاز الخطة</span></div>' +
-      '<div class="bar" style="margin-top:12px"><span style="width:' + pct + '%"></span></div></div>' +
-      '<div class="card"><div class="stat"><span class="v">' + done + " / " + total + '</span><span class="k">جلسة مراجعة</span></div></div></div>';
-    var qids = Object.keys(state.progress.quizzes || {});
-    if (qids.length) {
-      h += '<h2 class="section">الاختبارات</h2><div class="card">';
-      qids.forEach(function (id) {
-        var r = state.progress.quizzes[id], q = QUIZZES[id];
-        h += '<div class="lesson"><span>' + esc(q ? q.title : id) + '</span><span class="pg">أفضل ' + r.best + ' من ' + (q ? q.questions.length : '?') + '</span></div>';
-      });
-      h += '</div>';
-    }
-    h += '<h2 class="section">بالمواد</h2><div class="card">';
-    Object.keys(per).forEach(function (k) {
-      h += '<div class="lesson"><span>' + esc(shortName(k)) + '</span><span class="pg">' + per[k] + ' جلسة</span></div>';
-    });
-    if (!Object.keys(per).length) h += '<p class="hint">لسه مفيش جلسات متعلمة.</p>';
-    h += '</div>';
-    view.innerHTML = h;
-    bind();
-  }
-
-
-  /* ---------- المساعد: بحث في مادة التطبيق فقط ---------- */
-  function normAr(t) {
-    return String(t == null ? "" : t)
-      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
-      .replace(/[\u0623\u0625\u0622]/g, "\u0627")
-      .replace(/\u0649/g, "\u064A")
-      .replace(/\u0629/g, "\u0647")
-      .replace(/[^\p{L}\p{N}\s]/gu, " ")
-      .toLowerCase();
-  }
-  function stem(w) {
-    var pre = ["وال", "بال", "كال", "فال", "لل", "ال", "و", "ف", "ب", "ك", "ل"];
-    for (var i = 0; i < pre.length; i++) {
-      var p = pre[i];
-      if (w.length - p.length >= 3 && w.indexOf(p) === 0) { w = w.slice(p.length); break; }
-    }
-    return w;
-  }
-  function toks(t) {
-    return normAr(t).split(/\s+/)
-      .filter(function (w) { return w.length > 1; })
-      .map(stem);
-  }
-
-  var IDX = null;
-  function buildIndex() {
-    var docs = [];
-    Object.keys(LESSONS).forEach(function (k) {
-      var L = LESSONS[k], sid = k.split(":")[0];
-      L.summary.forEach(function (par, i) {
-        docs.push({ kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages, text: par, idx: i, source: L.source });
-      });
-      (L.keyPoints || []).forEach(function (kp) {
-        docs.push({ kind: "lesson", key: k, sid: sid, title: L.title, page: L.pages, text: kp, idx: 99, source: L.source });
-      });
-    });
-    Object.keys(OUTLINE).forEach(function (sid) {
-      var o = OUTLINE[sid];
-      (o.units || []).forEach(function (u, ui) {
-        docs.push({ kind: "outline", sid: sid, title: u.title, page: u.page ? "ص " + u.page : "", text: u.title, unit: ui });
-        (u.lessons || []).forEach(function (l, li) {
-          docs.push({ kind: "outline", sid: sid, title: l.title, page: "ص " + l.page, text: l.title, unit: ui, lesson: li, key: sid + ":" + ui + ":" + li });
-        });
-      });
-    });
-    Object.keys(QUIZZES).forEach(function (qid) {
-      QUIZZES[qid].questions.forEach(function (q) {
-        docs.push({ kind: "quiz", sid: qid, title: q.q, page: q.page, text: q.q + " " + q.options.join(" "), answer: q.options[q.answer], explain: q.explain, qref: q.q });
-      });
-    });
-    var df = {}, totalLen = 0;
-    docs.forEach(function (d) {
-      var seen = {}, ts = toks(d.text);
-      d.len = ts.length; totalLen += d.len;
-      ts.forEach(function (t) { if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; } });
-      d.tf = {};
-      ts.forEach(function (t) { d.tf[t] = (d.tf[t] || 0) + 1; });
-    });
-    var avgLen = totalLen / Math.max(1, docs.length);
-    IDX = { docs: docs, df: df, n: docs.length, avg: avgLen };
-  }
-
-  function search(q) {
-    if (!IDX) buildIndex();
-    var qs = toks(q);
-    if (!qs.length) return [];
-    var k1 = 1.2, b = 0.75;
-    var scored = IDX.docs.map(function (d) {
-      var sc = 0, hits = 0;
-      qs.forEach(function (t) {
-        var f = d.tf[t] || 0;
-        if (!f) return;
-        hits++;
-        var idf = Math.log(1 + IDX.n / (1 + (IDX.df[t] || 0)));
-        sc += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / Math.max(1, IDX.avg)));
-      });
-      var tl = normAr(d.title);
-      qs.forEach(function (t) { if (tl.indexOf(t) >= 0) sc += 0.9; });
-      if (d.kind === "lesson") sc *= 1.15;
-      return { d: d, sc: sc, hits: hits };
-    }).filter(function (x) {
-      var need = qs.length >= 3 ? 2 : 1;
-      return x.sc >= 1.2 && x.hits >= need;
-    });
-    scored.sort(function (a, b) { return b.sc - a.sc; });
-    return scored.slice(0, 6);
-  }
-
-  function viewAssistant() {
-    header("assistant", "المساعد");
-    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">' +
-      'المساعد ده بيدور في مادة التطبيق نفسه — فهارس المنهج، والدروس المكتوبة، وبنك الأسئلة — وبيجاوب من اللي موجود بس. ' +
-      'مفيش موديل لغوي ولا إنترنت: لو السؤال مش في المادة، هيقولك إنه مش موجود بدل ما يخترع.</p></div>';
-    h += '<div class="card"><div style="display:flex;gap:10px">' +
-      '<input id="ask-input" class="ask" placeholder="اسأل عن حاجة في المنهج… مثال: إيه أنواع الإضافة؟" />' +
-      '<button class="primary-btn" id="ask-btn">اسأل</button></div>' +
-      '<div id="ask-out" style="margin-top:16px"></div></div>';
-    view.innerHTML = h;
-    bind();
-    var inp = document.getElementById("ask-input");
-    var go = function () { answer(inp.value); };
-    document.getElementById("ask-btn").addEventListener("click", go);
-    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-    if (state.ask) { inp.value = state.ask; answer(state.ask); }
-  }
-
-  function answer(q) {
-    var out = document.getElementById("ask-out");
-    if (!q || !q.trim()) { out.innerHTML = ""; return; }
-    var res = search(q);
-    if (!res.length) {
-      out.innerHTML = '<div class="card tight" style="background:#fdf6e8"><strong>مفيش حاجة في المادة اللي عندي عن السؤال ده.</strong>' +
-        '<p class="hint" style="margin:6px 0 0">مش هخمّن. اللي متاح دلوقتي: ' + Object.keys(LESSONS).length + ' درسًا مكتوبًا، وفهارس المنهج، وبالنك أسئلة. لو السؤال عن درس لسه مش مكتوب، افتحه من صفحة المادة.</p></div>';
-      return;
-    }
-    var top = res[0].d;
-    var html = "";
-    if (top.kind === "lesson") {
-      var L = LESSONS[top.key];
-      html += '<div class="card tight"><div class="hint">من درس</div><h3 style="margin:4px 0 10px">' + esc(L.title) + '</h3>';
-      res.filter(function (r) { return r.d.kind === "lesson" && r.d.key === top.key; }).slice(0, 3).forEach(function (r) {
-        html += '<p style="margin:0 0 10px;line-height:1.9">' + esc(r.d.text) + '</p>';
-      });
-      html += '<p class="hint" style="margin:0">' + esc(L.source) + ' — ' + esc(L.pages) + '</p>' +
-        '<div style="margin-top:12px"><button class="go" data-lesson="' + top.key + '">افتح الدرس</button></div></div>';
-    } else if (top.kind === "quiz") {
-      html += '<div class="card tight"><div class="hint">من بنك الأسئلة</div><h3 style="margin:4px 0 10px">' + esc(top.title) + '</h3>' +
-        '<p style="margin:0 0 8px"><strong>الإجابة: </strong>' + esc(top.answer) + '</p>' +
-        '<p class="hint" style="margin:0">' + esc(top.explain) + ' (' + esc(top.page) + ')</p></div>';
-    } else {
-      html += '<div class="card tight"><div class="hint">من فهرس المنهج</div><h3 style="margin:4px 0 8px">' + esc(top.title) + '</h3>' +
-        '<p style="margin:0"><strong>' + esc(subj(top.sid) ? subj(top.sid).name : top.sid) + '</strong> — ' + esc(top.page) + '</p>' +
-        '<p class="hint" style="margin:8px 0 0">الدرس ده موجود في الكتاب، ولسه ملخصه مش مكتوب في التطبيق.</p></div>';
-    }
-    var others = res.filter(function (r) { return r.d !== top; }).slice(0, 3);
-    if (others.length) {
-      html += '<p class="hint" style="margin:14px 0 6px">كمان قريب من السؤال:</p>';
-      others.forEach(function (r) {
-        html += '<div class="lesson"><span>' + esc(r.d.title) + '</span><span class="pg">' + esc(subj(r.d.sid) ? subj(r.d.sid).name : "") + ' ' + esc(r.d.page || "") + '</span></div>';
-      });
-    }
-    out.innerHTML = html;
-    bind();
   }
 
   /* ---------- focus mode ---------- */
@@ -1284,6 +1058,21 @@
     });
   }
 
+  /* واجهة مشتركة لملفات الواجهات الإضافية (app-ext.js). */
+  window.APP = {
+    state: state, esc: esc, shortName: shortName, fmtDate: fmtDate, subj: subj,
+    header: header, bind: bind, mmss: mmss, minutes: minutes, paperMinutes: paperMinutes,
+    exportLog: exportLog, save: save, engCfg: engCfg, activeExams: activeExams,
+    srcAllowed: srcAllowed, srcTypeOf: srcTypeOf,
+    view: function () { return view; }, render: render, ext: ext
+  };
+
+  /* مسارات تعيش في app-ext.js؛ لو الملف مش محمّل نرجع للرئيسية بدل شاشة فاضية. */
+  function ext(name, arg) {
+    if (window.EXT && typeof window.EXT[name] === "function") return window.EXT[name](arg);
+    return viewHome();
+  }
+
   function render() {
     if (window.__qc) { clearInterval(window.__qc); window.__qc = null; }
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
@@ -1293,17 +1082,19 @@
     if (state.route === "schedule") return viewSchedule();
     if (state.route === "plan") return viewPlan();
     if (state.route.indexOf("examday:") === 0) return viewExamDay(state.route.split(":")[1]);
-    if (state.route === "log") return viewLog();
+    if (state.route === "log") return ext("viewLog");
     if (state.route === "session") return viewSession();
     if (state.route === "settings") return viewSettings();
-    if (state.route === "how") return viewHow();
+    if (state.route === "how") return ext("viewHow");
     if (state.route.indexOf("practice:") === 0) return startSession(state.route.split(":")[1], "practice");
     if (state.route.indexOf("mock:") === 0) return startSession(state.route.split(":")[1], "mock");
     if (state.route.indexOf("essay:") === 0) return startSession(state.route.split(":")[1], "essay");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
-    if (state.route === "assistant") return viewAssistant();
-    if (state.route === "progress") return viewProgress();
+    if (state.route === "predict") return ext("viewPredict");
+    if (state.route.indexOf("predict:") === 0) return ext("viewPredictPaper", state.route.split(":")[1]);
+    if (state.route === "assistant") return ext("viewAssistant");
+    if (state.route === "progress") return ext("viewProgress");
     return viewHome();
   }
 
