@@ -11,6 +11,7 @@
   };
 
   function load() {
+    try { engCfg(); } catch (e) {}
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (raw) {
@@ -737,6 +738,129 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  /* ---------- الإعدادات: جدول واحد يولّد الشاشة وشرح «كيف يعمل» ---------- */
+  function getPath(path) {
+    var parts = path.split("."), o = state.settings;
+    for (var i = 0; i < parts.length; i++) {
+      if (o == null) return undefined;
+      if (parts[i] === "*") return undefined;
+      o = o[parts[i]];
+    }
+    return o;
+  }
+  function setPath(path, val) {
+    var parts = path.split("."), o = state.settings;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (o[parts[i]] == null) o[parts[i]] = {};
+      o = o[parts[i]];
+    }
+    o[parts[parts.length - 1]] = val;
+    save();
+  }
+
+  function settingsSpec() {
+    var spec = [
+      { g: "محرك التدريب", k: "engine.practiceCount", label: "عدد أسئلة جلسة التدريب", type: "num", min: 5, max: 30, def: 10,
+        help: "عدد الأسئلة في كل جلسة تدريب تكيفي." },
+      { g: "محرك التدريب", k: "engine.mockCount", label: "عدد أسئلة الامتحان التجريبي", type: "num", min: 10, max: 40, def: 20,
+        help: "عدد الأسئلة في الامتحان التجريبي للورقة." },
+      { g: "محرك التدريب", k: "engine.recentPenaltyHours", label: "عقوبة التكرار القريب (ساعات)", type: "num", min: 0, max: 168, def: 48,
+        help: "السؤال الذي أُجيب عنه خلال هذه المدة يقل ترتيبه في الجلسة التالية." },
+      { g: "محرك التدريب", k: "engine.intervals.0", label: "أول فاصل مراجعة (أيام)", type: "num", min: 1, max: 7, def: 1,
+        help: "أساس حساب الاستحقاق: كلما مرّ أكثر من هذا العدد من الأيام على السؤال ارتفعت أولويته." },
+      { g: "محرك التدريب", k: "engine.overFactor", label: "حد التحذير الزمني (مضاعف زمن السؤال)", type: "num", min: 1, max: 3, step: 0.1, def: 1.5,
+        help: "متى يتحول لون الساعة إلى تحذير: عند تجاوز زمن السؤال بهذا المضاعف." },
+      { g: "المواد", k: "madhhab", label: "مذهب الفقه", type: "select", options: [["shafii", "شافعي"], ["hanafi", "حنفي"], ["maliki", "مالكي"]],
+        help: "يحدد كتاب الفقه المعروض في المادة." },
+      { g: "الامتحانات الشفوية", k: "oralQuran", label: "تاريخ الشفوي — القرآن", type: "text",
+        help: "يُعرض في الخطة. اتركه فارغًا حتى يتحدد." },
+      { g: "الامتحانات الشفوية", k: "oralArabic", label: "تاريخ الشفوي — المطالعة", type: "text",
+        help: "يُعرض في الخطة. اتركه فارغًا حتى يتحدد." }
+    ];
+    SUBJECTS.forEach(function (s) {
+      spec.push({ g: "أوزان المواد", k: "weights." + s.id, label: s.name + " — الوزن", type: "num", min: 1, max: 10, def: s.weight,
+        help: "وزن المادة في توزيع جلسات الخطة. الأعلى يعني أولوية أكبر." });
+      spec.push({ g: "أوزان المواد", k: "weights." + s.id + "_weak", label: s.name + " — مادة ضعيفة", type: "bool", def: !!s.weak,
+        help: "يضاعف أولويتها في الخطة." });
+    });
+    return spec;
+  }
+
+  function specValue(e) {
+    var v = getPath(e.k);
+    if (v === undefined && e.def !== undefined) return e.def;
+    if (v === undefined && e.type === "num") return "";
+    return v;
+  }
+
+  function viewSettings() {
+    header("settings", "الإعدادات");
+    var spec = settingsSpec(), groups = {}, order = [];
+    spec.forEach(function (e) { if (!groups[e.g]) { groups[e.g] = []; order.push(e.g); } groups[e.g].push(e); });
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل إعداد هنا يقرأه المحرك فعليًا؛ لا يوجد مفتاح بلا أثر. القيم تُحفظ على الجهاز.</p></div>';
+    order.forEach(function (g) {
+      h += '<h2 class="section">' + esc(g) + '</h2><div class="card">';
+      groups[g].forEach(function (e) {
+        var v = specValue(e);
+        h += '<div style="padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)">' +
+          '<div style="display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap">' +
+          '<div style="flex:1;min-width:220px"><strong>' + esc(e.label) + '</strong>' +
+          '<div class="hint" style="margin-top:4px">' + esc(e.help || "") + '</div></div><div>';
+        if (e.type === "bool") {
+          h += '<button class="' + (v ? "primary-btn" : "ghost-btn dark") + '" data-set="' + e.k + '" data-type="bool" data-val="' + (v ? "0" : "1") + '">' + (v ? "مفعّل" : "موقوف") + '</button>';
+        } else if (e.type === "select") {
+          h += '<select data-set="' + e.k + '" data-type="select" style="padding:8px;border-radius:8px">';
+          e.options.forEach(function (o) { h += '<option value="' + o[0] + '"' + (v === o[0] ? " selected" : "") + '>' + esc(o[1]) + '</option>'; });
+          h += '</select>';
+        } else if (e.type === "text") {
+          h += '<input type="date" data-set="' + e.k + '" data-type="text" value="' + esc(v || "") + '" style="padding:8px;border-radius:8px">';
+        } else {
+          h += '<input type="number" data-set="' + e.k + '" data-type="num" min="' + (e.min || 0) + '" max="' + (e.max || 999) + '" step="' + (e.step || 1) + '" value="' + (v === "" ? "" : v) + '" style="width:90px;padding:8px;border-radius:8px">';
+        }
+        h += '</div></div></div>';
+      });
+      h += '</div>';
+    });
+    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
+      '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
+    view.innerHTML = h;
+    bind();
+    Array.prototype.forEach.call(view.querySelectorAll("[data-set]"), function (el) {
+      var ev = el.getAttribute("data-type") === "bool" ? "click" : "change";
+      el.addEventListener(ev, function () {
+        var k = el.getAttribute("data-set"), t = el.getAttribute("data-type"), val;
+        if (t === "bool") val = el.getAttribute("data-val") === "1";
+        else if (t === "num") val = el.value === "" ? undefined : Number(el.value);
+        else val = el.value;
+        setPath(k, val);
+        if (t === "bool") render();
+      });
+    });
+    var ex2 = view.querySelector("[data-logexport2]");
+    if (ex2) ex2.addEventListener("click", exportLog);
+  }
+
+  function viewHow() {
+    header("how", "كيف يعمل");
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">شرح بالعربية لما يفعله التطبيق فعلًا، وبجانب كل شرح الرقم الذي يستخدمه الآن.</p></div>';
+    var cfg = engCfg();
+    var blocks = [
+      { t: "اختيار الأسئلة", d: "لكل سؤال في المادة درجة: نسبة الخطأ فيه، وكم مضى على آخر مرة، وضعف المادة، وعقوبة إن كان قريب العهد. الأعلى درجة يُختار أولًا، فلا تكرار ولا ترتيب ثابت.", v: "عقوبة التكرار القريب: " + cfg.recentPenaltyHours + " ساعة" },
+      { t: "المراجعة المتباعدة", d: "السؤال الذي أخطأت فيه يعود في اليوم التالي، والذي أجبت عنه صحيحًا يتأخر عوده. الفواصل: " + (cfg.intervals || []).join(" / ") + " يومًا.", v: "أول فاصل: " + (cfg.intervals ? cfg.intervals[0] : 1) + " يوم" },
+      { t: "توزيع الوقت", d: "زمن كل ورقة من الجدول المعتمد، وزمن السؤال = زمن الورقة ÷ عدد الأسئلة. الساعة تتحول إلى تحذير عند تجاوز زمن السؤال، وإلى أحمر عند تجاوز زمن الورقة.", v: "حد التحذير: " + cfg.overFactor + " × زمن السؤال" },
+      { t: "الأوزان", d: "الخطة توزّع الجلسات بحسب وزن كل مادة، والمادة الضعيفة تزيد أولويتها. يمكن تغيير كل وزن من صفحة الإعدادات.", v: "عدد المواد: " + SUBJECTS.length },
+      { t: "التصحيح", d: "اختيار من متعدد يُصحح تلقائيًا. كل إجابة تُسجل بكود السؤال ومصدره والزمن، فتظهر في السجل وتؤثر في الجلسة التالية.", v: "أسئلة مسجلة: " + Object.keys(window.ITEMS || {}).length },
+      { t: "التكيف", d: "نتيجة كل جلسة تغيّر ترتيب الأسئلة في الجلسة التالية، وأضعف النقاط تُعرض في نهاية كل جلسة.", v: "طول جلسة التدريب: " + cfg.practiceCount + " سؤال" }
+    ];
+    blocks.forEach(function (b) {
+      h += '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px;font-size:17px">' + esc(b.t) + '</h3>' +
+        '<p style="margin:0 0 8px;line-height:1.9">' + esc(b.d) + '</p>' +
+        '<span class="badge muted">' + esc(b.v) + '</span></div>';
+    });
+    view.innerHTML = h;
+    bind();
+  }
+
   function viewLog() {
     header("log", "السجل والتحليلات");
     var st = logStats(), rows = (state.log || []).slice().reverse();
@@ -1113,6 +1237,8 @@
     if (state.route.indexOf("examday:") === 0) return viewExamDay(state.route.split(":")[1]);
     if (state.route === "log") return viewLog();
     if (state.route === "session") return viewSession();
+    if (state.route === "settings") return viewSettings();
+    if (state.route === "how") return viewHow();
     if (state.route.indexOf("practice:") === 0) return startSession(state.route.split(":")[1], "practice");
     if (state.route.indexOf("mock:") === 0) return startSession(state.route.split(":")[1], "mock");
     if (state.route === "subjects") return viewSubjects();
