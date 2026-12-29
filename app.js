@@ -5,7 +5,7 @@
   var STORE_KEY = "azhar-teacher-v1";
   var state = {
     route: "home",
-    settings: { track: "regular", madhhab: "hanafi" },
+    settings: { track: "model", madhhab: "shafii" },
     progress: { slots: {}, quizzes: {}, opened: {} }
   };
 
