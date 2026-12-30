@@ -24,6 +24,7 @@
     },
     "files": [
       "main.js",
+      "preload.js",
       "index.html",
       "styles.css",
       "theme-1.css",
@@ -31,6 +32,14 @@
       "theme-3.css",
       "theme-4.css",
       "app.js",
+      "app-screens.js",
+      "app-ext.js",
+      "app-export.js",
+      "advisor.js",
+      "assistant.js",
+      "pressure.js",
+      "report.js",
+      "search.js",
       "data-*.js",
       "assets/**"
     ],
