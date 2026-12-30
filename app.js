@@ -712,7 +712,8 @@
       ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : (ss.mode === "essay" ? 'وضع المقالي: كتابة ثم تقييم بالنموذج' : 'وضع التدريب: التصحيح بعد كل سؤال')) +
       (ss.limitSec ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div><div id="qclock" class="clock"></div></div>';
     var answered = ss.answers.length > ss.idx;
-    h += '<div class="card"><h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>';
+    h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
+      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(it.source || "") + ' — ' + esc(it.page || "") + '</p>';
     if (it.type === "essay") {
       var ea = ss.answers[ss.idx];
       h += '<p class="hint" style="margin:0 0 8px">سؤال مقالي · اكتب إجابتك ثم قارنها بالنموذج وقيّم نفسك بنقاط الروبرك.</p>' +
