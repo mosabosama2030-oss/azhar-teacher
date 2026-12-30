@@ -934,8 +934,6 @@
       var sess = (state.progress.sessions || []).filter(function (x) { return x.id === ss.sessionId; })[0];
       if (sess) { sess.answered = (sess.answered || 0) + 1; }
     }
-    /* جدول المراجعة المتباعدة: كل إجابة بتحدد تاريخ السؤال الجاي (review.js) */
-    try { if (window.AZHAR_REVIEW) window.AZHAR_REVIEW.touch(rec.code, !!rec.correct); } catch (e) {}
     save();
   }
 
@@ -1121,7 +1119,7 @@
       });
       h += '</div>';
     });
-    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقريري</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
+    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقرير الأسبوع</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
       '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
     view.innerHTML = h;
     bind();
@@ -1380,6 +1378,8 @@
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     /* المسارات اللي شاشتها في app-screens.js: التطبيق يسلّمها بدل ما يرسم شاشة تانية فوقها */
     if (window.AZHAR_SCREENS && /^(papers|paper:|paperres:|coverage)/.test(state.route)) return window.AZHAR_SCREENS.go(state.route);
+    /* امتحان المحاكاة شاشته في mock-exam.js، وبياخد مساراته كلها بنفسه */
+    if (window.AZHAR_MOCK && /^mockexam/.test(state.route)) return window.AZHAR_MOCK.go(state.route);
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
     if (state.route === "search" && window.AZHAR_SEARCH_UI) return window.AZHAR_SEARCH_UI.show();
@@ -1398,7 +1398,6 @@
     if (state.route.indexOf("essay:") === 0) return startSession(state.route.split(":")[1], "essay");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
-    if (state.route === "review" || state.route.indexOf("review:") === 0) return window.AZHAR_REVIEW ? window.AZHAR_REVIEW.show() : viewHome();
     if (state.route === "external") return ext("viewExternal");
     if (state.route === "videos") return ext("viewVideos");
     if (state.route.indexOf("videos:") === 0) return ext("viewVideosSubject", state.route.split(":")[1]);

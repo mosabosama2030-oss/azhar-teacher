@@ -147,9 +147,9 @@
       var when = r.at ? new Date(r.at) : null;
       var ds = when ? (when.getDate() + "/" + (when.getMonth() + 1) + " " + (when.getHours() < 10 ? "0" : "") + when.getHours() + ":" + (when.getMinutes() < 10 ? "0" : "") + when.getMinutes()) : "";
       h += '<tr><td class="hint">' + ds + '</td><td>' + esc(shortName(r.subjectId)) + '</td>' +
-        '<td>' + esc(it ? it.text.slice(0, 60) : r.code) + '</td>' +
+        '<td>' + esc(it ? it.text.slice(0, 60) : String(r.text || r.code).slice(0, 60)) + '</td>' +
         '<td>' + (r.correct ? "✔" : "✘") + '</td><td>' + mmss(r.secs || 0) + '</td>' +
-        '<td class="hint">' + esc(it ? (it.source + " — " + it.page) : "") + '</td></tr>';
+        '<td class="hint">' + esc(it ? (it.source + " — " + it.page) : (r.source ? (r.source + (r.page ? " — " + r.page : "")) : "")) + '</td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="6" class="hint">لا يوجد سجل بعد. ابدأ اختبارًا ليظهر هنا.</td></tr>';
     h += '</tbody></table></div>';
@@ -215,13 +215,13 @@
   }
 
   function viewWeekReport() {
-    header("weekreport", "تقريري");
-    var h = '<div id="wr-root"></div>';
+    header("settings", "تقرير الأسبوع");
+    var h = '<button class="ghost-btn dark" data-route-go="settings" style="margin-bottom:16px">← رجوع للإعدادات</button><div id="wr-root"></div>';
     view.innerHTML = h;
     bind();
     var root = document.getElementById("wr-root");
     if (window.AZHAR_REPORT_WEEK) window.AZHAR_REPORT_WEEK.render(root);
-    else root.innerHTML = '<p class="hint">ملف التقرير ما اتحمّلش، فمفيش أرقام تتعرض. جرّب تفتح الشاشة تاني.</p>';
+    else root.innerHTML = '<p class="hint">لسه مفيش بيانات.</p>';
   }
 
   function viewProgress() {
