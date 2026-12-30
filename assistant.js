@@ -197,7 +197,15 @@
     "جنينه": "garden", "حديقه": "garden", "مفتاح": "key", "كوليرا": "cholera", "عصفور": "robin",
     "عم": "uncle", "خادمه": "maid", "بيت": "manor", "قصر": "manor", "باب": "door", "بذور": "seeds",
     "شجره": "tree", "غرفه": "room", "انجلترا": "england", "الهند": "india", "يتيم": "orphan",
-    "قصه": "story", "فصل": "chapter", "شخصيه": "character", "معني": "mean", "كلمه": "word"
+    "قصه": "story", "فصل": "chapter", "شخصيه": "character", "معني": "mean", "كلمه": "word",
+    /* مصطلحات الحاسب: الكتاب يذكر المصطلح العربي والإنجليزي معًا بين قوسين */
+    "التجريد": "abstraction", "تجريد": "abstraction",
+    "التحليل": "decomposition", "تحليل": "decomposition",
+    "الانماط": "pattern", "نمط": "pattern", "الانماط": "recognition",
+    "الخوارزميه": "algorithm", "خوارزميه": "algorithm", "خوارزميات": "algorithms",
+    "التدفق": "flowchart", "خريطه": "flowchart",
+    "تسلسلي": "sequential", "تسلسليه": "sequential",
+    "شرطي": "conditional", "شرطيه": "conditional"
   };
 
   /* ---------- بحث BM25 + تعزيز العبارة والعنوان ---------- */
@@ -335,9 +343,40 @@
       .sort(function (a, b) { return b.score - a.score; });
   }
 
+  var METAW = { "ليه": 1, "لماذا": 1, "ليش": 1, "الاجابه": 1, "الإجابة": 1, "دي": 1, "ده": 1, "صح": 1, "غلط": 1,
+    "الخيار": 1, "الاختيار": 1, "التاني": 1, "التانية": 1, "التانى": 1, "ايه": 1, "إيه": 1, "يعني": 1, "معني": 1,
+    "اشرح": 1, "اشرحلي": 1, "وضح": 1, "فسر": 1, "سؤال": 1, "السؤال": 1, "في": 1, "فى": 1, "عن": 1, "هو": 1, "هي": 1 };
+
+  var METAS = (function () {
+    var s = {};
+    Object.keys(METAW).forEach(function (w) { s[stem(normalize(w))] = 1; s[normalize(w)] = 1; });
+    return s;
+  })();
+
+  function isMeta(t) { return !!(METAW[t] || METAS[t] || METAW[normalize(t)] || METAS[normalize(t)]); }
+
+  function stripMeta(q) {
+    return tokens(q).filter(function (t) { return !isMeta(t); }).join(" ");
+  }
+
   function ask(q) {
     var intent = intentOf(q);
-    var res = search(q, { preferSimple: intent === "simplify", limit: 12 });
+    /* سؤال بلا موضوع: «ليه الإجابة دي صح؟» وحدها — نسأل عن الدرس بدل التخمين */
+    var hasSym = /[0-9]/.test(q) || /[A-Za-z]{2,}/.test(q);
+    var content = tokens(q).filter(function (t) { return !isMeta(t); });
+    if (!hasSym && !content.length) {
+      return {
+        intent: intent, refused: true,
+        text: "أنهي درس أو سؤال بالظبط؟ اكتب الموضوع جنب السؤال وأنا أجاوب من المنهج بمصدره.\nمثال: «ليه الإجابة دي صح في درس الظهار؟»",
+        refs: []
+      };
+    }
+    var qq = q;
+    if (intent === "why" || intent === "simplify") {
+      var stripped = stripMeta(q);
+      if (stripped && stripped !== tokens(q).join(" ")) qq = stripped;
+    }
+    var res = search(qq, { preferSimple: intent === "simplify", limit: 12 });
     if (!res.length || res[0].sc < 1.0) {
       return { intent: intent, refused: true, text: REFUSAL, refs: [] };
     }
@@ -362,11 +401,43 @@
       var qs = bestQuizDocs(res);
       if (qs.length) {
         var it = qs[0].doc;
-        var out = "الإجابة الصحيحة: " + (it.answer || "—") + ".\n" + it.explain +
-          "\nالمصدر: " + it.source + " — " + it.page;
+        var out = "الإجابة الصحيحة: " + (it.answer || "—") + ".\n" + it.explain;
+        /* «ليه الخيار التاني غلط؟»: نسمّي الخيارات الأخرى ونبيّن أن الكتاب يثبت الصحيح وحده */
+        if (/التاني|التانية|التانى|التانية|الاختيار|الخيارات/.test(normalize(q)) && it.options && it.options.length > 1) {
+          var wrong = it.options.filter(function (o) { return String(o) !== String(it.answer); });
+          if (wrong.length) {
+            out += "\nالخيارات التانية مش هي إجابة الكتاب: " + wrong.join(" / ") + "." +
+              "\nوالدليل: نص الكتاب اللي فوق هو اللي يثبت «" + it.answer + "».";
+          }
+        }
+        out += "\nالمصدر: " + it.source + " — " + it.page;
         var ruleDoc = res.filter(function (r) { return r.d.kind === "lesson" && !r.d.simple; })[0];
-        if (ruleDoc) out += "\nالقاعدة المنصوصة: " + ruleDoc.d.text + "\n(" + (ruleDoc.d.source || "") + " — " + (ruleDoc.d.page || "") + ")";
+        var ldocs = res.filter(function (r) { return r.d.kind === "lesson" && !r.d.simple; });
+        if (ldocs.length > 1) {
+          var itk = tokens(it.qtext || "");
+          ruleDoc = ldocs.slice().sort(function (a, b) {
+            var sa = 0, sb = 0;
+            itk.forEach(function (tk) { if (tokens(a.d.text).indexOf(tk) >= 0) sa++; if (tokens(b.d.text).indexOf(tk) >= 0) sb++; });
+            return sb - sa;
+          })[0];
+        }
+        if (ruleDoc) {
+          /* نعرض القاعدة فقط لو ليها صلة بالسؤال، وإلا نتركها خارج الإجابة */
+          var itk2 = tokens(it.qtext || ""), rt = tokens(ruleDoc.d.text || ""), rel = 0;
+          itk2.forEach(function (tk) { if (rt.indexOf(tk) >= 0) rel++; });
+          if (rel > 0) out += "\nالقاعدة المنصوصة: " + ruleDoc.d.text + "\n(" + (ruleDoc.d.source || "") + " — " + (ruleDoc.d.page || "") + ")";
+        }
         return { intent: intent, refused: false, text: out, doc: it, refs: res.slice(1, 4).map(function (r) { return r.d; }) };
+      }
+      /* السؤال نفسه مش في البنك: نشرح القاعدة المنصوصة بدل الرفض */
+      var onlyL = res.filter(function (r) { return r.d.kind === "lesson"; })[0];
+      if (onlyL) {
+        return {
+          intent: intent, refused: false,
+          text: "السؤال ده مش في بنك الأسئلة اللي عندي، فمش هخمّن إجابته. القاعدة اللي بيتبنى عليها في الدرس:\n" +
+            onlyL.d.text + "\nالمصدر: " + (onlyL.d.source || "") + " — " + (onlyL.d.page || ""),
+          doc: onlyL.d, refs: []
+        };
       }
     }
 
@@ -414,7 +485,8 @@
     if (bestL && (!bestQ || bestL.score >= bestQ.score * 0.72)) {
       var LD = root.LESSONS[bestL.key] || {};
       var mm = lessonMeta(bestL.key);
-      var paras = bestL.docs.slice(0, 3).map(function (d) { return d.text; });
+      var paras = bestL.docs.slice().sort(function (a, b) { return (b.sc || 0) - (a.sc || 0); })
+        .slice(0, 3).map(function (d) { return d.text; });
       return {
         intent: intent, refused: false,
         text: (LD.title || "") + "\n" + paras.join("\n") +
