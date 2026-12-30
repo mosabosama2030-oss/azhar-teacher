@@ -686,6 +686,7 @@
     var codes = Object.keys(window.ITEMS || {}).filter(function (c) {
       var it = ITEMS[c];
       if (it.subjectId !== sid) return false;
+      if (it.dup) return false;              /* بند مكرر حرفيًا: لا يدخل جلسة تدريب */
       if (!srcAllowed(it.subjectId)) return false;
       if (mode === "essay") return it.type === "essay";
       if (mode === "mock") return it.type !== "essay";
