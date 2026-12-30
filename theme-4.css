@@ -1,0 +1,292 @@
+html[data-theme="sky"]{
+--illus-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 86' width='380' height='86'%3E%3Cpath d='M10 68.8 C 98.8 22.4, 281.2 22.4, 370.0 68.8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(39.3 56.3) rotate(38.6) scale(0.800)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(87.5 43.4) rotate(110.9) scale(0.900)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(149.5 35.4) rotate(54.0) scale(0.850)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(238.5 36.0) rotate(126.8) scale(0.900)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(299.8 44.9) rotate(70.1) scale(0.850)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(340.7 56.3) rotate(141.4) scale(0.750)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M73.0 46.5 C 72.1 42.6, 68.0 29.1, 68.0 25.1' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(68.0 23.1) rotate(0.0) scale(1.092)'%3E%3Cpath d='M0.00 -6.50 L 1.14 -2.76 L 4.60 -4.60 L 2.76 -1.14 L 6.50 0.00 L 2.76 1.14 L 4.60 4.60 L 1.14 2.76 L 0.00 6.50 L -1.14 2.76 L -4.60 4.60 L -2.76 1.14 L -6.50 0.00 L -2.76 -1.14 L -4.60 -4.60 L -1.14 -2.76 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(84.0 35.1) rotate(0.0) scale(0.665)'%3E%3Cpath d='M 1.75 -4.70 A 5.00 5.00 0 1 0 1.75 4.70 A 3.60 3.60 0 1 1 1.75 -4.70 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M190.0 34.0 C 190.0 30.0, 190.0 16.0, 190.0 12.0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(190.0 10.0) rotate(0.0) scale(1.322)'%3E%3Cpath d='M0.00 -6.50 L 1.14 -2.76 L 4.60 -4.60 L 2.76 -1.14 L 6.50 0.00 L 2.76 1.14 L 4.60 4.60 L 1.14 2.76 L 0.00 6.50 L -1.14 2.76 L -4.60 4.60 L -2.76 1.14 L -6.50 0.00 L -2.76 -1.14 L -4.60 -4.60 L -1.14 -2.76 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(206.0 22.0) rotate(0.0) scale(0.805)'%3E%3Cpath d='M 1.75 -4.70 A 5.00 5.00 0 1 0 1.75 4.70 A 3.60 3.60 0 1 1 1.75 -4.70 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M307.0 46.5 C 307.9 42.6, 312.0 29.1, 312.0 25.1' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(312.0 23.1) rotate(0.0) scale(1.035)'%3E%3Cpath d='M0.00 -6.50 L 1.14 -2.76 L 4.60 -4.60 L 2.76 -1.14 L 6.50 0.00 L 2.76 1.14 L 4.60 4.60 L 1.14 2.76 L 0.00 6.50 L -1.14 2.76 L -4.60 4.60 L -2.76 1.14 L -6.50 0.00 L -2.76 -1.14 L -4.60 -4.60 L -1.14 -2.76 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(328.0 35.1) rotate(0.0) scale(0.630)'%3E%3Cpath d='M 1.75 -4.70 A 5.00 5.00 0 1 0 1.75 4.70 A 3.60 3.60 0 1 1 1.75 -4.70 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(129.6 35.1) rotate(-62.0) scale(0.850)'%3E%3Cpath d='M0 0 C 1.6 -2.4, 4.4 -2.6, 5.6 -0.4 C 4.6 1.8, 1.6 2.2, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(254.3 34.5) rotate(-104.0) scale(0.850)'%3E%3Cpath d='M0 0 C 1.6 -2.4, 4.4 -2.6, 5.6 -0.4 C 4.6 1.8, 1.6 2.2, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='27.0' cy='25.8' r='1.0' fill='%23000'/%3E%3Ccircle cx='349.0' cy='27.5' r='1.0' fill='%23000'/%3E%3C/svg%3E");
+  --illus-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' width='34' height='34'%3E%3Cpath d='M2 30 C 2 14, 12 3, 30 3' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7 28 C 9 18, 16 11, 25 9' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(23.0 10.0) rotate(0.0) scale(0.500)'%3E%3Cpath d='M0.00 -6.00 L 1.06 -2.55 L 4.24 -4.24 L 2.55 -1.06 L 6.00 0.00 L 2.55 1.06 L 4.24 4.24 L 1.06 2.55 L 0.00 6.00 L -1.06 2.55 L -4.24 4.24 L -2.55 1.06 L -6.00 0.00 L -2.55 -1.06 L -4.24 -4.24 L -1.06 -2.55 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='11.0' cy='23.0' r='0.9' fill='%23000'/%3E%3C/svg%3E");
+  --illus-empty:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 140' width='210' height='140'%3E%3Cpath d='M49.0 104 C 65.0 96, 87.0 96, 103.0 104 L 103.0 116 C 87.0 108, 65.0 108, 49.0 116 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M161.0 104 C 145.0 96, 123.0 96, 107.0 104 L 107.0 116 C 123.0 108, 145.0 108, 161.0 116 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M105.0 104 L 105.0 118' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59.0 108.0 C 71.0 104.4, 87.0 104.4, 95.0 107.4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M151.0 108.0 C 139.0 104.4, 123.0 104.4, 115.0 107.4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59.0 111.4 C 71.0 107.80000000000001, 87.0 107.80000000000001, 95.0 110.80000000000001' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M151.0 111.4 C 139.0 107.80000000000001, 123.0 107.80000000000001, 115.0 110.80000000000001' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59.0 114.8 C 71.0 111.2, 87.0 111.2, 95.0 114.2' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M151.0 114.8 C 139.0 111.2, 123.0 111.2, 115.0 114.2' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M105.0 100 C 99.0 84, 109.0 70, 103.0 54' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(103.0 46.0) rotate(0.0) scale(1.500)'%3E%3Cpath d='M0.00 -7.00 L 1.23 -2.97 L 4.95 -4.95 L 2.97 -1.23 L 7.00 0.00 L 2.97 1.23 L 4.95 4.95 L 1.23 2.97 L 0.00 7.00 L -1.23 2.97 L -4.95 4.95 L -2.97 1.23 L -7.00 0.00 L -2.97 -1.23 L -4.95 -4.95 L -1.23 -2.97 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(123.0 66.0) rotate(0.0) scale(1.000)'%3E%3Cpath d='M 2.10 -5.64 A 6.00 6.00 0 1 0 2.10 5.64 A 4.32 4.32 0 1 1 2.10 -5.64 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(107.0 82.0) rotate(205.0) scale(0.850)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(0.0 0.0) rotate(180.0) scale(1.000)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(99.0 70.0) rotate(160.0) scale(0.700)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(0.0 0.0) rotate(180.0) scale(1.000)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='81.0' cy='52.0' r='1.2' fill='%23000'/%3E%3Ccircle cx='135.0' cy='84.0' r='1.2' fill='%23000'/%3E%3Ccircle cx='75.0' cy='88.0' r='1.2' fill='%23000'/%3E%3C/svg%3E");
+  --illus-divider:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' width='160' height='16'%3E%3Cpath d='M2 8.0 L 64 8.0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 8.0 L 158 8.0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(80.0 8.0) rotate(0.0) scale(0.420)'%3E%3Cpath d='M0.00 -7.00 L 1.23 -2.97 L 4.95 -4.95 L 2.97 -1.23 L 7.00 0.00 L 2.97 1.23 L 4.95 4.95 L 1.23 2.97 L 0.00 7.00 L -1.23 2.97 L -4.95 4.95 L -2.97 1.23 L -7.00 0.00 L -2.97 -1.23 L -4.95 -4.95 L -1.23 -2.97 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='54.4' cy='8.0' r='0.9' fill='%23000'/%3E%3Ccircle cx='105.6' cy='8.0' r='0.9' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* =============================================================================
+   23) ويندوز ٧ — Aero: زجاج، لمعة، حواف مدوّرة، أزرق Aero
+   الزجاج مبني بطبقات تدرّج ثابتة (بلا backdrop-filter) كى يجرى بسلاسة على
+   جهاز 32-بت. النسخة الحيّة (blur) تُفعّل فقط بإضافة الكلاس azh-blur.
+   ============================================================================= */
+html[data-theme="win7"]{
+  --font:'Segoe UI','Cairo',Tahoma,sans-serif;
+  --accent:#1F5C99;--accent-rgb:31,92,153;
+  --accent-2:#164A7C;--accent-3:#3E8FD0;
+  --accent-soft:#E7F2FB;
+  --warm:#A9701A;--warm-rgb:169,112,26;--warm-soft:#FBF0DC;
+  --surface:#FFFFFF;--surface-2:#F2F8FE;--surface-3:#FBFDFF;
+  --ink:#14293D;--ink-rgb:20,41,61;--muted:#4E6478;
+  --line:#C6DCEE;--line-strong:#A9C9E4;
+  --rail-3:#A9CBE6;--rail-bg:linear-gradient(180deg,#F4FAFE 0%,#DCEBF9 44%,#C3DCF1 100%);
+  --rail-ink:#14304C;--rail-ink-dim:rgba(20,48,76,.74);
+  --ok:#1E6B32;--ok-tint:#E8F6EA;--warn:#7A5A0B;--warn-tint:#FBF1D6;--danger:#A32B22;--danger-tint:#FBEBE9;
+  --radius:8px;--radius-sm:6px;--radius-xs:4px;
+  --illus-set:"win10";
+  --shadow-sm:0 1px 0 rgba(255,255,255,.9) inset,0 1px 3px rgba(23,54,88,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.95) inset,0 0 0 1px rgba(122,161,196,.45),0 12px 28px rgba(23,54,88,.16);
+}
+/* --- سطح المكتب: تدرّج أزرق ناعم خلف الزجاج --- */
+html[data-theme="win7"] body{
+  background:
+    radial-gradient(1200px 520px at 18% -10%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,#8FC4EA 0%,#B9DCF3 26%,#DCEFFC 58%,#EFF8FE 100%);
+  background-attachment:fixed;
+}
+/* --- الشريط الجانبى: زجاج Aero --- */
+html[data-theme="win7"] .sidebar{
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(226,240,251,.86) 46%,rgba(196,222,242,.90) 100%);
+  color:var(--rail-ink);
+  border-right:1px solid rgba(255,255,255,.85);
+  box-shadow:inset -1px 0 0 rgba(120,161,196,.45),inset 1px 0 0 rgba(255,255,255,.9),6px 0 22px rgba(23,54,88,.10);
+  backdrop-filter:none;
+}
+html[data-theme="win7"] .sidebar::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:64%;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.10) 62%,rgba(255,255,255,0));
+  pointer-events:none;
+}
+html[data-theme="win7"] .brand{
+  position:relative;border-radius:var(--radius-sm);
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(214,233,248,.72));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(122,161,196,.30),0 2px 6px rgba(23,54,88,.12);
+  padding:8px 10px 10px;margin-bottom:14px;
+}
+html[data-theme="win7"] .brand-mark{color:var(--accent-3)}
+html[data-theme="win7"] .nav-item{color:var(--rail-ink);border-radius:var(--radius-sm)}
+html[data-theme="win7"] .nav-item:hover{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 #fff}
+html[data-theme="win7"] .nav-item.is-active{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(203,226,245,.92));
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(122,161,196,.55),0 2px 5px rgba(23,54,88,.12);
+  color:var(--accent-2);font-weight:700;
+}
+html[data-theme="win7"] .topbar{
+  background:linear-gradient(180deg,rgba(255,255,255,.90),rgba(226,240,251,.78));
+  border-bottom:1px solid rgba(122,161,196,.45);
+  box-shadow:inset 0 1px 0 #fff;
+  backdrop-filter:none;
+}
+/* --- البطاقات: ألواح زجاجية --- */
+html[data-theme="win7"] .card,
+html[data-theme="win7"] .unit,
+html[data-theme="win7"] .subj-card,
+html[data-theme="win7"] .exam-row,
+html[data-theme="win7"] .slot{
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(243,250,255,.93));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(122,161,196,.38),0 10px 24px rgba(23,54,88,.13);
+  backdrop-filter:none;
+}
+html[data-theme="win7"] .hero{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(228,242,253,.92));
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(122,161,196,.40),0 16px 34px rgba(23,54,88,.16);
+}
+html[data-theme="win7"] .card::before,
+html[data-theme="win7"] h2.section:after{display:none}
+/* --- الأزرار: لمعان Aero --- */
+html[data-theme="win7"] button:not(.azh-tile),
+html[data-theme="win7"] .ghost-btn,
+html[data-theme="win7"] .icon-btn,
+html[data-theme="win7"] .option{
+  background:linear-gradient(180deg,#FDFEFF 0%,#E6F1FB 46%,#D3E6F6 54%,#F2F9FE 100%);
+  border:1px solid #8FB4D3;border-radius:var(--radius-sm);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(143,180,211,.45),0 1px 2px rgba(23,54,88,.12);
+  color:var(--ink);
+}
+html[data-theme="win7"] button:not(.azh-tile):hover,
+html[data-theme="win7"] .option:hover{
+  background:linear-gradient(180deg,#FFFFFF 0%,#EFF8FF 46%,#DCEBF9 54%,#F7FCFF 100%);
+  border-color:#6EA6CE;
+}
+html[data-theme="win7"] button:not(.azh-tile):active,
+html[data-theme="win7"] .option:active{
+  background:linear-gradient(180deg,#D9E9F7 0%,#CBE1F3 50%,#E4F1FB 100%);
+  box-shadow:inset 0 2px 4px rgba(23,54,88,.18);
+}
+html[data-theme="win7"] .primary-btn{
+  background:linear-gradient(180deg,#7FB6E0 0%,#4C8FC4 48%,#2E6FA8 52%,#5AA0D4 100%);
+  border:1px solid #1F5C99;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(10,44,76,.35),0 2px 5px rgba(23,54,88,.22);
+  text-shadow:0 1px 1px rgba(10,44,76,.45);
+}
+html[data-theme="win7"] .primary-btn:hover{
+  background:linear-gradient(180deg,#93C6EA 0%,#5A9DD0 48%,#3579B3 52%,#69AEE0 100%);
+}
+html[data-theme="win7"] .option.is-correct{border-color:#2E7D46}
+html[data-theme="win7"] .option.is-wrong{border-color:#A32B22}
+html[data-theme="win7"] .pill,
+html[data-theme="win7"] .chip{
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(226,240,251,.85));
+  border:1px solid rgba(143,180,211,.8);
+  box-shadow:inset 0 1px 0 #fff;border-radius:999px;
+}
+html[data-theme="win7"] .azh-tile{
+  border-radius:var(--radius);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px rgba(255,255,255,.55),0 8px 18px rgba(23,54,88,.18);
+}
+html[data-theme="win7"] .azh-tile::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 70%);
+}
+html[data-theme="win7"] :focus-visible{outline:2px solid #2C74B3;outline-offset:2px;box-shadow:0 0 0 4px rgba(44,116,179,.22)}
+html[data-theme="win7"] .azh-splash{
+  background:
+    radial-gradient(900px 480px at 24% 0%,rgba(255,255,255,.92),rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#8FC4EA 0%,#B9DCF3 30%,#E7F4FE 100%);
+}
+html[data-theme="win7"] .azh-splash-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(236,246,254,.92));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(122,161,196,.40),0 24px 60px rgba(23,54,88,.22);
+}
+/* --- النسخة الحيّة: تُفعّل فقط لو الجهاز أثبت أنه يتحمّلها --- */
+html[data-theme="win7"].azh-blur .card,
+html[data-theme="win7"].azh-blur .unit,
+html[data-theme="win7"].azh-blur .subj-card,
+html[data-theme="win7"].azh-blur .hero,
+html[data-theme="win7"].azh-blur .topbar,
+html[data-theme="win7"].azh-blur .sidebar{
+  backdrop-filter:blur(14px) saturate(1.12);
+  -webkit-backdrop-filter:blur(14px) saturate(1.12);
+}
+
+/* --- ويندوز ٧: إصلاحات --- */
+html[data-theme="win7"]{
+--illus-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 86' width='380' height='86'%3E%3Cpath d='M10 68.8 C 98.8 22.4, 281.2 22.4, 370.0 68.8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(39.3 56.3) rotate(38.6) scale(0.800)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(87.5 43.4) rotate(110.9) scale(0.900)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(149.5 35.4) rotate(54.0) scale(0.850)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(238.5 36.0) rotate(126.8) scale(0.900)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(299.8 44.9) rotate(70.1) scale(0.850)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(340.7 56.3) rotate(141.4) scale(0.750)'%3E%3Cpath d='M0 0 C 2.7 -2.8, 6.8 -2.8, 9.0 0 C 6.8 2.8, 2.7 2.8, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 7.4 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M73.0 46.5 C 72.1 42.6, 68.0 29.1, 68.0 25.1' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(68.0 23.1) rotate(0.0) scale(1.092)'%3E%3Cpath d='M0.00 -6.50 L 1.14 -2.76 L 4.60 -4.60 L 2.76 -1.14 L 6.50 0.00 L 2.76 1.14 L 4.60 4.60 L 1.14 2.76 L 0.00 6.50 L -1.14 2.76 L -4.60 4.60 L -2.76 1.14 L -6.50 0.00 L -2.76 -1.14 L -4.60 -4.60 L -1.14 -2.76 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(84.0 35.1) rotate(0.0) scale(0.665)'%3E%3Cpath d='M 1.75 -4.70 A 5.00 5.00 0 1 0 1.75 4.70 A 3.60 3.60 0 1 1 1.75 -4.70 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M190.0 34.0 C 190.0 30.0, 190.0 16.0, 190.0 12.0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(190.0 10.0) rotate(0.0) scale(1.322)'%3E%3Cpath d='M0.00 -6.50 L 1.14 -2.76 L 4.60 -4.60 L 2.76 -1.14 L 6.50 0.00 L 2.76 1.14 L 4.60 4.60 L 1.14 2.76 L 0.00 6.50 L -1.14 2.76 L -4.60 4.60 L -2.76 1.14 L -6.50 0.00 L -2.76 -1.14 L -4.60 -4.60 L -1.14 -2.76 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(206.0 22.0) rotate(0.0) scale(0.805)'%3E%3Cpath d='M 1.75 -4.70 A 5.00 5.00 0 1 0 1.75 4.70 A 3.60 3.60 0 1 1 1.75 -4.70 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M307.0 46.5 C 307.9 42.6, 312.0 29.1, 312.0 25.1' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(312.0 23.1) rotate(0.0) scale(1.035)'%3E%3Cpath d='M0.00 -6.50 L 1.14 -2.76 L 4.60 -4.60 L 2.76 -1.14 L 6.50 0.00 L 2.76 1.14 L 4.60 4.60 L 1.14 2.76 L 0.00 6.50 L -1.14 2.76 L -4.60 4.60 L -2.76 1.14 L -6.50 0.00 L -2.76 -1.14 L -4.60 -4.60 L -1.14 -2.76 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(328.0 35.1) rotate(0.0) scale(0.630)'%3E%3Cpath d='M 1.75 -4.70 A 5.00 5.00 0 1 0 1.75 4.70 A 3.60 3.60 0 1 1 1.75 -4.70 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(129.6 35.1) rotate(-62.0) scale(0.850)'%3E%3Cpath d='M0 0 C 1.6 -2.4, 4.4 -2.6, 5.6 -0.4 C 4.6 1.8, 1.6 2.2, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(254.3 34.5) rotate(-104.0) scale(0.850)'%3E%3Cpath d='M0 0 C 1.6 -2.4, 4.4 -2.6, 5.6 -0.4 C 4.6 1.8, 1.6 2.2, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='27.0' cy='25.8' r='1.0' fill='%23000'/%3E%3Ccircle cx='349.0' cy='27.5' r='1.0' fill='%23000'/%3E%3C/svg%3E");
+  --illus-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' width='34' height='34'%3E%3Cpath d='M2 30 C 2 14, 12 3, 30 3' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7 28 C 9 18, 16 11, 25 9' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(23.0 10.0) rotate(0.0) scale(0.500)'%3E%3Cpath d='M0.00 -6.00 L 1.06 -2.55 L 4.24 -4.24 L 2.55 -1.06 L 6.00 0.00 L 2.55 1.06 L 4.24 4.24 L 1.06 2.55 L 0.00 6.00 L -1.06 2.55 L -4.24 4.24 L -2.55 1.06 L -6.00 0.00 L -2.55 -1.06 L -4.24 -4.24 L -1.06 -2.55 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='11.0' cy='23.0' r='0.9' fill='%23000'/%3E%3C/svg%3E");
+  --illus-empty:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 140' width='210' height='140'%3E%3Cpath d='M49.0 104 C 65.0 96, 87.0 96, 103.0 104 L 103.0 116 C 87.0 108, 65.0 108, 49.0 116 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M161.0 104 C 145.0 96, 123.0 96, 107.0 104 L 107.0 116 C 123.0 108, 145.0 108, 161.0 116 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M105.0 104 L 105.0 118' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59.0 108.0 C 71.0 104.4, 87.0 104.4, 95.0 107.4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M151.0 108.0 C 139.0 104.4, 123.0 104.4, 115.0 107.4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59.0 111.4 C 71.0 107.80000000000001, 87.0 107.80000000000001, 95.0 110.80000000000001' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M151.0 111.4 C 139.0 107.80000000000001, 123.0 107.80000000000001, 115.0 110.80000000000001' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M59.0 114.8 C 71.0 111.2, 87.0 111.2, 95.0 114.2' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M151.0 114.8 C 139.0 111.2, 123.0 111.2, 115.0 114.2' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M105.0 100 C 99.0 84, 109.0 70, 103.0 54' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(103.0 46.0) rotate(0.0) scale(1.500)'%3E%3Cpath d='M0.00 -7.00 L 1.23 -2.97 L 4.95 -4.95 L 2.97 -1.23 L 7.00 0.00 L 2.97 1.23 L 4.95 4.95 L 1.23 2.97 L 0.00 7.00 L -1.23 2.97 L -4.95 4.95 L -2.97 1.23 L -7.00 0.00 L -2.97 -1.23 L -4.95 -4.95 L -1.23 -2.97 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(123.0 66.0) rotate(0.0) scale(1.000)'%3E%3Cpath d='M 2.10 -5.64 A 6.00 6.00 0 1 0 2.10 5.64 A 4.32 4.32 0 1 1 2.10 -5.64 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(107.0 82.0) rotate(205.0) scale(0.850)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(0.0 0.0) rotate(180.0) scale(1.000)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(99.0 70.0) rotate(160.0) scale(0.700)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(0.0 0.0) rotate(180.0) scale(1.000)'%3E%3Cpath d='M0 0 C 3.3 -3.4, 8.2 -3.4, 11.0 0 C 8.2 3.4, 3.3 3.4, 0 0 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M1.2 0 L 9.0 0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='81.0' cy='52.0' r='1.2' fill='%23000'/%3E%3Ccircle cx='135.0' cy='84.0' r='1.2' fill='%23000'/%3E%3Ccircle cx='75.0' cy='88.0' r='1.2' fill='%23000'/%3E%3C/svg%3E");
+  --illus-divider:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' width='160' height='16'%3E%3Cpath d='M2 8.0 L 64 8.0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 8.0 L 158 8.0' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(80.0 8.0) rotate(0.0) scale(0.420)'%3E%3Cpath d='M0.00 -7.00 L 1.23 -2.97 L 4.95 -4.95 L 2.97 -1.23 L 7.00 0.00 L 2.97 1.23 L 4.95 4.95 L 1.23 2.97 L 0.00 7.00 L -1.23 2.97 L -4.95 4.95 L -2.97 1.23 L -7.00 0.00 L -2.97 -1.23 L -4.95 -4.95 L -1.23 -2.97 Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='54.4' cy='8.0' r='0.9' fill='%23000'/%3E%3Ccircle cx='105.6' cy='8.0' r='0.9' fill='%23000'/%3E%3C/svg%3E");
+}
+html[data-theme="win7"] .azh-tile{color:#fff;border:0;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 8px 18px rgba(23,54,88,.18)}
+html[data-theme="win7"] .azh-tile::after{background:none}
+html[data-theme="win7"] .chip{color:var(--ink);font-weight:600}
+
+/* =============================================================================
+   24) ويندوز ١٠ — Acrylic، شريط أوامر، قائمة كليك يمين، تنبيهات، إعدادات بعمودين
+   ============================================================================= */
+html[data-theme="win10"] .sidebar{
+  background:linear-gradient(180deg,rgba(250,250,250,.96) 0%,rgba(242,242,242,.93) 100%);
+  backdrop-filter:none;
+}
+html[data-theme="win10"] .topbar{background:rgba(250,250,250,.94);backdrop-filter:none}
+html[data-theme="win10"] .card,
+html[data-theme="win10"] .unit,
+html[data-theme="win10"] .subj-card,
+html[data-theme="win10"] .exam-row{
+  background:rgba(255,255,255,.92);
+  border:1px solid #E5E5E5;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);
+}
+html[data-theme="win10"].azh-blur .sidebar,
+html[data-theme="win10"].azh-blur .topbar,
+html[data-theme="win10"].azh-blur .card,
+html[data-theme="win10"].azh-blur .unit,
+html[data-theme="win10"].azh-blur .subj-card,
+html[data-theme="win10"].azh-blur .hero{
+  backdrop-filter:blur(18px) saturate(1.08);
+  -webkit-backdrop-filter:blur(18px) saturate(1.08);
+}
+/* شريط الأوامر */
+.azh-cmdbar{
+  display:flex;flex-wrap:wrap;gap:2px;align-items:stretch;
+  padding:4px 2px 6px;margin:0 0 14px;border-bottom:1px solid #E5E5E5;
+}
+.azh-cmd{
+  display:inline-flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:62px;padding:7px 10px;border:0;background:transparent;border-radius:2px;
+  font:inherit;font-size:11.5px;line-height:1.2;color:#1A1A1A;cursor:pointer;
+}
+.azh-cmd .ic{font-size:16px;line-height:1}
+.azh-cmd:hover{background:#E9E9E9}
+.azh-cmd:active{background:#DEDEDE}
+/* قائمة كليك يمين */
+.azh-ctx{
+  position:fixed;z-index:9999;min-width:212px;padding:4px 0;
+  background:#FBFBFB;border:1px solid #C8C8C8;border-radius:2px;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.azh-ctx button{
+  display:block;width:100%;text-align:right;justify-content:flex-start;padding:8px 16px;
+  border:0;background:none;box-shadow:none;font:inherit;font-size:13px;color:#1A1A1A;cursor:pointer;
+}
+.azh-ctx button:hover{background:#E5F1FB}
+/* تنبيهات ويندوز */
+.azh-toast{
+  position:fixed;inset-inline-end:18px;bottom:18px;z-index:9998;width:344px;
+  background:#FBFBFB;color:#1A1A1A;border:1px solid #D6D6D6;border-radius:4px;
+  box-shadow:0 14px 38px rgba(0,0,0,.22);padding:14px 16px 13px;
+  animation:azh-toast-in .3s cubic-bezier(.16,.84,.34,1) both;
+}
+@keyframes azh-toast-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.azh-toast strong{display:block;font-size:13.5px;margin-bottom:5px;padding-inline-end:22px}
+.azh-toast p{margin:0;font-size:12.5px;color:#4A4A4A;line-height:1.65}
+.azh-toast .x{
+  position:absolute;top:6px;inset-inline-start:8px;width:26px;height:26px;
+  border:0;background:none;border-radius:2px;color:#5A5A5A;font-size:13px;cursor:pointer;
+}
+.azh-toast .x:hover{background:#E9E9E9}
+/* إعدادات بعمودين زى تطبيق ويندوز */
+.azh-set-app{display:grid;grid-template-columns:232px 1fr;gap:18px;align-items:start}
+.azh-set-rail{
+  background:#F7F7F7;border:1px solid #E5E5E5;border-radius:4px;padding:8px;
+  position:sticky;top:12px;
+}
+.azh-set-rail button{
+  display:block;width:100%;text-align:right;padding:9px 12px;border:0;background:none;
+  font:inherit;font-size:13px;color:#1A1A1A;border-radius:3px;cursor:pointer;
+}
+.azh-set-rail button:hover{background:#EDEDED}
+.azh-set-rail button.is-on{background:#E5F1FB;box-shadow:inset 3px 0 0 #0078D7;font-weight:600}
+.azh-set-pane{min-width:0}
+@media(max-width:1120px){
+  .azh-set-app{grid-template-columns:1fr}
+  .azh-set-rail{display:none}
+}
+
+/* =============================================================================
+   25) لمسات شخصية: إهداء، رسالة من بابا، سطر أول مرة
+   ============================================================================= */
+.azh-dedication{margin:28px 2px 8px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+.azh-ded-line{margin:0;font-size:12.5px;color:var(--muted);letter-spacing:.2px}
+.azh-note-from{
+  max-width:540px;margin:0 auto 16px;padding:16px 18px;text-align:right;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow-sm);
+}
+.azh-note-from span{display:block;font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:6px;letter-spacing:.3px}
+.azh-note-from p{margin:0;font-family:var(--font-display);font-size:14.5px;line-height:1.95;color:var(--ink)}
+.azh-firstrun{margin:16px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.8}
+html[data-theme="contrast"] .azh-dedication{border-top-width:2px}
+
+/* =============================================================================
+   26) المستشارة: كارت نصيحة واحد، بهوية بصرية ثابتة فى كل ثيم
+   ============================================================================= */
+.azh-advice{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:0 0 18px;padding:16px 18px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--accent);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.azh-adv-ava{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);
+  background:radial-gradient(circle at 34% 28%,var(--accent-soft),transparent 72%),var(--surface);
+  border:1px solid var(--line-strong);
+}
+.azh-adv-body{flex:1 1 260px;min-width:0}
+.azh-adv-who{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.2px;margin-bottom:3px}
+.azh-adv-who span{font-weight:400;color:var(--muted)}
+.azh-adv-now{margin:0 0 4px;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.azh-adv-why{margin:0;font-size:12.5px;color:var(--muted);line-height:1.75}
+.azh-adv-go{flex:0 0 auto;white-space:nowrap}
+@media(max-width:720px){
+  .azh-advice{padding:14px}
+  .azh-adv-ava{width:44px;height:44px}
+  .azh-adv-go{width:100%}
+}
