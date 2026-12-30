@@ -274,4 +274,5 @@
     renderPlan: renderPlan,
     stats: function () { return stats((readState().log) || []); }
   };
+  window.questionByCode = questionByCode;
 })();
