@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 let puppeteer;
 try { puppeteer = (await import('puppeteer')).default; }
 catch (e) { puppeteer = (await import('puppeteer-core')).default; }
-const CHROME = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || '/usr/bin/google-chrome';
+/* في CI بنسيب puppeteer يستخدم الكروم اللي نزّله بنفسه؛ محليًا بنحدد المسار */
+const CHROME = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || '';
+const launchOpts = { headless: 'new', args: ['--no-sandbox', '--allow-file-access-from-files', '--mute-audio'] };
+if (CHROME) launchOpts.executablePath = CHROME;
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const file = process.argv[2] || join(root, 'dist', 'AzharTeacher-offline.html');
@@ -29,8 +32,7 @@ if (actual !== stamp.sha256) {
 }
 console.log('screens-pass: checking the fresh build', stamp.sha256.slice(0, 12), stamp.bytes, 'bytes');
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new',
-  args: ['--no-sandbox', '--allow-file-access-from-files', '--mute-audio'] });
+const browser = await puppeteer.launch(launchOpts);
 const page = await browser.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push({ where: current, err: String((e.stack || e.message || e)).split('\n').slice(0, 2).join(' | ') }));
@@ -51,7 +53,15 @@ async function visit(from, to, label) {
     const b = Array.prototype.find.call(document.querySelectorAll('.nav-item'), (x) => x.textContent.trim() === text);
     if (b) b.click();
   }, to);
-  await new Promise((r) => setTimeout(r, 350));
+  /* انتظر لحد ما الشاشة ترسم فعلًا بدل مدة ثابتة */
+  for (let i = 0; i < 20; i++) {
+    const ready = await page.evaluate(() => {
+      const v = document.querySelector('#view');
+      return !!(v && v.innerHTML.length > 50);
+    });
+    if (ready) break;
+    await new Promise((r) => setTimeout(r, 150));
+  }
   const state = await page.evaluate(() => {
     const v = document.querySelector('#view');
     return { len: v ? v.innerHTML.length : -1, title: (document.getElementById('page-title') || {}).textContent || '' };
