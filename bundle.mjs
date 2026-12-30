@@ -46,7 +46,7 @@ for (const [id, f] of Object.entries(vmap)) {
 }
 html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n</body>");
 
-const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-bank-a.js", "data-bank-b.js", "data-bank-c.js", "data-bank-k.js", "data-bank-d.js", "data-bank-e.js", "data-bank-f.js", "data-bank-g.js", "data-bank-h.js", "data-bank-i.js", "data-bank-j.js", "data-videos.js", "data-external.js", "data-dedupe.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "app-ext.js", "app-export.js", "advisor.js", "pressure.js"];
+const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-bank-a.js", "data-bank-b.js", "data-bank-c.js", "data-bank-k.js", "data-bank-d.js", "data-bank-e.js", "data-bank-f.js", "data-bank-g.js", "data-bank-h.js", "data-bank-i.js", "data-bank-j.js", "data-videos.js", "data-external.js", "data-dedupe.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "app-ext.js", "app-export.js", "advisor.js", "pressure.js", "report.js"];
 let inline = "";
 for (const s of scripts) inline += "\n<script>\n" + read(s) + "\n</script>\n";
 html = html.replace(/<script src="[^"]+"><\/script>\s*/g, "");
