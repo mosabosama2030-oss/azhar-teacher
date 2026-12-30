@@ -29,7 +29,7 @@
     if (!srcAllowed(sid)) return out;
     Object.keys(window.ITEMS || {}).forEach(function (c) {
       var it = ITEMS[c];
-      if (it.subjectId === sid) out.push(it);
+      if (it.subjectId === sid && !it.dup) out.push(it);
     });
     out.sort(function (a, b) {
       var ea = order[predEvidence(a)], eb = order[predEvidence(b)];
