@@ -1,13 +1,74 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (f) => readFileSync(join(root, f), "utf8");
-/* الأصول الثنائية تأتي كحزم base64؛ نفكّها قبل التجميع لو مش موجودة */
-try { execFileSync(process.execPath, [join(root, "tools", "assets-unpack.mjs")], { stdio: "ignore" }); } catch (e) {}
+
+/* الأصول الثنائية (الخطوط وأصوات التعليقات) توصل كحزم base64 نصية، لأن محرر الويب على
+   GitHub نصّي فقط. نفكّها هنا جوه السكربت نفسه: مفيش اعتماد على أداة خارجية ولا على
+   مجلد assets موجود قبل البناء، فالبناء يشتغل في CI وفي أي نسخة نظيفة من المستودع. */
+function unpackAssets() {
+  const packs = [];
+  for (const f of readdirSync(root)) if (/^apack-\d+\.txt$/.test(f)) packs.push(join(root, f));
+  const alt = join(root, "assets-pack");
+  if (existsSync(alt)) {
+    for (const f of readdirSync(alt, { recursive: true })) {
+      if (typeof f === "string" && f.endsWith(".txt")) packs.push(join(alt, f));
+    }
+  }
+  const parts = {};
+  for (const p of packs) {
+    for (const line of readFileSync(p, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      const i = line.indexOf("\t");
+      if (i < 0) continue;
+      const path = line.slice(0, i);
+      (parts[path] = parts[path] || []).push(line.slice(i + 1).trim());
+    }
+  }
+  let written = 0;
+  for (const [p, list] of Object.entries(parts)) {
+    const out = join(root, p);
+    if (existsSync(out)) continue;
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, Buffer.from(list.join(""), "base64"));
+    written++;
+  }
+  console.log("assets: unpacked", written, "files from", packs.length, "packs");
+}
+unpackAssets();
+
 const fdir = join(root, "assets", "fonts");
+
+/* البنوك: كل ملفات data-bank-* تدخل البناء، مش قائمة مكتوبة بالإيد.
+   البنوك القديمة (a/b/c) تعيد بناء الكائن بـObject.assign فلازم تتقدّم على غيرها،
+   والباقي بيضيف على الموجود، فترتيبه بينه وبين نفسه أبجدي رقمي (m1 قبل m10). */
+const isBank = (f) => /^data-bank-[a-z0-9]+\.js$/.test(f);
+const bankKey = (f) => {
+  const m = /^data-bank-([a-z])(\d*)\.js$/.exec(f);
+  return [m[1], m[2] ? parseInt(m[2], 10) : 0];
+};
+const bankFiles = readdirSync(root).filter(isBank);
+const assignStyle = (f) => read(f).includes("Object.assign(window.QUIZZES");
+bankFiles.sort((x, y) => {
+  const ax = assignStyle(x) ? 0 : 1, ay = assignStyle(y) ? 0 : 1;
+  if (ax !== ay) return ax - ay;
+  const kx = bankKey(x), ky = bankKey(y);
+  if (kx[0] !== ky[0]) return kx[0] < ky[0] ? -1 : 1;
+  return kx[1] - ky[1];
+});
+
+/* نفس القائمة تُكتب في index.html كوسوم script، لأن نسخة الإلكترون (main.js) تفتح
+   index.html من داخل الـasar ومبتشوفش bundle.mjs خالص. */
+const bankBlock = "<!-- banks:start -->\n" +
+  bankFiles.map((f) => `<script src="${f}"></script>`).join("\n") +
+  "\n<!-- banks:end -->";
+const indexSrc = read("index.html");
+if (indexSrc.includes("<!-- banks:start -->")) {
+  const next = indexSrc.replace(/<!-- banks:start -->[\s\S]*?<!-- banks:end -->/, bankBlock);
+  if (next !== indexSrc) writeFileSync(join(root, "index.html"), next, "utf8");
+}
 
 let html = read("index.html");
 html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + read("styles.css") + "\n</style>");
@@ -46,7 +107,7 @@ for (const [id, f] of Object.entries(vmap)) {
 }
 html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n</body>");
 
-const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-bank-a.js", "data-bank-b.js", "data-bank-c.js", "data-bank-k.js", "data-bank-d.js", "data-bank-e.js", "data-bank-f.js", "data-bank-g.js", "data-bank-h.js", "data-bank-i.js", "data-bank-j.js", "data-videos.js", "data-external.js", "data-dedupe.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "app-ext.js", "app-export.js", "advisor.js", "pressure.js", "report.js"];
+const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", ...bankFiles, "data-normalize.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js"];
 let inline = "";
 for (const s of scripts) inline += "\n<script>\n" + read(s) + "\n</script>\n";
 html = html.replace(/<script src="[^"]+"><\/script>\s*/g, "");
@@ -54,4 +115,4 @@ html = html.replace("</body>", inline + "</body>");
 
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(join(root, "dist", "AzharTeacher-offline.html"), html, "utf8");
-console.log("wrote dist/AzharTeacher-offline.html", html.length, "bytes");
+console.log("banks:", bankFiles.length, "| voice clips:", Object.keys(voice).length, "| wrote dist/AzharTeacher-offline.html", html.length, "bytes");
