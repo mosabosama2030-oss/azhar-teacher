@@ -51,6 +51,13 @@ jobs:
       # والتسليم التلقائي. check-banks مش بيمسك أي حاجة من دي.
       - name: Gate - a full mock exam runs end to end
         run: node tools/mock-exam-pass.mjs dist/AzharTeacher-offline.html dist/screens
+      # بوابة «تقريري»: تزرع بيانات في مخزن التطبيق، تدوس على الشاشة وعلى التصدير
+      # بفأرة حقيقية، وتقارن الأرقام اللي ظهرت باللي محسوب من نفس البيانات.
+      - name: Gate - the weekly report counts, names and exports correctly
+        run: node tools/report-pass.mjs dist/AzharTeacher-offline.html
+      # بوابة المراجعة المتباعدة: دوس حقيقي — إجابة غلط، قفل التطبيق، فتحه، والسؤال مستني
+      - name: Gate - a wrong answer survives a restart and comes back in review
+        run: node tools/review-pass.mjs dist/AzharTeacher-offline.html
       - uses: actions/upload-artifact@v4
         with:
           name: offline-html

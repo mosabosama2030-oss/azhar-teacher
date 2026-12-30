@@ -934,6 +934,8 @@
       var sess = (state.progress.sessions || []).filter(function (x) { return x.id === ss.sessionId; })[0];
       if (sess) { sess.answered = (sess.answered || 0) + 1; }
     }
+    /* جدول المراجعة المتباعدة: كل إجابة بتحدد تاريخ السؤال الجاي (review.js) */
+    try { if (window.AZHAR_REVIEW) window.AZHAR_REVIEW.touch(rec.code, !!rec.correct); } catch (e) {}
     save();
   }
 
@@ -1119,7 +1121,7 @@
       });
       h += '</div>';
     });
-    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقرير الأسبوع</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
+    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقريري</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
       '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
     view.innerHTML = h;
     bind();
@@ -1398,6 +1400,7 @@
     if (state.route.indexOf("essay:") === 0) return startSession(state.route.split(":")[1], "essay");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
+    if (state.route === "review" || state.route.indexOf("review:") === 0) return window.AZHAR_REVIEW ? window.AZHAR_REVIEW.show() : viewHome();
     if (state.route === "external") return ext("viewExternal");
     if (state.route === "videos") return ext("viewVideos");
     if (state.route.indexOf("videos:") === 0) return ext("viewVideosSubject", state.route.split(":")[1]);

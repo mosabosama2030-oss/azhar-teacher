@@ -215,13 +215,13 @@
   }
 
   function viewWeekReport() {
-    header("settings", "تقرير الأسبوع");
-    var h = '<button class="ghost-btn dark" data-route-go="settings" style="margin-bottom:16px">← رجوع للإعدادات</button><div id="wr-root"></div>';
+    header("weekreport", "تقريري");
+    var h = '<div id="wr-root"></div>';
     view.innerHTML = h;
     bind();
     var root = document.getElementById("wr-root");
     if (window.AZHAR_REPORT_WEEK) window.AZHAR_REPORT_WEEK.render(root);
-    else root.innerHTML = '<p class="hint">لسه مفيش بيانات.</p>';
+    else root.innerHTML = '<p class="hint">ملف التقرير ما اتحمّلش، فمفيش أرقام تتعرض. جرّب تفتح الشاشة تاني.</p>';
   }
 
   function viewProgress() {
