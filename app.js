@@ -631,7 +631,17 @@
     }
     h += '<div class="card"><div class="hint" style="margin-bottom:8px">سؤال ' + (st.idx + 1) + ' من ' + q.questions.length + '</div>' +
       '<h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(qq.q) + '</h2>';
-    qq.options.forEach(function (o, i) {
+    /* سؤال مقالي أو بلا خيارات: يتعرض كسؤال مفتوح بدل ما الشاشة تقع.
+       data-normalize بينقل أغلبها لمجموعة essays، لكن مش كلها، وأي سؤال جديد ممكن يوصل هنا. */
+    var opts = (qq && qq.options) || [];
+    if (!opts.length) {
+      h += '<div class="card tight" style="margin-bottom:12px"><p class="hint" style="margin:0">' +
+        'السؤال ده مقالي — اكتب إجابتك في الورقة، وبعدين قارنها بالإجابة النموذجية اللي تحت.</p></div>';
+      if (qq && qq.model) h += '<div class="card tight"><div class="hint" style="margin:0 0 6px">الإجابة النموذجية</div><div>' + esc(qq.model) + '</div></div>';
+      h += '<button class="primary-btn" data-next="1" style="margin-top:12px">التالي</button>';
+      view.innerHTML = h; bind(); return;
+    }
+    opts.forEach(function (o, i) {
       var cls = "option";
       if (answered) {
         if (i === qq.answer) cls += " correct";
