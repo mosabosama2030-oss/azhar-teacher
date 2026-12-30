@@ -143,8 +143,11 @@
     var el = document.createElement("div");
     el.className = "azh-splash" + (reduce ? " is-reduced" : "");
     el.setAttribute("role", "presentation");
+    var scene = "";
+    try { if (window.AZHAR_ART && window.AZHAR_ART.splash) scene = window.AZHAR_ART.splash(); } catch (e) {}
     el.innerHTML =
       '<div class="azh-splash-glow"></div>' +
+      scene +
       '<div class="azh-splash-inner">' +
         '<div class="azh-splash-eyebrow">معلمة الأزهر</div>' +
         '<h1 class="azh-splash-name">' + greet() + '</h1>' +
@@ -155,7 +158,8 @@
       '</div>';
     document.body.appendChild(el);
 
-    var hold = reduce ? 1200 : 4250, fade = reduce ? 0 : 520;
+    /* أقصر من ٣ ثواني: المشهد المتحرك يوصل قبل ما الشاشة تخرج */
+    var hold = reduce ? 900 : 2350, fade = reduce ? 0 : 380;
     setTimeout(function () {
       var h = new Date().getHours();
       var gid = (h >= 5 && h < 11) ? "g1" : (h >= 11 && h < 16) ? "g2" : (h >= 16 && h < 21) ? "g3" : "g4";
@@ -299,13 +303,17 @@
     h += '<div class="azh-tiles">';
     rows.forEach(function (r, i) {
       var big = behind && r.s.id === behind.s.id;
-      var col = TILE_COLORS[i % TILE_COLORS.length];
+      var col = (window.AZHAR_ART && window.AZHAR_ART.tileColor)
+        ? window.AZHAR_ART.tileColor(i) : TILE_COLORS[i % TILE_COLORS.length];
+      var art = "";
+      try { if (window.AZHAR_ART && window.AZHAR_ART.tile) art = '<span class="azart-tile-art azart" aria-hidden="true">' + window.AZHAR_ART.tile(r.s.id) + '</span>'; } catch (e) {}
       var daysTxt = r.days == null ? "بعد الامتحانات" : (r.days === 0 ? "النهارده" : "باقي " + r.days + " يوم");
       var accTxt = r.st.acc == null ? "لسه ما بدأتش" : r.st.acc + "%";
       var label = r.s.name + " — " + daysTxt + (r.st.n ? " — " + r.st.n + " سؤال" : "");
       h += '<button type="button" class="azh-tile' + (big ? " is-big" : "") + '" data-tile="' + r.s.id + '"' +
            ' style="--tile:' + col + ';--i:' + (i % 7) + '" aria-label="' + label + '">' +
         '<span class="azh-tile-face azh-tile-a">' +
+          art +
           '<span class="azh-tile-ic">' + (r.s.icon || "◆") + '</span>' +
           (big
             ? '<span class="azh-tile-bignum">' + (r.days == null ? "—" : r.days) + '</span>' +
