@@ -464,10 +464,21 @@
     h += '<div class="card"><h2 style="margin:0 0 8px;font-size:20px">' + esc(s.name) + '</h2>' +
       '<p class="hint" style="margin:0 0 12px">' + (o && o.verified ? "المنهج من الكتاب الرسمي نفسه." : "لم يُستخرج المنهج بعد من الكتاب الرسمي — معروض كغير متحقق.") + '</p>' +
       (o && o.note ? '<p class="hint" style="margin:0 0 12px">' + esc(o.note) + '</p>' : '');
-    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
-      '<button class="primary-btn" data-start="' + id + '" data-mode="practice">تدريب تكيفي</button>' +
-      '<button class="ghost-btn dark" data-start="' + id + '" data-mode="mock">امتحان تجريبي</button>' +
-      '<button class="ghost-btn dark" data-start="' + id + '" data-mode="essay">تدريب مقالي</button></div>';
+    var hasBank = !!(window.QUIZZES && QUIZZES[id] && (QUIZZES[id].questions || []).length);
+    var hasEssay = hasBank && (QUIZZES[id].questions || []).some(function (q) { return q.type === "essay"; });
+    if (hasBank) {
+      h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
+        '<button class="primary-btn" data-start="' + id + '" data-mode="practice">تدريب تكيفي</button>' +
+        '<button class="ghost-btn dark" data-start="' + id + '" data-mode="mock">امتحان تجريبي</button>' +
+        (hasEssay ? '<button class="ghost-btn dark" data-start="' + id + '" data-mode="essay">تدريب مقالي</button>' : '') + '</div>';
+    } else {
+      /* مادة بلا بنك: لا نعرض أزرار تدريب لا تؤدي إلى شيء */
+      h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
+        '<button class="ghost-btn dark" disabled style="opacity:.5;cursor:not-allowed">تدريب تكيفي</button>' +
+        '<button class="ghost-btn dark" disabled style="opacity:.5;cursor:not-allowed">امتحان تجريبي</button>' +
+        '<button class="ghost-btn dark" disabled style="opacity:.5;cursor:not-allowed">تدريب مقالي</button></div>' +
+        '<p class="hint" style="margin:0 0 12px">التدريب يفتح أول ما يدخل بنك أسئلة موثق للمادة دي.</p>';
+    }
     if (window.EXAMNOTES && EXAMNOTES[id]) {
       h += '<button class="ghost-btn dark" data-route-go="examday:' + id + '" style="margin-top:4px">📋 ملخص ليلة الامتحان</button>';
     }
