@@ -1064,6 +1064,7 @@
     header: header, bind: bind, mmss: mmss, minutes: minutes, paperMinutes: paperMinutes,
     exportLog: exportLog, save: save, engCfg: engCfg, activeExams: activeExams,
     srcAllowed: srcAllowed, srcTypeOf: srcTypeOf,
+    logStats: logStats, recordAttempt: recordAttempt, startSession: startSession, buildPlan: buildPlan,
     view: function () { return view; }, render: render, ext: ext
   };
 
