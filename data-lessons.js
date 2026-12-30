@@ -3,7 +3,7 @@
   if (typeof document === "undefined") return;
   var me = document.currentScript;
   if (!me || !me.src) return; /* نسخة الملف الواحد: كل شيء مضمّن بالفعل */
-  var files = ["data-bank-a.js", "data-bank-b.js", "data-items.js"];
+  var files = ["data-bank-a.js", "data-bank-b.js", "data-bank-c.js", "data-items.js"];
   for (var i = 0; i < files.length; i++) {
     if (document.querySelector('script[src="' + files[i] + '"]')) continue;
     document.write('<script src="' + files[i] + '"><\/script>');
