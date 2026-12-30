@@ -14,6 +14,11 @@
     try { engCfg(); } catch (e) {}
     try {
       var raw = localStorage.getItem(STORE_KEY);
+      /* أول تشغيل أو بعد مسح بيانات المتصفح: الحالة بتيجي من ملف في مجلد التطبيق */
+      if (!raw && window.AZHAR && window.AZHAR.store) {
+        var disk = window.AZHAR.store.read();
+        if (disk) raw = JSON.stringify(disk);
+      }
       if (raw) {
         var d = JSON.parse(raw);
         if (d.settings) state.settings = Object.assign(state.settings, d.settings);
@@ -23,7 +28,10 @@
     } catch (e) {}
   }
   function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ settings: state.settings, progress: state.progress, log: state.log })); } catch (e) {}
+    var payload = { settings: state.settings, progress: state.progress, log: state.log };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
+    /* نسخة على القرص جوه مجلد التطبيق، عشان البيانات تفضل لو المتصفح اتمسح */
+    try { if (window.AZHAR && window.AZHAR.store) window.AZHAR.store.write(payload); } catch (e) {}
   }
 
   /* ---------- helpers ---------- */
@@ -866,6 +874,19 @@
 
   function settingsSpec() {
     var spec = [
+      { g: "المظهر", k: "theme", label: "ثيم التطبيق", type: "custom", def: "classic",
+        help: "عشرة ثيمات جاهزة. اختيارك بيتحفظ مع التقدم، وكل ثيم بيغيّر الألوان والرسومات وبس — مفيش حاجة في المحتوى بتتغير.",
+        render: function () { return window.AZHAR_THEME_PICKER_HTML ? window.AZHAR_THEME_PICKER_HTML() : ""; },
+        bind: function (el, cb) { if (window.AZHAR_THEME_PICKER_BIND) window.AZHAR_THEME_PICKER_BIND(el, cb); } },
+      { g: "الصوت", k: "mute", label: "كتم الصوت", type: "bool", def: false,
+        help: "بيقفل كل الأصوات والقراءة بصوت عالي، ومنها ترحيب الافتتاح." },
+      { g: "الصوت", k: "volume", label: "مستوى الصوت (٠–١٠٠)", type: "num", min: 0, max: 100, def: 80,
+        help: "بيتحكم في صوت التصحيح والترحيب مع بعض." },
+      { g: "الصوت", k: "effects", label: "أصوات التصحيح", type: "bool", def: true,
+        help: "نغمة قصيرة بعد الإجابة الصح أو الغلط." },
+      { g: "التشجيع", k: "encourage", label: "رسائل التشجيع", type: "bool", def: true,
+        help: "لما تقفليها، بتشوفي النتيجة والخطوة اللي بعدها وبس، من غير أي تعليق." },
+
       { g: "الخطة", k: "plan.hours", label: "ساعات المذاكرة في اليوم", type: "num", min: 1, max: 6, def: 3,
         help: "عدد الجلسات اليومية، كل جلسة ساعة. القيمة الافتراضية ٣ ساعات." },
       { g: "الخطة", k: "plan.start", label: "بداية أول جلسة", type: "time", def: "16:00",
@@ -939,6 +960,8 @@
           h += '<input type="date" data-set="' + e.k + '" data-type="text" value="' + esc(v || "") + '" style="padding:8px;border-radius:8px">';
         } else if (e.type === "time") {
           h += '<input type="time" data-set="' + e.k + '" data-type="time" value="' + esc(v || "16:00") + '" style="padding:8px;border-radius:8px">';
+        } else if (e.type === "custom") {
+          h += '<div data-custom="' + e.k + '">' + (e.render ? e.render() : "") + '</div>';
         } else {
           h += '<input type="number" data-set="' + e.k + '" data-type="num" min="' + (e.min || 0) + '" max="' + (e.max || 999) + '" step="' + (e.step || 1) + '" value="' + (v === "" ? "" : v) + '" style="width:90px;padding:8px;border-radius:8px">';
         }
@@ -950,6 +973,14 @@
       '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
     view.innerHTML = h;
     bind();
+    spec.forEach(function (e) {
+      if (e.type !== "custom") return;
+      var el = view.querySelector('[data-custom="' + e.k + '"]');
+      if (el && e.bind) e.bind(el, function (val) {
+        setPath(e.k, val);
+        if (e.k === "theme" && window.AZHAR_THEME_SET) window.AZHAR_THEME_SET(val);
+      });
+    });
     Array.prototype.forEach.call(view.querySelectorAll("[data-set]"), function (el) {
       var ev = el.getAttribute("data-type") === "bool" ? "click" : "change";
       el.addEventListener(ev, function () {
@@ -1100,21 +1131,68 @@
   /* مسارات تعيش في app-ext.js؛ لو الملف مش محمّل نرجع للرئيسية بدل شاشة فاضية. */
   function ext(name, arg) {
     if (window.EXT && typeof window.EXT[name] === "function") return window.EXT[name](arg);
-    return viewHome();
+    viewHome(); mountTiles_(); return;
   }
+
+  /* بلاطات الطبقة التصميمية تُركَّب بعد رسم الرئيسية */
+  function mountTiles_() {
+    try { if (window.AZHAR_TILES && window.AZHAR_TILES.mount) window.AZHAR_TILES.mount(); } catch (e) {}
+  }
+
+
+  /* ---------- وصلات للطبقة التصميمية ---------- */
+  window.AZHAR_GOTO = function (route) {
+    if (!route) return;
+    state.route = route;
+    render();
+  };
+
+  window.playSound = function (kind) {
+    var st = state.settings || {};
+    if (st.mute) return false;
+    var vol = (typeof st.volume === "number" ? st.volume : 80) / 100;
+    if (vol <= 0) return false;
+    try {
+      if (kind === "greeting") {
+        var src = window.AZHAR_GREETING_SRC || "assets/greeting.mp3";
+        var a = new Audio(src);
+        a.volume = Math.max(0, Math.min(1, vol));
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () {});
+        return true;
+      }
+      if (kind === "correct" || kind === "wrong") {
+        if (st.effects === false) return false;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        var ctx = window.__azhCtx || (window.__azhCtx = new AC());
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = kind === "correct" ? 660 : 220;
+        g.gain.value = 0.06 * Math.max(0, Math.min(1, vol));
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        o.frequency.exponentialRampToValueAtTime(kind === "correct" ? 990 : 165, ctx.currentTime + 0.12);
+        o.stop(ctx.currentTime + 0.16);
+        return true;
+      }
+      return false;
+    } catch (e) { return false; }
+  };
 
   function render() {
     if (window.__qc) { clearInterval(window.__qc); window.__qc = null; }
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
-    if (state.route === "home") return viewHome();
+    if (state.route === "home") { viewHome(); mountTiles_(); return; }
     if (state.route === "schedule") return viewSchedule();
     if (state.route === "plan") return viewPlan();
     if (state.route.indexOf("examday:") === 0) return viewExamDay(state.route.split(":")[1]);
     if (state.route === "log") return ext("viewLog");
     if (state.route === "session") return viewSession();
     if (state.route === "settings") return viewSettings();
+    if (state.route === "export") return ext("viewExport");
     if (state.route === "how") return ext("viewHow");
     if (state.route.indexOf("practice:") === 0) return startSession(state.route.split(":")[1], "practice");
     if (state.route.indexOf("mock:") === 0) return startSession(state.route.split(":")[1], "mock");
