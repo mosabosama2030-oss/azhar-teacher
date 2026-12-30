@@ -747,8 +747,13 @@
     if (ss.done) return viewSessionSummary();
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
       ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : (ss.mode === "essay" ? 'وضع المقالي: كتابة ثم تقييم بالنموذج' : 'وضع التدريب: التصحيح بعد كل سؤال')) +
-      (ss.limitSec ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div><div id="qclock" class="clock"></div></div>';
+      (ss.limitSec && (!P || P.showTimer) ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div>' +
+      (P && !P.showTimer ? '' : '<div id="qclock" class="clock"></div>') + '</div>';
     var answered = ss.answers.length > ss.idx;
+    var P = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) ? window.AZHAR_PRESSURE.adapt() : null;
+    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0)
+      ? window.AZHAR_PRESSURE.checkinCard() : "";
+    if (ciCard) h += ciCard;
     h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
       '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(srcLine(it)) + '</p>';
     if (it.type === "essay") {
@@ -774,6 +779,7 @@
       h += '</div>';
       view.innerHTML = h;
       bind();
+    if (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) window.AZHAR_PRESSURE.bindCheckin(view);
       return;
     }
     (it.options || []).forEach(function (o, i) {
@@ -989,6 +995,8 @@
         help: "بيتحكم في صوت التصحيح والترحيب مع بعض." },
       { g: "الصوت", k: "effects", label: "أصوات التصحيح", type: "bool", def: true,
         help: "نغمة قصيرة بعد الإجابة الصح أو الغلط." },
+      { g: "التشجيع", k: "pressureOff", label: "إيقاف طبقة الحالة", type: "bool", def: false,
+        help: "لما تتفعّل، التطبيق بيبطّل يسأل عن حالتك وبيبطل يعدّل الجلسات على أساسها. البيانات القديمة بتفضل مكانها." },
       { g: "التشجيع", k: "encourage", label: "رسائل التشجيع", type: "bool", def: true,
         help: "لما تقفليها، بتشوفي النتيجة والخطوة اللي بعدها وبس، من غير أي تعليق." },
 
