@@ -89,7 +89,7 @@
   function contentTokens(t) { return tokens(t); }
 
   /* ---------- بناء الفهرس ---------- */
-  var IDX = null;
+  var IDX = null, IDXF = null;
 
   function subjectName(sid) {
     var list = root.SUBJECTS || [];
@@ -110,7 +110,7 @@
     };
   }
 
-  function buildIndex() {
+  function buildIndex(withOptions) {
     var docs = [];
     var LESSONS = root.LESSONS || {}, OUTLINE = root.OUTLINE || {}, QUIZZES = root.QUIZZES || {};
 
@@ -161,7 +161,7 @@
         docs.push({
           kind: "quiz", key: code, sid: bank.subjectId || qid, title: q.q,
           page: q.page || "", source: q.source || bank.source || "",
-          text: [q.q].concat(opts).join(" ") + " " + (q.explain || ""),
+          text: withOptions ? [q.q].concat(opts).join(" ") + " " + (q.explain || "") : [q.q].join(" ") + " " + (q.explain || ""),
           qtext: q.q, qtype: q.type || "mcq", options: opts, answer: q.answer != null ? opts[q.answer] : null,
           explain: q.explain || "", meta: { sid: bank.subjectId || qid, subject: subjectName(bank.subjectId || qid) }
         });
@@ -180,11 +180,13 @@
       d.ntext = normalize(d.text + " " + d.title);
     });
 
-    IDX = { docs: docs, df: df, n: docs.length, avg: total / Math.max(1, docs.length) };
-    return IDX;
+    return { docs: docs, df: df, n: docs.length, avg: total / Math.max(1, docs.length) };
   }
 
-  function idx() { return IDX || buildIndex(); }
+  function idx(full) {
+    if (full) return IDXF || (IDXF = buildIndex(true));
+    return IDX || buildIndex();
+  }
 
   function tl0(d) { return d.__tl || (d.__tl = normalize(d.title)); }
 
@@ -201,7 +203,7 @@
   /* ---------- بحث BM25 + تعزيز العبارة والعنوان ---------- */
   function search(q, opts) {
     opts = opts || {};
-    var ix = idx();
+    var ix = idx(!!opts.__full);
     var qs = tokens(q);
     if (!qs.length) return [];
     var uniq = [];
@@ -243,7 +245,8 @@
       if (d.kind === "lesson") sc *= 1.12;
         return { d: d, sc: sc, cover: 0.5, hits: 1, cross: true };
       }
-      var cover = hits / uniq.length;
+      var exHitN = 0; extra.forEach(function (t) { if (d.tf[t]) exHitN++; });
+      var cover = Math.max(hits / uniq.length, extra.length ? (hits + exHitN) / (uniq.length + extra.length) : 0);
       extra.forEach(function (t) { if (d.tf[t]) sc += 0.6; });
       var tl = normalize(d.title);
       var titleHits = 0;
@@ -269,6 +272,10 @@
         words.forEach(function (w) { if (d.ntext.indexOf(normalize(w)) >= 0) hitA++; });
         if (hitA) sc += 0.5 + 0.12 * hitA;
       });
+      /* عقوبة «الشمول»: مستند يضم كلمات نادرة كثيرة لا علاقة لها بالسؤال ليس هو المقصود */
+      var rq = 0;
+      Object.keys(d.tf).forEach(function (t) { if ((ix.df[t] || 0) <= Math.max(2, ix.n * 0.03) && uniq.indexOf(t) < 0) rq++; });
+      if (rq) sc *= 1 / (1 + 0.03 * rq);
       if (d.kind === "lesson") sc *= 1.12;
       if (opts.preferSimple && d.simple) sc *= 1.4;
       if (opts.kind && d.kind !== opts.kind) sc *= 0.35;
@@ -280,6 +287,11 @@
     });
 
     scored.sort(function (a, b2) { return b2.sc - a.sc; });
+    if (!scored.length && !opts.__full) {
+      /* لا نتيجة من نص السؤال وحده: نعيد البحث مع نص الخيارات (احتياطي فقط، لا يغيّر الترتيب الأساسي) */
+      var fb = search(q, { limit: opts.limit, __full: true });
+      if (fb.length) return fb;
+    }
     return scored.slice(0, opts.limit || 8);
   }
 
