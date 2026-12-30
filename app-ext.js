@@ -226,7 +226,7 @@
     var pct = total ? Math.round(done / total * 100) : 0;
     var h = '<div class="grid two"><div class="card"><div class="stat"><span class="v">' + pct + '%</span><span class="k">إنجاز الخطة</span></div>' +
       '<div class="bar" style="margin-top:12px"><span style="width:' + pct + '%"></span></div></div>' +
-      '<div class="card"><div class="stat"><span class="v">' + done + " / " + total + '</span><span class="k">جلسة مراجعة</span></div></div></div>';
+      '<div class="card"><div class="stat"><span class="v">' + done + ' من ' + total + '</span><span class="k">جلسة مراجعة تمت</span></div></div></div>';
     var qids = Object.keys(state.progress.quizzes || {});
     if (qids.length) {
       h += '<h2 class="section">الاختبارات</h2><div class="card">';
