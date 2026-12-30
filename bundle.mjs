@@ -113,8 +113,16 @@ for (const [id, f] of Object.entries(vmap)) {
 html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n</body>");
 
 const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js"];
-/* دروس الفقه الشافعي: تُحمَّل بعد data-lessons.js */
-scripts.splice(scripts.indexOf("data-lessons.js") + 1, 0, "data-lessons-fiqh.js", "data-lessons-fiqh-b1.js", "data-lessons-fiqh-b2.js", "data-lessons-fiqh-b3.js", "data-lessons-fiqh-b4.js");
+/* دروس الفقه الإضافية: ملفات مستقلة تُحمَّل بعد data-lessons.js مباشرة.
+   بنضيفها هنا بدل ما نعدّل سطر القايمة نفسه، عشان أي تعديل في السطر ده يتعارض
+   مع أي شغل تاني على نفس السطر. */
+const fiqhLessonFiles = ["data-lessons-fiqh.js", "data-lessons-fiqh-b1.js", "data-lessons-fiqh-b2.js", "data-lessons-fiqh-b3.js", "data-lessons-fiqh-b4.js"]
+  .filter((f) => existsSync(join(root, f)));
+if (fiqhLessonFiles.length) {
+  const at = scripts.indexOf("data-lessons.js");
+  scripts.splice(at + 1, 0, ...fiqhLessonFiles);
+}
+
 let inline = "";
 for (const s of scripts) inline += "\n<script>\n" + read(s) + "\n</script>\n";
 html = html.replace(/<script src="[^"]+"><\/script>\s*/g, "");
