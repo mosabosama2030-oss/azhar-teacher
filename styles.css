@@ -212,3 +212,10 @@ body.focusing{overflow:hidden}
 /* روابط المصادر الرسمية: بلون الهوية بدل الأزرق الافتراضي */
 .view a{color:#2f6b57;text-decoration:none;border-bottom:1px dashed rgba(47,107,87,.45)}
 .view a:hover{color:#1f4a3c;border-bottom-style:solid}
+
+/* أزرار التدريب في مادة بلا بنك: مقفولة بوضوح، لا حدود ولا لون يشد للنقر */
+.chip-off{display:inline-flex;align-items:center;gap:7px;background:#efece4;border:0;border-radius:10px;
+  color:#8a8578;font-family:inherit;font-size:14px;font-weight:600;padding:10px 16px;cursor:not-allowed;
+  box-shadow:none;opacity:1}
+.chip-off .chip-lock{font-size:14px;line-height:1;opacity:.85;filter:grayscale(1)}
+.chip-off:hover,.chip-off:focus{background:#efece4;color:#8a8578}
