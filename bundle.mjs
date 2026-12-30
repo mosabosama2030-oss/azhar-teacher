@@ -77,7 +77,7 @@ if (indexSrc.includes("<!-- banks:start -->")) {
 
 let html = read("index.html");
 html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + read("styles.css") + "\n</style>");
-for (const c of ["theme-1.css","theme-2.css","theme-3.css","theme-4.css"]) {
+for (const c of ["theme-1.css","theme-2.css","theme-3.css","theme-4.css","art.css"]) {
   html = html.replace(`<link rel="stylesheet" href="${c}">`, "<style>\n" + inlineFonts(read(c)) + "\n</style>");
 }
 
@@ -112,7 +112,7 @@ for (const [id, f] of Object.entries(vmap)) {
 }
 html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n</body>");
 
-const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "review.js", "app-ext.js", "mock-exam.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js"];
+const scripts = ["data-config.js", "art.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "review.js", "app-ext.js", "mock-exam.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js"];
 let inline = "";
 /* دروس الفقه الشافعي: تُضاف بعد data-lessons.js قبل بناء الحزمة */
 const fiqhLessonFiles = ["data-lessons-fiqh.js", "data-lessons-fiqh-b1.js", "data-lessons-fiqh-b2.js", "data-lessons-fiqh-b3.js", "data-lessons-fiqh-b4.js"];

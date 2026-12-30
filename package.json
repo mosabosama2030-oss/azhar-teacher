@@ -31,6 +31,8 @@
       "theme-2.css",
       "theme-3.css",
       "theme-4.css",
+      "art.css",
+      "art.js",
       "app.js",
       "review.js",
       "app-screens.js",
