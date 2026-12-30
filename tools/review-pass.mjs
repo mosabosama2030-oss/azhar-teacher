@@ -4,7 +4,8 @@
    كمان بتتأكد من سلّم المواعيد: غلط → بكرة، صح أول → ٣ أيام، صح تاني → أسبوع، صح تالت → ٢١ يوم.
    التشغيل: node tools/review-pass.mjs [dist/AzharTeacher-offline.html] */
 import { dirname, join, resolve } from 'node:path';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +13,10 @@ let puppeteer;
 try { puppeteer = (await import('puppeteer')).default; }
 catch (e) { puppeteer = (await import('puppeteer-core')).default; }
 const CHROME = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || '';
+
+/* صور الشاشة تتحفظ في مجلد مؤقت: /downloads موجود في الساندبوكس بس، ومش موجود على رَنة GitHub */
+const SHOTS = process.env.REVIEW_SHOTS || join(tmpdir(), 'azhar-review-shots');
+mkdirSync(SHOTS, { recursive: true });
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const file = resolve(process.argv[2] || join(root, 'dist', 'AzharTeacher-offline.html'));
@@ -90,7 +95,7 @@ await dismissSplash(page);
 await nav(page, 'review');
 let t = await viewText(page);
 ok(/مفيش أسئلة داخلة المراجعة/.test(t), 'empty state is a clear message, not a blank screen', t.slice(0, 120));
-await page.screenshot({ path: '/downloads/review-1-empty.png', fullPage: false });
+await page.screenshot({ path: join(SHOTS, 'review-1-empty.png'), fullPage: false });
 
 /* ---------- ٢) دوس حقيقي: إجابة غلط في اختبار ---------- */
 await nav(page, 'quizzes');
@@ -136,7 +141,7 @@ t = await viewText(page);
 ok(t.includes(target.text.slice(0, 40)), 'the wrong question is on the review screen after the restart', t.slice(0, 300));
 ok(/مفيش أسئلة مستحقة النهاردة/.test(t), 'with nothing due the screen says so plainly', t.slice(0, 200));
 ok(/بكرة/.test(t), 'the wrong question shows its next date (tomorrow)', t.slice(0, 300));
-await page.screenshot({ path: '/downloads/review-2-tomorrow.png', fullPage: false });
+await page.screenshot({ path: join(SHOTS, 'review-2-tomorrow.png'), fullPage: false });
 
 /* ---------- ٤) سؤال بقى مستحق النهاردة (اتجاوب صح قبل ٣ أيام) ---------- */
 await page.evaluate((code) => {
@@ -161,14 +166,14 @@ await nav(page, 'review');
 t = await viewText(page);
 ok(/مستحق النهاردة/.test(t), 'the due line is on the screen', t.slice(0, 200));
 ok(t.includes(target.text.slice(0, 40)), 'the due question is listed', t.slice(0, 300));
-await page.screenshot({ path: '/downloads/review-3-due.png', fullPage: false });
+await page.screenshot({ path: join(SHOTS, 'review-3-due.png'), fullPage: false });
 
 /* ---------- ٥) المراجعة نفسها: إجابة صح من الشاشة ---------- */
 await page.click('[data-review-start]');
 await settle(page);
 const asked = await viewText(page);
 ok(asked.includes(target.text.slice(0, 40)), 'the review session opens on the due question', asked.slice(0, 160));
-await page.screenshot({ path: '/downloads/review-4-question.png', fullPage: false });
+await page.screenshot({ path: join(SHOTS, 'review-4-question.png'), fullPage: false });
 
 const right = await page.evaluate((code) => {
   const it = window.ITEMS[code];
@@ -187,7 +192,7 @@ await page.click('[data-review-next]');
 await settle(page);
 const done = await viewText(page);
 ok(/خلصت مراجعة النهاردة|مفيش أسئلة مستحقة/.test(done), 'when nothing is left the screen says so instead of going blank', done.slice(0, 160));
-await page.screenshot({ path: '/downloads/review-5-done.png', fullPage: false });
+await page.screenshot({ path: join(SHOTS, 'review-5-done.png'), fullPage: false });
 
 /* ---------- ٦) سلّم المواعيد على نفس الكود ---------- */
 const ladder = await page.evaluate((code) => {
