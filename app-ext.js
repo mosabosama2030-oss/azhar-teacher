@@ -147,9 +147,9 @@
       var when = r.at ? new Date(r.at) : null;
       var ds = when ? (when.getDate() + "/" + (when.getMonth() + 1) + " " + (when.getHours() < 10 ? "0" : "") + when.getHours() + ":" + (when.getMinutes() < 10 ? "0" : "") + when.getMinutes()) : "";
       h += '<tr><td class="hint">' + ds + '</td><td>' + esc(shortName(r.subjectId)) + '</td>' +
-        '<td>' + esc(it ? it.text.slice(0, 60) : r.code) + '</td>' +
+        '<td>' + esc(it ? it.text.slice(0, 60) : String(r.text || r.code).slice(0, 60)) + '</td>' +
         '<td>' + (r.correct ? "✔" : "✘") + '</td><td>' + mmss(r.secs || 0) + '</td>' +
-        '<td class="hint">' + esc(it ? (it.source + " — " + it.page) : "") + '</td></tr>';
+        '<td class="hint">' + esc(it ? (it.source + " — " + it.page) : (r.source ? (r.source + (r.page ? " — " + r.page : "")) : "")) + '</td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="6" class="hint">لا يوجد سجل بعد. ابدأ اختبارًا ليظهر هنا.</td></tr>';
     h += '</tbody></table></div>';

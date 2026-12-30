@@ -46,6 +46,11 @@ jobs:
       # وبيرفض يفحص نسخة قديمة.
       - name: Gate - every screen is reachable with an empty console
         run: node tools/screens-pass.mjs dist/AzharTeacher-offline.html
+      # بوابة امتحان المحاكاة: بتدوس الامتحان كامل — ورقة ٢٥ درجة، إجابة، تسليم،
+      # نتيجة ونسبة كل درس، تقييم ذاتي للمقالي، تسجيل في السجل، وتنبيه آخر ٥ دقايق
+      # والتسليم التلقائي. check-banks مش بيمسك أي حاجة من دي.
+      - name: Gate - a full mock exam runs end to end
+        run: node tools/mock-exam-pass.mjs dist/AzharTeacher-offline.html dist/screens
       # بوابة «تقريري»: تزرع بيانات في مخزن التطبيق، تدوس على الشاشة وعلى التصدير
       # بفأرة حقيقية، وتقارن الأرقام اللي ظهرت باللي محسوب من نفس البيانات.
       - name: Gate - the weekly report counts, names and exports correctly

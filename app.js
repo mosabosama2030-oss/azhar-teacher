@@ -1380,6 +1380,8 @@
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     /* المسارات اللي شاشتها في app-screens.js: التطبيق يسلّمها بدل ما يرسم شاشة تانية فوقها */
     if (window.AZHAR_SCREENS && /^(papers|paper:|paperres:|coverage)/.test(state.route)) return window.AZHAR_SCREENS.go(state.route);
+    /* امتحان المحاكاة شاشته في mock-exam.js، وبياخد مساراته كلها بنفسه */
+    if (window.AZHAR_MOCK && /^mockexam/.test(state.route)) return window.AZHAR_MOCK.go(state.route);
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
     if (state.route === "search" && window.AZHAR_SEARCH_UI) return window.AZHAR_SEARCH_UI.show();
