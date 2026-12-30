@@ -1,0 +1,562 @@
+/* =============================================================================
+   معلمة الأزهر — سجل الثيمات، شاشة الترحيب، لمسات الحركة
+   ملف مستقل تمامًا: لا يقرأ ولا يغيّر منطق التطبيق ولا بياناته.
+   العقد مع التطبيق:
+     • التطبيق يكتب  document.documentElement.dataset.theme = <id>
+       ويحفظ الاختيار في state.settings.theme (نفس مفتاح التخزين الحالي).
+     • أي id غير معروف = «الكلاسيكي»، فالواجهة لا تُرسم بلا ثيم أبدًا.
+     • الصوت: playSound("greeting") إن وُجد؛ وإلا يشغّل الملف بنفسه مرة واحدة.
+     • الاسم: CONFIG.studentName فقط. لا اسم مكتوب هنا.
+   ============================================================================= */
+(function () {
+  "use strict";
+
+  var STORE_KEY = "azhar-teacher-v1";
+  var FALLBACK = "classic";
+  var GREETING_SRC = "assets/greeting.mp3";
+
+  /* ---------- سجل الثيمات ---------- */
+  var THEMES = [
+    { id: "classic",  label: "الكلاسيكي", hint: "أخضر غامق وذهبي — الهوية الأصلية",
+      dots: ["#0c3a2d", "#c8a53c", "#f7f4ec"], illus: "classic" },
+    { id: "rose",     label: "الوردي",    hint: "ورد مشرق ودافئ",
+      dots: ["#C2185B", "#E8A33D", "#FDF2F6"], illus: "rose" },
+    { id: "blush",    label: "الخدّي",    hint: "مرجاني مشرق وحيوي",
+      dots: ["#CF3A26", "#E9A13B", "#FFF3F0"], illus: "blush" },
+    { id: "lavender", label: "اللافندر",  hint: "بنفسجي مشرق وهادئ",
+      dots: ["#7C4DFF", "#C08B57", "#F7F4FF"], illus: "lavender" },
+    { id: "mint",     label: "النعناعي",  hint: "فيروزي منعش",
+      dots: ["#008E7C", "#E8A33D", "#F0FCF9"], illus: "mint" },
+    { id: "peach",    label: "الخوخي",    hint: "مشمشي دافئ",
+      dots: ["#C25509", "#D9756F", "#FFF6EE"], illus: "peach" },
+    { id: "sky",      label: "السماوي",   hint: "سما وغيوم فاتحة",
+      dots: ["#0369A1", "#E9A13B", "#F3F9FE"], illus: "classic" },
+    { id: "win10",    label: "ويندوز ١٠", hint: "شكل برنامج ويندوز الأصلي",
+      dots: ["#0078D7", "#767676", "#F3F3F3"], illus: "win10" },
+    { id: "night",    label: "الليلي",    hint: "غامق مريح للعين",
+      dots: ["#7FB2FF", "#F0B45A", "#161A22"], illus: "classic" },
+    { id: "contrast", label: "تباين عالٍ", hint: "أسود على أبيض لأقصى وضوح",
+      dots: ["#0033A0", "#000000", "#FFFFFF"], illus: "classic" },
+    { id: "win7",     label: "ويندوز ٧",  hint: "زجاج Aero ولمعة الكلاسيك",
+      dots: ["#1F5C99", "#8FC4EA", "#F4FAFE"], illus: "win10" }
+  ];
+
+  function byId(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return null; }
+  function valid(id) { return !!byId(id); }
+
+  function storedTheme() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      var t = d && d.settings && d.settings.theme;
+      return valid(t) ? t : null;
+    } catch (e) { return null; }
+  }
+  function current() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return valid(t) ? t : (storedTheme() || FALLBACK);
+  }
+  function apply(id) {
+    var t = valid(id) ? id : FALLBACK;
+    document.documentElement.setAttribute("data-theme", t);
+    return t;
+  }
+  apply(storedTheme() || document.documentElement.getAttribute("data-theme") || FALLBACK);
+
+  function studentName() {
+    var n = window.CONFIG && window.CONFIG.studentName;
+    return typeof n === "string" && n.trim() ? n.trim() : "";
+  }
+  function reduceMotion() {
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+
+  /* ---------- منتقي الثيمات (يُركَّب من جدول الإعدادات) ---------- */
+  function pickerHtml() {
+    var cur = current(), h = '<div class="azh-picker" data-theme-picker>';
+    THEMES.forEach(function (t) {
+      h += '<button type="button" class="azh-sw" data-theme-pick="' + t.id + '" aria-pressed="' + (t.id === cur ? "true" : "false") + '">' +
+        '<span class="azh-dots">' +
+          '<span class="azh-dot wide" style="background:' + t.dots[0] + '"></span>' +
+          '<span class="azh-dot" style="background:' + t.dots[1] + '"></span>' +
+          '<span class="azh-dot" style="background:' + t.dots[2] + '"></span>' +
+        '</span>' +
+        '<span class="azh-sw-name">' + t.label + '</span>' +
+        '<span class="azh-sw-hint">' + t.hint + '</span>' +
+      '</button>';
+    });
+    return h + '</div>';
+  }
+  function pickerBind(root, onChange) {
+    if (!root) return;
+    var sws = root.querySelectorAll("[data-theme-pick]");
+    Array.prototype.forEach.call(sws, function (el) {
+      el.addEventListener("click", function () {
+        var id = el.getAttribute("data-theme-pick");
+        apply(id);
+        Array.prototype.forEach.call(sws, function (o) { o.setAttribute("aria-pressed", o === el ? "true" : "false"); });
+        if (typeof onChange === "function") onChange(id);
+      });
+    });
+  }
+
+  /* ---------- الصوت ---------- */
+  function playGreeting() {
+    try {
+      if (typeof window.playSound === "function") {
+        var ok = window.playSound("greeting");
+        if (ok !== false) return;
+      }
+    } catch (e) {}
+    try {
+      var a = new Audio(GREETING_SRC);
+      a.volume = 0.85;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- شاشة الترحيب ---------- */
+  var ORNAMENT =
+    '<svg class="azh-orn" viewBox="0 0 460 54" aria-hidden="true">' +
+      '<path class="azh-orn-line" pathLength="1" d="M6 34 C 92 14, 170 12, 230 27 C 290 42, 368 40, 454 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path class="azh-orn-leaf" d="M14 31 C 24 22, 36 22, 44 30 C 34 39, 22 39, 14 31 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path class="azh-orn-leaf" d="M446 25 C 436 16, 424 16, 416 24 C 426 33, 438 33, 446 25 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<g class="azh-orn-bloom" fill="none" stroke="currentColor" stroke-width="1.4">' +
+        '<circle cx="230" cy="19" r="3.2"/><circle cx="230" cy="35" r="3.2"/>' +
+        '<circle cx="222" cy="27" r="3.2"/><circle cx="238" cy="27" r="3.2"/>' +
+        '<circle cx="230" cy="27" r="1.5"/>' +
+      '</g>' +
+      '<circle class="azh-orn-dot" cx="150" cy="19" r="1.7" fill="currentColor"/>' +
+      '<circle class="azh-orn-dot" cx="112" cy="22" r="1.4" fill="currentColor"/>' +
+      '<circle class="azh-orn-dot" cx="310" cy="37" r="1.7" fill="currentColor"/>' +
+      '<circle class="azh-orn-dot" cx="348" cy="36" r="1.4" fill="currentColor"/>' +
+    '</svg>';
+
+  function showSplash() {
+    if (document.querySelector(".azh-splash")) return;
+    var name = studentName();
+    var reduce = reduceMotion();
+    var el = document.createElement("div");
+    el.className = "azh-splash" + (reduce ? " is-reduced" : "");
+    el.setAttribute("role", "presentation");
+    el.innerHTML =
+      '<div class="azh-splash-glow"></div>' +
+      '<div class="azh-splash-inner">' +
+        '<div class="azh-splash-eyebrow">معلمة الأزهر</div>' +
+        '<h1 class="azh-splash-name">' + (name ? "أهلاً يا " + name : "أهلاً بيكي") + '</h1>' +
+        '<p class="azh-splash-sub">' + ((window.CONFIG && CONFIG.grade) || "الصف الثالث الإعدادي") +
+          ' · ' + ((window.CONFIG && CONFIG.term) || "الفصل الدراسي الأول") + '</p>' +
+        '<div class="azh-splash-orn">' + ORNAMENT + '</div>' +
+        '<p class="azh-splash-note">يلا نبدأ</p>' +
+      '</div>';
+    document.body.appendChild(el);
+
+    var hold = reduce ? 1200 : 4250, fade = reduce ? 0 : 520;
+    setTimeout(function () { playGreeting(); }, 260);
+    function out() {
+      if (el.dataset.out) return;
+      el.dataset.out = "1";
+      el.classList.add("is-out");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, fade + 60);
+    }
+    setTimeout(out, hold);
+    el.addEventListener("click", out);
+    document.addEventListener("keydown", function once(e) {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { out(); document.removeEventListener("keydown", once); }
+    });
+  }
+
+  /* ---------- عدّاد الأرقام: الأرقام تطلع لآخرها بدل ما تنطّ ---------- */
+  function countUp(el) {
+    var raw = (el.textContent || "").trim();
+    if (!/^\d+$/.test(raw)) return;
+    var target = parseInt(raw, 10);
+    if (!target || target > 999) return;
+    el.setAttribute("data-azh-counted", "1");
+    var dur = 720, t0 = 0;
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * e));
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = raw;
+    }
+    requestAnimationFrame(frame);
+  }
+  function runCountUps(root) {
+    if (reduceMotion()) return;
+    Array.prototype.forEach.call(root.querySelectorAll(".hero-side .num, .stat .v"), function (el) {
+      if (el.getAttribute("data-azh-counted")) return;
+      countUp(el);
+    });
+  }
+
+  /* ---------- لحظة الاحتفال عند نتيجة عالية ---------- */
+  function celebrate(score, total) {
+    if (document.querySelector("[data-azh-celebrate]")) return;
+    var name = studentName();
+    var el = document.createElement("div");
+    el.className = "azh-celebrate";
+    el.setAttribute("data-azh-celebrate", "1");
+    var petals = "";
+    for (var i = 0; i < 14; i++) {
+      var a = (360 / 14) * i + (i % 3) * 7;
+      petals += '<span class="azh-petal" style="--a:' + a + 'deg;--d:' + (0.06 * (i % 5)) + 's"></span>';
+    }
+    el.innerHTML =
+      '<div class="azh-celebrate-petals">' + petals + '</div>' +
+      '<div class="azh-celebrate-card">' +
+        '<div class="azh-celebrate-orn"></div>' +
+        '<div class="azh-celebrate-title">' + (name ? "أحسنتِ يا " + name : "أحسنتِ") + '</div>' +
+        '<div class="azh-celebrate-score">' + score + ' <span>من</span> ' + total + '</div>' +
+        '<div class="azh-celebrate-sub">شغل يستاهل. كمّلي كده.</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add("is-out"); }, 2600);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+    el.addEventListener("click", function () {
+      el.classList.add("is-out");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 420);
+    });
+  }
+
+
+  /* ---------- لوحة البلاطات (شاشة الرئيسية) ---------- */
+  var TILE_COLORS = ["#0B5CAD","#00695F","#0B6A0B","#6B4BA1","#A33B0A","#9C2A8F","#3A6B04","#7A5606",
+                     "#004C86","#026B6E","#075207","#513A7E","#8A3A08","#8C2E31"];
+
+  function isoToday() {
+    var c = (window.CONFIG || {});
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var t = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    if (c.termStart && t < c.termStart) return c.termStart;
+    if (c.lastExam && t > c.lastExam) return c.lastExam;
+    return t;
+  }
+  function daysBetween(a, b) {
+    var A = a.split("-").map(Number), B = b.split("-").map(Number);
+    return Math.round((Date.UTC(B[0], B[1] - 1, B[2]) - Date.UTC(A[0], A[1] - 1, A[2])) / 86400000);
+  }
+  var AR_D = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var AR_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function fmtDay(iso) {
+    var x = iso.split("-").map(Number), d = new Date(x[0], x[1] - 1, x[2]);
+    return AR_D[d.getDay()] + " " + d.getDate() + " " + AR_M[d.getMonth()];
+  }
+  function readProgress() {
+    try { var d = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); return d || {}; } catch (e) { return {}; }
+  }
+  function subjectStats(id, log) {
+    var n = 0, ok = 0;
+    for (var i = 0; i < log.length; i++) if (log[i] && log[i].subjectId === id) { n++; if (log[i].correct) ok++; }
+    return { n: n, acc: n ? Math.round(ok / n * 100) : null };
+  }
+
+  function tilesHtml() {
+    var subs = window.SUBJECTS || [], exams = window.EXAMS || [];
+    if (!subs.length) return "";
+    var prog = readProgress(), log = prog.log || [];
+    var today = isoToday();
+    var nextBySub = {};
+    exams.forEach(function (e) {
+      if (!e || !e.subjectId) return;
+      if (e.date < today) return;
+      if (!nextBySub[e.subjectId] || e.date < nextBySub[e.subjectId].date) nextBySub[e.subjectId] = e;
+    });
+    var rows = subs.map(function (s) {
+      var st = subjectStats(s.id, log);
+      var ex = nextBySub[s.id];
+      var days = ex ? daysBetween(today, ex.date) : null;
+      return { s: s, st: st, ex: ex, days: days };
+    });
+    /* البلاطة الكبيرة: أقرب امتحان، وبعدها الأقل تدريبًا */
+    var behind = rows.slice().sort(function (a, b) {
+      var da = a.days == null ? 999 : a.days, db = b.days == null ? 999 : b.days;
+      if (da !== db) return da - db;
+      return a.st.n - b.st.n;
+    })[0];
+
+    var totalQ = log.length, rightQ = log.filter(function (r) { return r && r.correct; }).length;
+    var firstEx = exams.filter(function (e) { return e.date >= today; })[0];
+    var h = '<section class="azh-board-head">' +
+      '<div class="azh-board-title">المواد</div>' +
+      '<div class="azh-board-stats">' +
+        (firstEx ? '<span class="azh-chipstat">باقي <strong>' + daysBetween(today, firstEx.date) + '</strong> يوم على أول امتحان</span>' : '') +
+        '<span class="azh-chipstat">أسئلة محلولة <strong>' + totalQ + '</strong></span>' +
+        '<span class="azh-chipstat">دقة <strong>' + (totalQ ? Math.round(rightQ / totalQ * 100) : 0) + '%</strong></span>' +
+      '</div></section>';
+
+    h += '<div class="azh-tiles">';
+    rows.forEach(function (r, i) {
+      var big = behind && r.s.id === behind.s.id;
+      var col = TILE_COLORS[i % TILE_COLORS.length];
+      var daysTxt = r.days == null ? "بعد الامتحانات" : (r.days === 0 ? "النهارده" : "باقي " + r.days + " يوم");
+      var accTxt = r.st.acc == null ? "لسه ما بدأتش" : r.st.acc + "%";
+      var label = r.s.name + " — " + daysTxt + (r.st.n ? " — " + r.st.n + " سؤال" : "");
+      h += '<button type="button" class="azh-tile' + (big ? " is-big" : "") + '" data-tile="' + r.s.id + '"' +
+           ' style="--tile:' + col + ';--i:' + (i % 7) + '" aria-label="' + label + '">' +
+        '<span class="azh-tile-face azh-tile-a">' +
+          '<span class="azh-tile-ic">' + (r.s.icon || "◆") + '</span>' +
+          (big
+            ? '<span class="azh-tile-bignum">' + (r.days == null ? "—" : r.days) + '</span>' +
+              '<span class="azh-tile-biglabel">' + (r.days == null ? "بعد الامتحانات" : "يوم على الامتحان") + '</span>'
+            : '') +
+          '<span class="azh-tile-name">' + r.s.name + '</span>' +
+          '<span class="azh-tile-meta">' + (big ? (r.st.n ? r.st.n + " سؤال" : "لسه ما بدأتش") : daysTxt + (r.st.n ? " · " + r.st.n + " سؤال" : "")) + '</span>' +
+          (r.st.n ? '<span class="azh-tile-meter"><i style="width:' + (r.st.acc || 0) + '%"></i></span>' : '') +
+        '</span>' +
+        '<span class="azh-tile-face azh-tile-b">' +
+          '<span class="azh-tile-big">' + accTxt + '</span>' +
+          '<span class="azh-tile-sub">' + (r.st.n ? r.st.n + " سؤال محلول" : "ابدأ أول تدريب") + '</span>' +
+          (r.ex ? '<span class="azh-tile-sub">' + fmtDay(r.ex.date) + ' · ' + (r.ex.start || "") + '</span>' : '') +
+        '</span>' +
+      '</button>';
+    });
+    h += '</div>';
+    h += '<p class="azh-board-note">دوس على أى مادة تفتح دروسها وبنك أسئلتها. البلاطة الكبيرة = المادة اللى محتاجة وقت أكتر.</p>';
+    return h;
+  }
+
+  function tilesBind(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-tile]"), function (el) {
+      el.addEventListener("click", function () { gotoSubject(el.getAttribute("data-tile")); });
+    });
+  }
+
+  function gotoSubject(id) {
+    if (typeof window.AZHAR_GOTO === "function") { window.AZHAR_GOTO("subject:" + id); return; }
+    /* احتياطي: نفس مسار التطبيق — قائمة المواد ثم كارت المادة */
+    var nav = document.querySelector('.nav-item[data-route="subjects"]');
+    if (nav) nav.click();
+    var card = document.querySelector('#view [data-subject="' + id + '"]');
+    if (card) card.click();
+  }
+
+  function mountTiles() {
+    if (window.AZHAR_TILES_AUTOMOUNT === false) return;
+    var view = document.getElementById("view");
+    if (!view) return;
+    var route = (location.hash || "#home").slice(1);
+    if (route !== "home" && route !== "") return;
+    if (view.querySelector(".azh-tiles")) return;
+    var html = tilesHtml();
+    if (!html) return;
+    view.innerHTML = html;
+    tilesBind(view);
+  }
+
+  window.AZHAR_TILES = { html: tilesHtml, bind: tilesBind, mount: mountTiles, goto: gotoSubject };
+
+  /* ---------- مراقبة الشاشات: عدّادات + احتفال + حركة الدخول ---------- */
+  var lastRoute = "";
+  /* ===== طبقة ويندوز ١٠: شريط أوامر، كليك يمين، تنبيهات، إعدادات بعمودين ===== */
+  function isTheme(id) { return document.documentElement.getAttribute("data-theme") === id; }
+
+  function navClick(route) {
+    var n = document.querySelector('.nav-item[data-route="' + route + '"]');
+    if (n) { n.click(); return true; }
+    return false;
+  }
+
+  /* لو مفيش صف «المظهر» جاهز من طبقة التطبيق، نزرع الكارت هنا */
+  function mountPicker(view) {
+    if ((location.hash || "").slice(1) !== "settings") return;
+    if (view.querySelector(".azh-theme-card,[data-azh-theme-card],.azh-picker,[data-theme-picker]")) return;
+    if ((view.textContent || "").indexOf("\u062B\u064A\u0645 \u0627\u0644\u062A\u0637\u0628\u064A\u0642") >= 0) return;
+    var wrap = document.createElement("div");
+    wrap.className = "azh-theme-card";
+    wrap.setAttribute("data-azh-theme-card", "1");
+    wrap.innerHTML = '<h2 class="section">\u0627\u0644\u0645\u0638\u0647\u0631</h2>' +
+      '<div class="card"><strong>\u062B\u064A\u0645 \u0627\u0644\u062A\u0637\u0628\u064A\u0642</strong>' +
+      '<div class="hint" style="margin:4px 0 12px">\u0627\u0644\u0644\u0648\u0646 \u0648\u0627\u0644\u0634\u0643\u0644 \u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0628\u064A\u0647 \u0644\u0644\u062A\u0637\u0628\u064A\u0642 \u0643\u0644\u0647. \u0628\u064A\u062A\u062D\u0641\u0638 \u0645\u0639 \u062A\u0642\u062F\u0645\u0643.</div>' +
+      pickerHtml() + '</div>';
+    view.insertBefore(wrap, view.firstChild);
+    pickerBind(wrap);
+  }
+
+  function mountCmdbar(view) {
+    if (!isTheme("win10") || view.querySelector(".azh-cmdbar")) return;
+    var items = [["home", "\u25C6", "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629"],
+                 ["subjects", "\u25A6", "\u0627\u0644\u0645\u0648\u0627\u062F"],
+                 ["quizzes", "\u25A4", "\u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A"],
+                 ["log", "\u2630", "\u0627\u0644\u0633\u062C\u0644"],
+                 ["settings", "\u2699", "\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A"]];
+    var bar = document.createElement("div");
+    bar.className = "azh-cmdbar";
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "azh-cmd";
+      b.innerHTML = '<span class="ic" aria-hidden="true">' + it[1] + "</span><span>" + it[2] + "</span>";
+      b.onclick = function () { navClick(it[0]); };
+      bar.appendChild(b);
+    });
+    view.insertBefore(bar, view.firstChild);
+  }
+
+  function mountSettingsApp(view) {
+    if (!isTheme("win10") || view.querySelector(".azh-set-app")) return;
+    var heads = [].slice.call(view.querySelectorAll("h2.section"));
+    if (heads.length < 2) return;
+    var pane = document.createElement("div");
+    pane.className = "azh-set-pane";
+    while (view.firstChild) pane.appendChild(view.firstChild);
+    var rail = document.createElement("div");
+    rail.className = "azh-set-rail";
+    heads.forEach(function (h, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = (h.textContent || "").trim();
+      b.onclick = function () {
+        [].forEach.call(rail.children, function (c) { c.classList.remove("is-on"); });
+        b.classList.add("is-on");
+        try { h.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { h.scrollIntoView(); }
+      };
+      if (i === 0) b.classList.add("is-on");
+      rail.appendChild(b);
+    });
+    var app = document.createElement("div");
+    app.className = "azh-set-app";
+    app.appendChild(rail); app.appendChild(pane);
+    view.appendChild(app);
+  }
+
+  function closeCtx() { var m = document.querySelector(".azh-ctx"); if (m) m.remove(); }
+
+  function openCtx(x, y, tile) {
+    closeCtx();
+    var m = document.createElement("div");
+    m.className = "azh-ctx";
+    var acts = [
+      ["\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0627\u062F\u0629", function () { tile.click(); }],
+      ["\u062C\u062F\u0648\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A", function () { navClick("schedule"); }],
+      ["\u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u062F", function () { navClick("subjects"); }]
+    ];
+    acts.forEach(function (a) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = a[0];
+      b.onclick = function () { closeCtx(); a[1](); };
+      m.appendChild(b);
+    });
+    document.body.appendChild(m);
+    var r = m.getBoundingClientRect();
+    m.style.left = Math.max(8, Math.min(x, window.innerWidth - r.width - 8)) + "px";
+    m.style.top = Math.max(8, Math.min(y, window.innerHeight - r.height - 8)) + "px";
+  }
+
+  function toast(title, body) {
+    var t = document.createElement("div");
+    t.className = "azh-toast";
+    t.innerHTML = '<button class="x" type="button" aria-label="\u0625\u063A\u0644\u0627\u0642">\u2715</button><strong></strong><p></p>';
+    t.querySelector("strong").textContent = title;
+    t.querySelector("p").textContent = body;
+    t.querySelector(".x").onclick = function () { t.remove(); };
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 8000);
+    return t;
+  }
+  window.AZHAR_TOAST = toast;
+
+  var ctxBound = false;
+  function bindCtx() {
+    if (ctxBound) return;
+    ctxBound = true;
+    document.addEventListener("contextmenu", function (e) {
+      var tile = e.target && e.target.closest ? e.target.closest(".azh-tile") : null;
+      if (!tile) return;
+      e.preventDefault();
+      openCtx(e.clientX, e.clientY, tile);
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target || !e.target.closest || !e.target.closest(".azh-ctx")) closeCtx();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCtx(); });
+  }
+
+  var reminded = false;
+  function examReminder() {
+    if (reminded || !isTheme("win10")) return;
+    try {
+      var ex = (window.CONFIG && window.CONFIG.firstExam) ? new Date(window.CONFIG.firstExam) : null;
+      if (!ex || isNaN(ex)) return;
+      var d = Math.ceil((ex - new Date()) / 86400000);
+      if (d < 0) return;
+      reminded = true;
+      toast("\u0645\u0639\u0644\u0645\u0629 \u0627\u0644\u0623\u0632\u0647\u0631",
+            d === 0 ? "\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647. \u0628\u0627\u0644\u062A\u0648\u0641\u064A\u0642!"
+                    : "\u0628\u0627\u0642\u064A " + d + " \u064A\u0648\u0645 \u0639\u0644\u0649 \u0623\u0648\u0644 \u0627\u0645\u062A\u062D\u0627\u0646.");
+    } catch (e) {}
+  }
+
+  function onViewChange() {
+    var view = document.getElementById("view");
+    if (!view) return;
+    runCountUps(view);
+    mountTiles();
+    mountPicker(view);
+    mountCmdbar(view);
+    mountSettingsApp(view);
+    bindCtx();
+    var rt = (location.hash || "").slice(1);
+    view.classList.toggle("azh-center", /^(practice|mock|essay|session|quiz)/.test(rt));
+    var route = location.hash || "#home";
+    if (route !== lastRoute) { lastRoute = route; }
+    var h2 = view.querySelector(".card h2");
+    var m = h2 && (h2.textContent || "").match(/^النتيجة:\s*(\d+)\s*\/\s*(\d+)/);
+    if (m) {
+      var score = +m[1], total = +m[2];
+      if (total > 0 && score / total >= 0.8) celebrate(score, total);
+    }
+  }
+
+  function startObserving() {
+    var view = document.getElementById("view");
+    if (!view) return;
+    var pending = null;
+    var obs = new MutationObserver(function () {
+      if (pending) clearTimeout(pending);
+      pending = setTimeout(onViewChange, 60);
+    });
+    obs.observe(view, { childList: true });
+    onViewChange();
+  }
+
+  window.AZHAR_THEMES = THEMES;
+  window.AZHAR_THEME_OPTIONS = THEMES.map(function (t) { return [t.id, t.label]; });
+  window.AZHAR_THEME_PICKER_HTML = pickerHtml;
+  window.AZHAR_THEME_PICKER_BIND = pickerBind;
+  window.AZHAR_THEME_SET = apply;
+  window.AZHAR_THEME_GET = current;
+  window.AZHAR_GREETING_SRC = GREETING_SRC;
+  window.AZHAR_SPLASH = showSplash;
+
+  /* الزجاج الحيّ: يُفعّل فقط لو الجهاز أثبت أنه يتحمّله. الافتراضى زجاج ثابت. */
+  function perfProbe() {
+    if (!window.requestAnimationFrame) return;
+    var root = document.documentElement;
+    if ((navigator.hardwareConcurrency || 1) < 4) return;      /* أجهزة ضعيفة: الزجاج الثابت فقط */
+    root.classList.add("azh-blur");                             /* نقيس التكلفة الحقيقية للبلور */
+    var t = [], last = 0, n = 0;
+    function step(ts) {
+      if (last) t.push(ts - last);
+      last = ts;
+      if (++n < 26) { requestAnimationFrame(step); return; }
+      t.sort(function (a, b) { return a - b; });
+      var med = t[t.length >> 1] || 99;
+      if (med > 20) root.classList.remove("azh-blur");          /* بطيء: نرجع للزجاج الثابت */
+    }
+    requestAnimationFrame(step);
+  }
+
+  function boot() {
+    showSplash();
+    startObserving();
+    setTimeout(perfProbe, 900);
+    setTimeout(examReminder, 2600);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
