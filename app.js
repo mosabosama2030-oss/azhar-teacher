@@ -474,9 +474,9 @@
     } else {
       /* مادة بلا بنك: لا نعرض أزرار تدريب لا تؤدي إلى شيء */
       h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
-        '<button class="ghost-btn dark" disabled style="opacity:.5;cursor:not-allowed">تدريب تكيفي</button>' +
-        '<button class="ghost-btn dark" disabled style="opacity:.5;cursor:not-allowed">امتحان تجريبي</button>' +
-        '<button class="ghost-btn dark" disabled style="opacity:.5;cursor:not-allowed">تدريب مقالي</button></div>' +
+        '<button class="chip-off" disabled aria-disabled="true"><span class="chip-lock" aria-hidden="true">🔒</span>تدريب تكيفي</button>' +
+        '<button class="chip-off" disabled aria-disabled="true"><span class="chip-lock" aria-hidden="true">🔒</span>امتحان تجريبي</button>' +
+        '<button class="chip-off" disabled aria-disabled="true"><span class="chip-lock" aria-hidden="true">🔒</span>تدريب مقالي</button></div>' +
         '<p class="hint" style="margin:0 0 12px">التدريب يفتح أول ما يدخل بنك أسئلة موثق للمادة دي.</p>';
     }
     if (window.EXAMNOTES && EXAMNOTES[id]) {
