@@ -60,7 +60,7 @@
   function stem(w) {
     for (var i = 0; i < PREFIX.length; i++) {
       var p = PREFIX[i];
-      if (w.length - p.length >= 3 && w.indexOf(p) === 0) { w = w.slice(p.length); break; }
+      if (w.length - p.length >= 2 && w.indexOf(p) === 0) { w = w.slice(p.length); break; }
     }
     /* لاحقات شائعة: أنواعه/أنواعها/الهمزات… حتى يلتقي ما يكتبه الطالب بما في الكتاب */
     for (var j = 0; j < SUFFIX.length; j++) {
