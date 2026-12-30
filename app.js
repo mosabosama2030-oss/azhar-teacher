@@ -375,7 +375,8 @@
     CONFIG.notes.forEach(function (n) { h += "<li>" + esc(n) + "</li>"; });
     h += '</ul></div>';
     h += '<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px;font-size:15px">الامتحانات الشفهية</h3>' +
-      '<p class="hint" style="margin:0 0 12px">موعد الشفهي في القرآن والمطالعة بيحدده المعهد. سجّله هنا لما يعلنوه، وهيظهر في الجدول والخطة.</p>' +
+      '<p class="hint" style="margin:0 0 8px">الشفوي: يُعقد أثناء فترة الامتحانات التحريرية ١٣–٢٠ يناير ٢٠٢٧، والمواعيد تُعلن في المعهد.</p>' +
+      '<p class="hint" style="margin:0 0 12px">مفيش امتحانات عملية في الشهادة الإعدادية الأزهرية — الجدول الرسمي تحريري بس. سجّل موعد الشفهي هنا لما المعهد يعلنه، وهيظهر في الجدول والخطة.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">' +
       '<label class="field" style="margin:0"><span>القرآن والتجويد (شفهي)</span><input type="date" id="oral-quran" value="' + esc(state.settings.oralQuran || "") + '"></label>' +
       '<label class="field" style="margin:0"><span>المطالعة والنصوص (شفهي)</span><input type="date" id="oral-arabic" value="' + esc(state.settings.oralArabic || "") + '"></label>' +
