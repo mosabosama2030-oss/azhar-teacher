@@ -263,7 +263,7 @@
       }
       var exHitN = 0; extra.forEach(function (t) { if (d.tf[t]) exHitN++; });
       var cover = Math.max(hits / uniq.length, extra.length ? (hits + exHitN) / (uniq.length + extra.length) : 0);
-      extra.forEach(function (t) { if (d.tf[t]) sc += 0.6; });
+      extra.forEach(function (t) { if (d.tf[t]) sc += 3.5; });
       var tl = normalize(d.title);
       var titleHits = 0;
       uniq.forEach(function (t) { if (tl.indexOf(t) >= 0) titleHits++; });
@@ -293,6 +293,12 @@
       Object.keys(d.tf).forEach(function (t) { if ((ix.df[t] || 0) <= Math.max(2, ix.n * 0.03) && uniq.indexOf(t) < 0) rq++; });
       if (rq) sc *= 1 / (1 + 0.03 * rq);
       if (d.qtype === "essay" && uniq.length <= 5 && !/اشرح|اذكر|بين|عدد|وضح|علل|قارن/.test(normalize(q))) sc *= 0.6;
+      /* تطابق تام: كل كلمات سؤال البند موجودة في سؤال الطالب ⇒ البند هو المقصود */
+      if (d.qtext) {
+        var dt = tokens(d.qtext), un = 0, miss = 0;
+        dt.forEach(function (tk) { if (tk.length < 2) return; un++; if (uniq.indexOf(tk) < 0) miss++; });
+        if (un >= 2 && miss === 0) sc += 3.0;
+      }
       if (d.kind === "lesson") sc *= 1.12;
       if (opts.preferSimple && d.simple) sc *= 1.4;
       if (opts.kind && d.kind !== opts.kind) sc *= 0.35;
