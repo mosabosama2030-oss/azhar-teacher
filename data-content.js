@@ -162,7 +162,10 @@ window.OUTLINE = {
         { title:"أصحاب الربع", page:120 },
         { title:"أصحاب الثمن", page:123 },
         { title:"أصحاب الثلثين", page:125 },
-        { title:"أصحاب الثلث", page:129 }
+        { title:"أصحاب الثلث", page:129 },
+        { title:"أصحاب السدس", page:131 },
+        { title:"العصبات", page:141 },
+        { title:"الحجب", page:148 }
       ]}
     ]
   },
