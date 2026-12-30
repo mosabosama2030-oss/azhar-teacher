@@ -7,7 +7,7 @@ const read = (f) => readFileSync(join(root, f), "utf8");
 
 let html = read("index.html");
 html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + read("styles.css") + "\n</style>");
-const scripts = ["data-config.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-bank-a.js", "data-bank-b.js", "data-bank-c.js", "data-bank-d.js", "data-bank-e.js", "data-items.js", "data-simple.js", "assistant.js", "app.js", "app-ext.js"];
+const scripts = ["data-config.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-bank-a.js", "data-bank-b.js", "data-bank-c.js", "data-bank-d.js", "data-bank-e.js", "data-bank-f.js", "data-items.js", "data-simple.js", "assistant.js", "app.js", "app-ext.js"];
 let inline = "";
 for (const s of scripts) inline += "\n<script>\n" + read(s) + "\n</script>\n";
 html = html.replace(/<script src="[^"]+"><\/script>\s*/g, "");
