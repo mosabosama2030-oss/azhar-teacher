@@ -50,7 +50,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "x = 3",
      "x = 4",
      "x = 2",
-     "x = 1"
+     "x = −5"
     ],
     "answer": 0,
     "page": "ص ٨",
@@ -61,9 +61,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "حل المعادلة 2^(x−7) = 1/32 هو:",
     "options": [
      "x = 2",
-     "x = 7",
+     "x = −4",
      "x = −2",
-     "x = 5"
+     "x = −1"
     ],
     "answer": 0,
     "page": "ص ٨",
@@ -100,9 +100,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "حل المعادلة (125)^(x+1) = (625)^(x−1) هو:",
     "options": [
      "x = 7",
-     "x = 3",
+     "x = −4",
      "x = −7",
-     "x = 5"
+     "x = −1"
     ],
     "answer": 0,
     "page": "ص ٨",
@@ -193,7 +193,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "x^12",
      "x^9",
      "x^14",
-     "x^20"
+     "−8x^7 y"
     ],
     "answer": 0,
     "page": "ص ٥",
@@ -206,7 +206,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "125",
      "32",
      "27",
-     "15"
+     "7^−10"
     ],
     "answer": 0,
     "page": "ص ٥",
@@ -232,7 +232,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "a^(−6) b^2",
      "a^3 b^3",
      "a^(−5) b^3",
-     "a^6 b^2"
+     "9a^4 / 4b^2"
     ],
     "answer": 0,
     "page": "ص ٥",
@@ -282,9 +282,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "إذا كان 5^x = 125 فما قيمة x ؟",
     "options": [
      "3",
-     "2",
-     "4",
-     "5"
+     "125",
+     "5^8",
+     "7^−10"
     ],
     "answer": 0,
     "page": "ص ٧",
