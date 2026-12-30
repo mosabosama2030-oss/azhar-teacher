@@ -214,6 +214,16 @@
     if (ex) ex.addEventListener("click", exportLog);
   }
 
+  function viewWeekReport() {
+    header("settings", "تقرير الأسبوع");
+    var h = '<button class="ghost-btn dark" data-route-go="settings" style="margin-bottom:16px">← رجوع للإعدادات</button><div id="wr-root"></div>';
+    view.innerHTML = h;
+    bind();
+    var root = document.getElementById("wr-root");
+    if (window.AZHAR_REPORT_WEEK) window.AZHAR_REPORT_WEEK.render(root);
+    else root.innerHTML = '<p class="hint">لسه مفيش بيانات.</p>';
+  }
+
   function viewProgress() {
     header("progress", "التقدم");
     var report = null;
@@ -615,6 +625,7 @@
     viewHow: viewHow,
     viewLog: viewLog,
     viewProgress: viewProgress,
+    viewWeekReport: viewWeekReport,
     viewAssistant: viewAssistant,
     viewVideos: viewVideos,
     viewVideosSubject: viewVideosSubject,
