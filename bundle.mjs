@@ -46,7 +46,7 @@ const fdir = join(root, "assets", "fonts");
    والباقي بيضيف على الموجود، فترتيبه بينه وبين نفسه أبجدي رقمي (m1 قبل m10). */
 const isBank = (f) => /^data-bank-[a-z0-9]+\.js$/.test(f);
 const bankKey = (f) => {
-  const m = /^data-bank-([a-z])(\d*)\.js$/.exec(f);
+  const m = /^data-bank-([a-z]+)(\d*)\.js$/.exec(f);
   return [m[1], m[2] ? parseInt(m[2], 10) : 0];
 };
 const bankFiles = readdirSync(root).filter(isBank);
