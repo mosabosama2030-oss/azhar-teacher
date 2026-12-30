@@ -41,6 +41,7 @@
       "report.js",
       "search.js",
       "data-bank-fiqhexpand.js",
+      "data-bank-arabic1-expand.js",
       "data-*.js",
       "assets/**"
     ],
