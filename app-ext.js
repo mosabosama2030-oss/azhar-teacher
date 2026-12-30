@@ -216,32 +216,77 @@
 
   function viewProgress() {
     header("progress", "التقدم");
-    var plan = buildPlan(), total = 0, done = 0, per = {};
-    plan.forEach(function (d) { d.slots.forEach(function (s) {
-      total++; if (state.progress.slots[s.key]) { done++; per[s.subjectId] = (per[s.subjectId] || 0) + 1; }
-    }); });
-    var pct = total ? Math.round(done / total * 100) : 0;
-    var h = '<div class="grid two"><div class="card"><div class="stat"><span class="v">' + pct + '%</span><span class="k">إنجاز الخطة</span></div>' +
-      '<div class="bar" style="margin-top:12px"><span style="width:' + pct + '%"></span></div></div>' +
-      '<div class="card"><div class="stat"><span class="v">' + done + ' من ' + total + '</span><span class="k">جلسة مراجعة تمت</span></div></div></div>';
-    var qids = Object.keys(state.progress.quizzes || {});
-    if (qids.length) {
-      h += '<h2 class="section">الاختبارات</h2><div class="card">';
-      qids.forEach(function (id) {
-        var r = state.progress.quizzes[id], q = QUIZZES[id];
-        h += '<div class="lesson"><span>' + esc(q ? q.title : id) + '</span><span class="pg">أفضل ' + r.best + ' من ' + (q ? q.questions.length : '?') + '</span></div>';
+    var report = null;
+    try {
+      if (window.AzhariAnalytics && window.AZHAR_LOG) {
+        report = window.AzhariAnalytics.analyze({
+          answers: window.AZHAR_LOG.answers(),
+          sessions: window.AZHAR_LOG.sessions(),
+          subjects: (window.SUBJECTS || []).map(function (s) { return { id: s.id, name: s.name }; }),
+          exams: (window.EXAMS || []).map(function (e) { return { subjectId: e.subjectId, date: e.date }; }),
+          now: new Date().toISOString()
+        });
+      }
+    } catch (e) { report = null; }
+
+    var h = "";
+    if (!report || !report.tubes || !report.tubes.length) {
+      h += '<div class="card" style="text-align:center;padding:36px 18px"><p style="margin:0;font-weight:700">لسه مفيش بيانات كفاية</p>' +
+        '<p class="hint" style="margin:8px 0 0">أول ما تحلي ٥ أسئلة على الأقل في مادة، هتظهر هنا نسبتها وأنبوبها.</p></div>';
+      view.innerHTML = h; bind(); return;
+    }
+
+    /* الأنابيب: كل مادة بأنبوبها الممتلئ بنسبتها — الطول هو النسبة، مفيش ألوان تحذير */
+    h += '<h2 class="section">بالمواد</h2><div class="card">';
+    report.tubes.forEach(function (t) {
+      if (!t.shown) {
+        h += '<div class="lesson"><span>' + esc(t.name) + '</span><span class="pg">لسه</span></div>';
+        return;
+      }
+      var pctv = Math.max(0, Math.min(100, t.percent));
+      h += '<div style="padding:8px 0">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px"><span>' + esc(t.name) + '</span>' +
+        '<span class="pg">' + esc(t.label || (pctv + "٪")) + ' · ' + t.n + ' سؤال</span></div>' +
+        '<div style="height:12px;border-radius:8px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:6px">' +
+        '<div style="height:100%;width:' + pctv + '%;border-radius:8px;background:var(--azh-accent, #2f6b4f)"></div></div></div>';
+    });
+    h += '</div>';
+
+    /* الدقة آخر ٧ وأخر ٣٠ يومًا */
+    var s7 = report.series && report.series.last7, s30 = report.series && report.series.last30;
+    function spark(series, label) {
+      if (!series || !series.length) return '<div class="lesson"><span>' + label + '</span><span class="pg">لسه</span></div>';
+      var w = 300, hh = 60, max = 0;
+      series.forEach(function (d) { if ((d.answers || 0) > max) max = d.answers; });
+      var pts = series.map(function (d, i) {
+        var x = series.length === 1 ? w / 2 : (i * w / (series.length - 1));
+        var y = hh - (max ? ((d.answers || 0) / max) * (hh - 8) : 0) - 4;
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+      var totalN = series.reduce(function (a, d) { return a + (d.answers || 0); }, 0);
+      var accs = series.filter(function (d) { return d.accuracy != null; });
+      var accAvg = accs.length ? Math.round(accs.reduce(function (a, d) { return a + d.accuracy; }, 0) / accs.length * 100) : null;
+      return '<div style="padding:6px 0"><div style="display:flex;justify-content:space-between"><span>' + label + '</span>' +
+        '<span class="pg">' + totalN + ' سؤال' + (accAvg == null ? '' : ' · دقة ' + accAvg + '٪') + '</span></div>' +
+        '<svg viewBox="0 0 ' + w + ' ' + hh + '" preserveAspectRatio="none" style="width:100%;height:60px">' +
+        '<polyline fill="none" stroke="var(--azh-accent, #2f6b4f)" stroke-width="2" points="' + pts + '"></polyline></svg></div>';
+    }
+    h += '<h2 class="section">آخر ٧ أيام</h2><div class="card">' + spark(s7, "أسئلة في اليوم") + '</div>';
+    h += '<h2 class="section">آخر ٣٠ يومًا</h2><div class="card">' + spark(s30, "أسئلة في اليوم") + '</div>';
+
+    /* الترتيب من الأضعف للأقوى — أنبوب قصير مش لون أحمر */
+    var ranked = report.tubes.filter(function (t) { return t.shown; }).slice().sort(function (a, b) { return a.percent - b.percent; });
+    if (ranked.length) {
+      h += '<h2 class="section">من الأضعف للأقوى</h2><div class="card">';
+      ranked.forEach(function (t) {
+        h += '<div class="lesson"><span>' + esc(t.name) + '</span><span class="pg">' + t.percent + '٪</span></div>';
       });
       h += '</div>';
     }
-    h += '<h2 class="section">بالمواد</h2><div class="card">';
-    Object.keys(per).forEach(function (k) {
-      h += '<div class="lesson"><span>' + esc(shortName(k)) + '</span><span class="pg">' + per[k] + ' جلسة</span></div>';
-    });
-    if (!Object.keys(per).length) h += '<p class="hint">لسه مفيش جلسات متعلمة.</p>';
-    h += '</div>';
     view.innerHTML = h;
     bind();
   }
+
 
 
   /* ---------- المساعد: بحث في مادة التطبيق فقط ---------- */
@@ -288,6 +333,15 @@
     });
     document.getElementById("adv-week").addEventListener("click", function () {
       if (!window.AZHAR_ADVISOR) return;
+      var pz = window.AZHAR_ADVISOR.planner ? window.AZHAR_ADVISOR.planner() : null;
+      if (pz) {
+        advOut.innerHTML = '<p style="margin:0 0 8px;font-weight:700">خطة الأسبوع</p>' +
+          window.AZHAR_ADVISOR.renderPlanner(pz) +
+          '<div style="margin-top:10px"><button class="ghost-btn dark" id="adv-rebuild">حدّثيها من جديد</button></div>';
+        var rb0 = document.getElementById("adv-rebuild");
+        if (rb0) rb0.addEventListener("click", function () { document.getElementById("adv-week").click(); });
+        return;
+      }
       var r = window.AZHAR_ADVISOR.week(false);
       var body = window.AZHAR_ADVISOR.renderPlan(r.plan);
       var head = r.existing
