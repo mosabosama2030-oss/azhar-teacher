@@ -781,7 +781,7 @@
       (P && !P.showTimer ? '' : '<div id="qclock" class="clock"></div>') + '</div>';
     var answered = ss.answers.length > ss.idx;
     var P = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) ? window.AZHAR_PRESSURE.adapt() : null;
-    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0)
+    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0 && !ss.noCheckin)
       ? window.AZHAR_PRESSURE.checkinCard() : "";
     if (ciCard) h += ciCard;
     h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
