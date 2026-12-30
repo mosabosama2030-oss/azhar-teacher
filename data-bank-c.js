@@ -603,7 +603,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Visual Basic"
     ],
     "answer": 0,
-    "page": "ص ١٨",
+    "page": "ص ١٩",
     "explain": "من أهداف الدرس: «يكتب خوارزميات بسيطة بلغة Python».",
     "ev": "text"
    },
