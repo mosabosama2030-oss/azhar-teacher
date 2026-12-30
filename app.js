@@ -537,6 +537,11 @@
     var all = Object.keys(QUIZZES);
     var ids = all.filter(function (id) { return srcAllowed(QUIZZES[id].subjectId); });
     var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل سؤال إجابته من نص الكتاب الرسمي بصفحته. النتيجة بتتحفظ على الجهاز.</p></div>';
+    if (all.length && ids.length < all.length) {
+      h += '<div class="card tight" style="margin-bottom:16px;background:#fdf6e8"><span class="hint">' +
+        'مخفي حسب إعدادات المصادر: ' + (all.length - ids.length) + ' بنك أسئلة من أصل ' + all.length + '. ' +
+        '<button class="ghost-btn dark" data-route-go="settings" style="margin-inline-start:8px">الإعدادات</button></span></div>';
+    }
     if (!ids.length) {
       h += '<div class="card empty"><div class="big">✎</div><div>بنك الأسئلة بيتجهز.</div></div>';
       view.innerHTML = h; return bind();
@@ -894,6 +899,9 @@
     var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل إعداد هنا يقرأه المحرك فعليًا؛ لا يوجد مفتاح بلا أثر. القيم تُحفظ على الجهاز.</p></div>';
     order.forEach(function (g) {
       h += '<h2 class="section">' + esc(g) + '</h2><div class="card">';
+      if (g === "المصادر") {
+        h += '<p class="hint" style="margin:0 0 10px">المصدران مفعّلان افتراضيًا، وكل محتوى التطبيق ظاهر. الإيقاف إجراء متعمد فقط، والرجوع متاح في أي وقت بلا إعادة تشغيل.</p>';
+      }
       groups[g].forEach(function (e) {
         var v = specValue(e);
         h += '<div style="padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)">' +
@@ -901,7 +909,7 @@
           '<div style="flex:1;min-width:220px"><strong>' + esc(e.label) + '</strong>' +
           '<div class="hint" style="margin-top:4px">' + esc(e.help || "") + '</div></div><div>';
         if (e.type === "bool") {
-          h += '<button class="' + (v ? "primary-btn" : "ghost-btn dark") + '" data-set="' + e.k + '" data-type="bool" data-val="' + (v ? "0" : "1") + '">' + (v ? "مفعّل" : "موقوف") + '</button>';
+          h += '<button class="' + (v ? "primary-btn" : "ghost-btn dark") + '" data-set="' + e.k + '" data-type="bool" data-val="' + (v ? "0" : "1") + '" style="min-width:118px;font-weight:700">' + (v ? "✓ مفعّل" : "✕ موقوف") + '</button>';
         } else if (e.type === "select") {
           h += '<select data-set="' + e.k + '" data-type="select" style="padding:8px;border-radius:8px">';
           e.options.forEach(function (o) { h += '<option value="' + o[0] + '"' + (v === o[0] ? " selected" : "") + '>' + esc(o[1]) + '</option>'; });
