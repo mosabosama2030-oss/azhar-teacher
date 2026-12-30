@@ -255,6 +255,12 @@
     var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">' +
       'المساعد بيدور في مادة التطبيق نفسه — الدروس المكتوبة، فهارس المنهج، وبنك الأسئلة — وبيجاوب من اللي موجود بس، بمصدره وصفحته. ' +
       'مفيش موديل لغوي ولا إنترنت: لو السؤال مش في المادة، هيقولك إنه مش موجود بدل ما يخترع.</p></div>';
+    h += '<div class="card" style="margin-bottom:16px"><strong style="font-size:16px">مستشارتك</strong>' +
+      '<p class="hint" style="margin:6px 0 12px">قرارين بيتبنوا من بياناتك إنتي: دقتك المسجّلة، ومواعيد امتحاناتك، وساعات مذاكرتك ويوم راحتك من الإعدادات. مفيش رقم من عندي.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="primary-btn" id="adv-today">أذاكر إيه النهاردة؟</button>' +
+      '<button class="ghost-btn dark" id="adv-week">اعمليلي خطة الأسبوع</button></div>' +
+      '<div id="adv-out" style="margin-top:14px"></div></div>';
     h += '<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<input id="ask-input" class="ask" style="flex:1;min-width:240px" placeholder="اسأل عن حاجة في المنهج… مثال: إيه أنواع الإضافة؟" />' +
       '<button class="primary-btn" id="ask-btn">اسأل</button></div>' +
@@ -267,6 +273,38 @@
     document.getElementById("ask-btn").addEventListener("click", go);
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
     if (state.ask) { inp.value = state.ask; answer(state.ask); }
+
+    var advOut = document.getElementById("adv-out");
+    document.getElementById("adv-today").addEventListener("click", function () {
+      if (!window.AZHAR_ADVISOR) return;
+      var r = window.AZHAR_ADVISOR.today();
+      if (r.rows && r.rows.length && window.AZHAR_VOICE) {
+        try { window.AZHAR_VOICE.say("a-" + r.rows[0].s.id); } catch (e) {}
+      }
+      if (r.empty) { advOut.innerHTML = '<p class="hint" style="margin:0">' + r.empty + '</p>'; return; }
+      var out = '<p style="margin:0 0 8px;font-weight:700">' + r.head + '</p><ol style="margin:0;padding-inline-start:18px">';
+      r.top.forEach(function (line) {
+        out += '<li style="margin:6px 0">' + line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + '</li>';
+      });
+      out += '</ol><p class="hint" style="margin:8px 0 0">' + r.foot + '</p>';
+      advOut.innerHTML = out;
+    });
+    document.getElementById("adv-week").addEventListener("click", function () {
+      if (!window.AZHAR_ADVISOR) return;
+      var r = window.AZHAR_ADVISOR.week(false);
+      var body = window.AZHAR_ADVISOR.renderPlan(r.plan);
+      var head = r.existing
+        ? '<p style="margin:0 0 8px;font-weight:700">خطة محفوظة (اتعملت ' + r.plan.generatedAt + ')</p>'
+        : '<p style="margin:0 0 8px;font-weight:700">خطة جديدة</p>';
+      advOut.innerHTML = head + body +
+        '<div style="margin-top:10px"><button class="ghost-btn dark" id="adv-rebuild">' +
+        (r.existing ? "اعمليها من جديد" : "اعمليها من جديد بنفس البيانات") + '</button></div>';
+      var rb = document.getElementById("adv-rebuild");
+      if (rb) rb.addEventListener("click", function () {
+        var r2 = window.AZHAR_ADVISOR.week(true);
+        advOut.innerHTML = '<p style="margin:0 0 8px;font-weight:700">خطة جديدة</p>' + window.AZHAR_ADVISOR.renderPlan(r2.plan);
+      });
+    });
   }
 
   var INTENT_LABEL = { lookup: "تعريف أو قاعدة", why: "تصحيح وتعليل", simplify: "شرح مبسط", locate: "مكان الدرس في المنهج" };
