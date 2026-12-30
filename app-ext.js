@@ -309,17 +309,208 @@
   }
 
 
+  /* ---------- خلاصة الفيديوهات ----------
+     قسم مستقل عن بنك الأسئلة. كل عنصر يعرض مصدره بوضوح: المدرس، القناة،
+     المنهج (أزهري/عام)، رابط الفيديو، والدقيقة. لا يُخلط أبدًا مع سؤال بنك. */
+  function videoItems() {
+    var v = window.VIDEOS || {};
+    return Array.isArray(v.items) ? v.items.filter(function (x) { return x && x.subjectId && x.teacher && x.url; }) : [];
+  }
+
+  function videoBadge(track) {
+    return '<span class="badge ' + (track === "azhar" ? "ok" : "warn") + '">' +
+      (track === "azhar" ? "منهج أزهري" : "منهج عام") + '</span>';
+  }
+
+  function viewVideos() {
+    header("videos", "خلاصة الفيديوهات");
+    var all = videoItems();
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">' +
+      'هنا خلاصة فيديوهات المراجعة: كل عنصر مكتوب فيه اسم المدرس والقناة ورابط الفيديو والدقيقة اللي تبدأ عندها النقطة. ' +
+      'دي حاجة مختلفة عن بنك الأسئلة: سؤال البنك مصدره كتاب بصفحته، وعنصر الفيديو مصدره شرح مسجّل.' +
+      '</p></div>';
+    if (!all.length) {
+      h += '<div class="card" style="text-align:center;padding:44px 18px">' +
+        '<div style="font-size:34px;opacity:.35">▷</div>' +
+        '<p style="margin:12px 0 6px;font-weight:700">لسه مفيش خلاصات فيديو مضافة.</p>' +
+        '<p class="hint" style="margin:0">القسم ده بيتملى لما توصل الخلاصات بمصادرها (المدرس، القناة، الرابط، الدقيقة). ' +
+        'مش بنحط محتوى مؤقت في مكانه.</p></div>';
+      view.innerHTML = h;
+      bind();
+      return;
+    }
+    var bySub = {};
+    all.forEach(function (it) { (bySub[it.subjectId] = bySub[it.subjectId] || []).push(it); });
+    h += '<div class="grid auto">';
+    Object.keys(bySub).forEach(function (sid) {
+      var list = bySub[sid];
+      h += '<div class="subj-card" data-route-go="videos:' + sid + '">' +
+        '<div class="subj-name">' + esc(shortName(sid)) + '</div>' +
+        '<div class="subj-meta">' + list.length + ' خلاصة</div>' +
+        '<div class="subj-meta">' + esc(list[0].teacher || "") + '</div>' +
+        '</div>';
+    });
+    h += '</div>';
+    view.innerHTML = h;
+    bind();
+  }
+
+  /* ترتيب الحلقة داخل سلسلة المدرس: «الحلقة ٣ من ١٠» بدل رقم خام */
+  function epLabel(it, total) {
+    var n = Number(it.episode || 0);
+    if (!n) return "";
+    return "الحلقة " + arNum2(n) + (total ? " من " + arNum2(total) : "");
+  }
+
+  function arNum2(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+
+  function seriesOf(list) {
+    /* تجميع: مدرس ← سلسلة ← حلقات مرتّبة */
+    var byTeacher = {};
+    list.forEach(function (it) {
+      var t = it.teacher || "—";
+      var s = it.series || it.title || "—";
+      byTeacher[t] = byTeacher[t] || {};
+      (byTeacher[t][s] = byTeacher[t][s] || []).push(it);
+    });
+    Object.keys(byTeacher).forEach(function (t) {
+      Object.keys(byTeacher[t]).forEach(function (s) {
+        byTeacher[t][s].sort(function (a, b) { return Number(a.episode || 0) - Number(b.episode || 0); });
+      });
+    });
+    return byTeacher;
+  }
+
+  function missingOf(items) {
+    var have = {}, max = 0;
+    items.forEach(function (it) {
+      var n = Number(it.episode || 0);
+      if (n) { have[n] = 1; if (n > max) max = n; }
+      if (Number(it.totalEpisodes || 0) > max) max = Number(it.totalEpisodes);
+    });
+    var miss = [];
+    for (var i = 1; i <= max; i++) if (!have[i]) miss.push(i);
+    return { max: max, miss: miss };
+  }
+
+  function viewVideosSubject(sid) {
+    header("videos", "خلاصة الفيديوهات — " + shortName(sid));
+    var list = videoItems().filter(function (x) { return x.subjectId === sid; });
+    var h = '<button class="ghost-btn dark" data-route-go="videos" style="margin-bottom:16px">← رجوع للخلاصات</button>';
+    if (!list.length) {
+      h += '<div class="card" style="text-align:center;padding:40px 18px"><p class="hint" style="margin:0">لسه مفيش خلاصات فيديو للمادة دي.</p></div>';
+      view.innerHTML = h;
+      bind();
+      return;
+    }
+    var groups = seriesOf(list);
+    Object.keys(groups).forEach(function (teacher) {
+      h += '<h2 class="section">' + esc(teacher) + '</h2>';
+      Object.keys(groups[teacher]).forEach(function (seriesName) {
+        var items = groups[teacher][seriesName];
+        var info = missingOf(items);
+        h += '<div class="card" style="margin-bottom:14px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">' +
+          '<strong style="font-size:16px">' + esc(seriesName) + '</strong>' +
+          (info.max ? '<span class="badge muted">المتاح ' + arNum2(items.length) + ' من ' + arNum2(info.max) + '</span>' : '') +
+          (info.miss.length ? '<span class="badge warn">حلقات ناقصة: ' + info.miss.map(arNum2).join("، ") + '</span>' : '') +
+          '</div>';
+        items.forEach(function (it) { renderVideoCard(it); });
+        h += '</div>';
+      });
+    });
+    view.innerHTML = h;
+    bind();
+
+    function renderVideoCard(it) {
+      h += '<div style="border-top:1px solid rgba(0,0,0,.07);padding-top:12px;margin-top:12px">' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">' +
+          '<span class="badge" style="background:#e8eef4;color:#2b4a63">خلاصة فيديو</span>' + videoBadge(it.track) +
+          (epLabel(it, it.totalEpisodes || 0) ? '<span class="badge ok">' + epLabel(it, it.totalEpisodes || 0) + '</span>' : '') +
+          (it.minute ? '<span class="badge muted">الدقيقة ' + esc(it.minute) + '</span>' : '') +
+        '</div>' +
+        '<h3 style="margin:0 0 6px;font-size:17px">' + esc(it.title || "خلاصة") + '</h3>' +
+        '<p class="hint" style="margin:0 0 10px">المدرس: ' + esc(it.teacher || "") +
+          (it.channel ? ' · القناة: ' + esc(it.channel) : '') + '</p>';
+      if (it.points && it.points.length) {
+        h += '<div style="margin:0 0 10px"><strong style="font-size:14px">النقاط الأساسية</strong><ul style="margin:6px 0 0;padding-inline-start:18px">';
+        it.points.forEach(function (p) { h += '<li style="margin:3px 0">' + esc(p) + '</li>'; });
+        h += '</ul></div>';
+      }
+      if (it.predicted && it.predicted.length) {
+        h += '<div style="margin:0 0 10px"><strong style="font-size:14px">أسئلة متوقعة من الفيديو</strong><ol style="margin:6px 0 0;padding-inline-start:18px">';
+        it.predicted.forEach(function (p) { h += '<li style="margin:3px 0">' + esc(p) + '</li>'; });
+        h += '</ol></div>';
+      }
+      if (it.note) h += '<p class="hint" style="margin:0 0 8px">' + esc(it.note) + '</p>';
+      h += '<p class="hint" style="margin:0">الرابط (يفتح لما يكون فيه إنترنت): <span style="direction:ltr;display:inline-block">' +
+        esc(it.url) + '</span></p></div>';
+    }
+  }
+
+  /* ---------- مراجعات الكتب الخارجية ----------
+     مصدر ثالث مستقل: كتاب خارجي بصفحاته وعدد ما أُخذ منه.
+     لا يُخلط مع بنك الوزارة ولا مع خلاصات الفيديو. */
+  function externalItems() {
+    var e = window.EXTERNAL || {};
+    return Array.isArray(e.items) ? e.items.filter(function (x) { return x && x.subjectId && x.book; }) : [];
+  }
+
+  function viewExternal() {
+    header("external", "مراجعات الكتب الخارجية");
+    var all = externalItems();
+    var total = all.reduce(function (s, x) { return s + Number(x.questionsCount || 0); }, 0);
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">' +
+      'كل سطر هنا كتاب خارجي أو مراجعة منشورة، ومعه صفحاته وعدد الأسئلة اللي اتاخدت منه فعليًا. ' +
+      'دي حاجة تالتة مختلفة: بنك الوزارة مصدره كتاب الوزارة، خلاصة الفيديو مصدرها شرح مسجّل، والكتب الخارجية مصدرها كتاب تجاري بصفحاته.' +
+      '</p></div>';
+    if (!all.length) {
+      h += '<div class="card" style="text-align:center;padding:44px 18px">' +
+        '<div style="font-size:34px;opacity:.35">▤</div>' +
+        '<p style="margin:12px 0 6px;font-weight:700">لسه مفيش كتب خارجية مضافة.</p>' +
+        '<p class="hint" style="margin:0">القسم بيتملى لما يوصل المحتوى بمصدره (الكتاب، الناشر، الصفحات، عدد الأسئلة). ' +
+        'مفيش محتوى مؤقت في مكانه.</p></div>';
+      view.innerHTML = h;
+      bind();
+      return;
+    }
+    var bySub = {};
+    all.forEach(function (it) { (bySub[it.subjectId] = bySub[it.subjectId] || []).push(it); });
+    h += '<div class="card tight" style="margin-bottom:14px"><p style="margin:0;font-weight:700">إجمالي ما أُخذ: ' + arNum2(total) + ' سؤالًا من ' +
+      arNum2(all.length) + ' مصدرًا خارجيًا.</p></div>';
+    Object.keys(bySub).forEach(function (sid) {
+      var list = bySub[sid];
+      h += '<h2 class="section">' + esc(shortName(sid)) + '</h2><div class="card">';
+      list.forEach(function (it) {
+        h += '<div style="padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)">' +
+          '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+            '<div style="flex:1;min-width:200px"><strong>' + esc(it.book) + '</strong>' +
+            '<div class="hint" style="margin-top:4px">' + esc(it.publisher || "") +
+              (it.pages ? ' · ' + esc(it.pages) : '') + '</div></div>' +
+            '<div><span class="badge ok">' + arNum2(Number(it.questionsCount || 0)) + ' سؤالًا</span></div>' +
+          '</div>' + (it.note ? '<div class="hint" style="margin-top:6px">' + esc(it.note) + '</div>' : '') + '</div>';
+      });
+      h += '</div>';
+    });
+    view.innerHTML = h;
+    bind();
+  }
+
   window.EXT = {
     viewPredict: viewPredict,
     viewPredictPaper: viewPredictPaper,
     viewHow: viewHow,
     viewLog: viewLog,
     viewProgress: viewProgress,
-    viewAssistant: viewAssistant
+    viewAssistant: viewAssistant,
+    viewVideos: viewVideos,
+    viewVideosSubject: viewVideosSubject,
+    viewExternal: viewExternal
   };
   /* لو الصفحة فُتحت على مسار من هذه المسارات قبل تحميل الملف، نعيد الرسم. */
   var r0 = state.route || "";
-  if (["log", "progress", "how", "assistant", "predict"].indexOf(r0) >= 0 || r0.indexOf("predict:") === 0) {
+  if (["log", "progress", "how", "assistant", "predict", "videos", "external"].indexOf(r0) >= 0 || r0.indexOf("predict:") === 0 || r0.indexOf("videos:") === 0) {
     try { A.render(); } catch (e) {}
   }
 })();
