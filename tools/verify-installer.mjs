@@ -13,6 +13,8 @@ import puppeteer from 'puppeteer';
 const args = process.argv.slice(2);
 const isDirMode = args[0] === '--dir';
 const target = isDirMode ? args[1] : args[0];
+const repoIdx = args.indexOf('--repo');
+const repoDir = repoIdx >= 0 ? args[repoIdx + 1] : null;
 if (!target) { console.error('usage: node verify-installer.mjs <installer.exe> | --dir <asarDir>'); process.exit(2); }
 
 const work = '/tmp/verify-installer';
@@ -88,18 +90,23 @@ if (!fonts.length) fail('no fonts packaged');
 if (!voice.length) fail('no voice clips packaged');
 
 /* ---------- 4ب) كل مدخل في build.files لازم يطابق ملفات موجودة فعلًا في الحزمة ---------- */
-let buildFiles = [];
-try { buildFiles = JSON.parse(readFileSync(join(outDir, 'package.json'), 'utf8')).build.files || []; } catch (e) { fail('package.json is not readable inside the package'); }
+let buildFiles = null;
+const repoPkg = join(repoDir || process.cwd(), 'package.json');
+try {
+  const p = JSON.parse(readFileSync(repoPkg, 'utf8'));
+  if (p.build && Array.isArray(p.build.files)) buildFiles = p.build.files;
+} catch (e) { /* no package.json there, or not JSON */ }
+if (!buildFiles) console.log('build.files: SKIPPED - no package.json with build.files in ' + (repoDir || process.cwd()) + ' (the package inside the asar carries no build config; pass --repo <repoDir> to check it)');
 const fileSet = new Set(files);
 const globToRe = (p) => new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$');
 const emptyEntries = [], missingEntries = [];
-for (const pat of buildFiles) {
+for (const pat of (buildFiles || [])) {
   const re = globToRe(pat);
   const matched = files.filter((f) => re.test(f));
   if (!matched.length) emptyEntries.push(pat);
   if (!pat.includes('*') && !fileSet.has(pat)) missingEntries.push(pat);
 }
-console.log('build.files entries: ' + buildFiles.length + ' | entries that select nothing: ' + emptyEntries.length);
+console.log('build.files entries: ' + (buildFiles ? buildFiles.length : 'skipped') + ' | entries that select nothing: ' + emptyEntries.length);
 if (emptyEntries.length) fail('build.files entries that select nothing inside the package: ' + emptyEntries.join(', '));
 if (missingEntries.length) fail('build.files names files that are not in the package: ' + missingEntries.join(', '));
 
