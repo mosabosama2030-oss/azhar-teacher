@@ -1157,14 +1157,14 @@
     document.getElementById("focus-title").textContent = L.title;
     var body = '<h2>' + esc(L.title) + '</h2>';
     body += '<div class="card">';
-    L.summary.forEach(function (p) { body += '<p style="margin:0 0 14px">' + esc(p) + '</p>'; });
+    (L.summary || []).forEach(function (p) { body += '<p style="margin:0 0 14px">' + esc(p) + '</p>'; });
     body += '</div>';
     if (L.keyPoints && L.keyPoints.length) {
       body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">خلاصة سريعة</h3><ul style="line-height:2;margin:0;padding-inline-start:22px">';
       L.keyPoints.forEach(function (k) { body += '<li>' + esc(k) + '</li>'; });
       body += '</ul>';
     }
-    body += '<p class="muted" style="margin-top:26px;font-size:13px">المصدر: ' + esc(L.source) + ' — ' + esc(L.pages) + '</p>';
+    if (L.source || L.pages) body += '<p class="muted" style="margin-top:26px;font-size:13px">المصدر: ' + esc(L.source || "") + (L.pages ? ' — ' + esc(L.pages) : '') + '</p>';
     document.getElementById("focus-body").innerHTML = body;
     document.getElementById("focus-overlay").hidden = false;
     document.body.classList.add("focusing");

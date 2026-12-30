@@ -30,7 +30,10 @@ window.SUBJECTS = [
   { id:"culture", name:"الثقافة الإسلامية", icon:"☾", weight:5, status:"partial",
     examIds:["culture"],
     books:[{ title:"الثقافة الإسلامية — الصف الثالث الإعدادي", url:"https://mtrl.azhar.gov.eg/education/books-2025/prep/prep3/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9.pdf" }]},
-  { id:"quran", name:"القرآن الكريم وتجويده", icon:"﷽", weight:6, weak:true, status:"pending", examIds:["quran"], books:[] },
+  { id:"quran", name:"القرآن الكريم — التحفيظ", icon:"﷽", weight:6, weak:true, status:"partial", examIds:["quran"], books:[] },
+  /* التجويد مادة مستقلة في خطط التوزيع الرسمية، لكن جدول الامتحانات فيه ورقة واحدة باسم «القرآن»،
+     فمفيش examIds هنا: ما نربطهاش بورقة مش ورقتها. */
+  { id:"tajweed", name:"القرآن الكريم — التجويد", icon:"﷽", weight:3, weak:true, status:"partial", examIds:[], books:[] },
   { id:"computer", name:"الكمبيوتر وتكنولوجيا المعلومات", icon:"⌘", weight:3, status:"partial", examIds:["computer"], books:[] },
   { id:"art", name:"التربية الفنية", icon:"❖", weight:2, status:"pending", examIds:["art"], books:[] },
   { id:"advanced", name:"المستوى الرفيع", icon:"★", weight:5, weak:true, status:"pending", examIds:["advanced"], optional:true, books:[] }
