@@ -6,6 +6,12 @@ name: speech-probe
 
 on:
   workflow_dispatch:
+  # بيتشغّل كمان لما ملف الفحص نفسه يتغيّر — عشان ينفع نجرّبه من الفرع قبل ما يدخل main
+  # (workflow_dispatch مش متاح لفرع غير main). بعد الدمج ممكن يتشال.
+  pull_request:
+    paths:
+      - '.github/workflows/speech-probe.yml'
+      - 'tools/speech-probe.cjs'
 
 permissions:
   contents: read
