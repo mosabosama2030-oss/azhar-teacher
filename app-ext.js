@@ -155,9 +155,6 @@
     h += '</tbody></table></div>';
     view.innerHTML = h;
     bind();
-    Array.prototype.forEach.call(view.querySelectorAll("[data-start]"), function (b) {
-      b.addEventListener("click", function () { startSession(b.getAttribute("data-start"), b.getAttribute("data-mode")); });
-    });
     var eshow = view.querySelector("[data-essayshow]");
     if (eshow) eshow.addEventListener("click", function () {
       var ss = state.session, it = ITEMS[ss.queue[ss.idx]];
