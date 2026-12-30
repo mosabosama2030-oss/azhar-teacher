@@ -145,7 +145,7 @@
       '<div class="azh-splash-glow"></div>' +
       '<div class="azh-splash-inner">' +
         '<div class="azh-splash-eyebrow">معلمة الأزهر</div>' +
-        '<h1 class="azh-splash-name">' + (name ? "أهلاً يا " + name : "أهلاً بيكي") + '</h1>' +
+        '<h1 class="azh-splash-name">' + greet() + '</h1>' +
         '<p class="azh-splash-sub">' + ((window.CONFIG && CONFIG.grade) || "الصف الثالث الإعدادي") +
           ' · ' + ((window.CONFIG && CONFIG.term) || "الفصل الدراسي الأول") + '</p>' +
         '<div class="azh-splash-orn">' + ORNAMENT + '</div>' +
@@ -491,11 +491,152 @@
     } catch (e) {}
   }
 
+  /* ===== لمسات شخصية لأروي: تحية بالساعة، عنوان، إهداء، رسالة من بابا ===== */
+  /* رسالة الأب: اكتب النص هنا فقط، ولو فاضى مش بيظهر أى حاجة. */
+  window.AZHAR_PERSONAL_NOTE = "";
+
+  function firstName() {
+    try { if (window.CONFIG && CONFIG.studentName) return String(CONFIG.studentName).trim(); } catch (e) {}
+    return "أروي";
+  }
+
+  function greetingPool(h) {
+    if (h >= 5 && h < 11) return ["صباح الخير يا ", "صباح الفل يا ", "صباح الورد يا "];
+    if (h >= 11 && h < 16) return ["إزيك يا ", "عاملة إيه يا ", "نهارك حلو يا "];
+    if (h >= 16 && h < 21) return ["مساء الخير يا ", "مساء الفل يا ", "وحشتينا النهارده يا "];
+    return ["سهرانة يا ", "بالليل كده خدي الأمور بهدوء يا ", "لسه صاحية يا "];
+  }
+
+  function greet() {
+    var h = new Date().getHours();
+    var pool = greetingPool(h);
+    var last = "";
+    try { last = localStorage.getItem("azhar-greet-last") || ""; } catch (e) {}
+    var pick = pool[0];
+    for (var i = 0; i < pool.length; i++) {
+      var cand = pool[(Math.floor(Math.random() * pool.length) + i) % pool.length];
+      if (cand !== last) { pick = cand; break; }
+    }
+    try { localStorage.setItem("azhar-greet-last", pick); } catch (e) {}
+    return pick + firstName();
+  }
+  window.AZHAR_GREETING = greet;
+
+  function setTitle() {
+    var t = "معلمة الأزهر — " + firstName();
+    if (document.title !== t) document.title = t;
+  }
+
+  /* ===== شخصية المستشارة: صوت واحد، شكل واحد، ونصيحة محددة ===== */
+  var ADV_ICON =
+    '<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M24 14c-3-2.6-7.4-3.4-11-2.2v20c3.6-1.2 8-.4 11 2.2 3-2.6 7.4-3.4 11-2.2v-20c-3.6-1.2-8-.4-11 2.2Z"/>' +
+    '<path d="M24 14v20"/><path d="M30 8.5l1.2 2.6 2.6 1.2-2.6 1.2L30 16l-1.2-2.5-2.6-1.2 2.6-1.2Z"/></svg>';
+
+  function pickFocus() {
+    var subs = window.SUBJECTS || [], exams = window.EXAMS || [];
+    if (!subs.length) return null;
+    var prog = readProgress(), log = prog.log || [];
+    var today = isoToday();
+    var rows = [];
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i], ex = null;
+      for (var k = 0; k < exams.length; k++) if (exams[k].subjectId === s.id) { ex = exams[k]; break; }
+      var days = ex ? daysBetween(today, ex.date) : null;
+      if (days != null && days < 0) continue;
+      var st = subjectStats(s.id, log);
+      rows.push({ id: s.id, name: s.name, days: days, n: st.n, acc: st.acc, exam: ex });
+    }
+    if (!rows.length) return null;
+    rows.sort(function (a, b) {
+      var da = a.days == null ? 999 : a.days, db = b.days == null ? 999 : b.days;
+      if (da !== db) return da - db;
+      return (a.acc == null ? -1 : a.acc) - (b.acc == null ? -1 : b.acc);
+    });
+    var r = rows[0];
+    var count = r.acc == null ? 10 : (r.acc < 60 ? 15 : 10);
+    var reason = r.days == null ? "لسه قدامك وقت، والبداية بدري أحسن."
+      : (r.days === 0 ? "امتحانها النهارده."
+        : "امتحانها بعد " + r.days + " يوم" + (r.acc == null ? "، ولسه ما حلّتيش فيها." : "، ودقتك فيها " + r.acc + "%."));
+    return { id: r.id, name: r.name, count: count, qty: count + (count <= 10 ? " أسئلة" : " سؤالًا"), reason: reason };
+  }
+
+  function adviceHtml() {
+    var f = pickFocus();
+    if (!f) return "";
+    return '<div class="azh-advice" data-advice="1">' +
+      '<div class="azh-adv-ava">' + ADV_ICON + '</div>' +
+      '<div class="azh-adv-body">' +
+        '<div class="azh-adv-who">معلمة الأزهر <span>· مستشارتك</span></div>' +
+        '<p class="azh-adv-now">النهاردة: ' + f.name + '، ' + f.qty + '</p>' +
+        '<p class="azh-adv-why">' + f.reason + '</p>' +
+      '</div>' +
+      '<button type="button" class="primary-btn azh-adv-go" data-adv-go="' + f.id + '">افتحي ' + f.qty + '</button>' +
+    '</div>';
+  }
+
+  function mountAdvice(view) {
+    var route = (location.hash || "").slice(1);
+    if (route !== "assistant") return;
+    if (view.querySelector(".azh-advice")) return;
+    var html = adviceHtml();
+    if (!html) return;
+    var wrap = document.createElement("div");
+    wrap.innerHTML = html;
+    var card = wrap.firstChild;
+    view.insertBefore(card, view.firstChild);
+    var btn = card.querySelector("[data-adv-go]");
+    if (btn) btn.onclick = function () { gotoSubject(btn.getAttribute("data-adv-go")); };
+  }
+
+  function personalPass(view) {
+    setTitle();
+    var route = (location.hash || "").slice(1);
+
+    /* إهداء ثابت + رسالة الأب (لو موجودة) فى «كيف يعمل» */
+    if (route === "how" && !view.querySelector(".azh-dedication")) {
+      var note = (window.AZHAR_PERSONAL_NOTE || (window.CONFIG && CONFIG.personalNote) || "").trim();
+      var d = document.createElement("div");
+      d.className = "azh-dedication";
+      d.innerHTML =
+        (note ? '<div class="azh-note-from"><span>من بابا</span><p></p></div>' : '') +
+        '<p class="azh-ded-line">اتعملت مخصوص لأروي · ديسمبر ٢٠٢٦</p>';
+      if (note) d.querySelector(".azh-note-from p").textContent = note;
+      view.appendChild(d);
+    }
+
+    /* لسه مبدأتيش: أول مرة، والعدادات كلها صفر */
+    if (route === "home" && !view.querySelector(".azh-firstrun")) {
+      var zero = false;
+      var all = view.textContent || "";
+      if (/لسه ما بدأتش|0\s*أسئلة|0\s*%/.test(all)) zero = true;
+      if (zero) {
+        var f = document.createElement("p");
+        f.className = "azh-firstrun";
+        f.textContent = "لسه مبدأتيش يا " + firstName() + " — أول سؤال هو أصعب خطوة، وبعده بتبقى سهلة.";
+        var board = view.querySelector(".azh-tiles");
+        if (board && board.parentNode) board.parentNode.insertBefore(f, board.nextSibling);
+      }
+    }
+
+    /* أرقامها باسمها: «أفضل نتيجة» تبقى «أحسن نتيجة ليكي» */
+    var nodes = view.querySelectorAll(".badge, .hint, .stat span, .stat-label, td, th");
+    [].forEach.call(nodes, function (el) {
+      var t = (el.textContent || "").trim();
+      if (t.indexOf("أفضل نتيجة") === 0) {
+        el.textContent = t.replace("أفضل نتيجة", "أحسن نتيجة ليكي");
+      }
+    });
+  }
+
   function onViewChange() {
     var view = document.getElementById("view");
     if (!view) return;
     runCountUps(view);
     mountTiles();
+    personalPass(view);
+    mountAdvice(view);
     mountPicker(view);
     mountCmdbar(view);
     mountSettingsApp(view);
