@@ -1141,6 +1141,32 @@
 
 
   /* ---------- وصلات للطبقة التصميمية ---------- */
+
+  /* ---------- ربط عام لأزرار البدء وخيارات الإجابة (كانت بلا مستمع خارج شاشة السجل) ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest("[data-start]");
+    if (b) {
+      e.preventDefault();
+      startSession(b.getAttribute("data-start"), b.getAttribute("data-mode"));
+      return;
+    }
+    var o = t.closest("[data-sopt]");
+    if (o && !o.disabled) {
+      var ss = state.session;
+      if (!ss || ss.answers.length > ss.idx) return;
+      e.preventDefault();
+      var it = ITEMS[ss.queue[ss.idx]], i = +o.getAttribute("data-sopt");
+      if (!it) return;
+      ss.times[ss.idx] = Math.round((Date.now() - (ss.qStart || Date.now())) / 1000);
+      ss.answers.push({ i: ss.idx, chosen: i, correct: i === it.answer });
+      recordAttempt({ code: it.code, subjectId: it.subjectId, chosen: i, correct: i === it.answer,
+        secs: ss.times[ss.idx], mode: ss.mode, sessionId: ss.sid, lessonId: it.lessonId || null });
+      render();
+    }
+  });
+
   window.AZHAR_GOTO = function (route) {
     if (!route) return;
     state.route = route;
