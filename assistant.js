@@ -359,6 +359,11 @@
     return tokens(q).filter(function (t) { return !isMeta(t); }).join(" ");
   }
 
+  /* أرقام الصفحات بالخط العربي داخل النصوص العربية: ص 57 ← ص ٥٧ */
+  function arNum(s) {
+    return String(s == null ? "" : s).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+
   function ask(q) {
     var intent = intentOf(q);
     /* سؤال بلا موضوع: «ليه الإجابة دي صح؟» وحدها — نسأل عن الدرس بدل التخمين */
@@ -393,7 +398,7 @@
       var text = "المادة: " + (m.subject || subjectName(pickLoc.d.sid)) +
         (m.unit ? " · " + m.unit : "") +
         " · الدرس: " + (m.lesson || title) +
-        (pickLoc.d.page || m.lessonPage ? " · " + (pickLoc.d.page || m.lessonPage) : "");
+        (pickLoc.d.page || m.lessonPage ? " · " + arNum(pickLoc.d.page || m.lessonPage) : "");
       return { intent: intent, refused: false, text: text, doc: pickLoc.d, refs: res.slice(1, 4).map(function (r) { return r.d; }) };
     }
 
@@ -425,7 +430,7 @@
           /* نعرض القاعدة فقط لو ليها صلة بالسؤال، وإلا نتركها خارج الإجابة */
           var itk2 = tokens(it.qtext || ""), rt = tokens(ruleDoc.d.text || ""), rel = 0;
           itk2.forEach(function (tk) { if (rt.indexOf(tk) >= 0) rel++; });
-          if (rel > 0) out += "\nالقاعدة المنصوصة: " + ruleDoc.d.text + "\n(" + (ruleDoc.d.source || "") + " — " + (ruleDoc.d.page || "") + ")";
+          if (rel > 0) out += "\nالقاعدة المنصوصة: " + ruleDoc.d.text + "\n(" + (ruleDoc.d.source || "") + " — " + arNum(ruleDoc.d.page || "") + ")";
         }
         return { intent: intent, refused: false, text: out, doc: it, refs: res.slice(1, 4).map(function (r) { return r.d; }) };
       }
@@ -472,7 +477,7 @@
         var meta = lessonMeta(lessons[0].key);
         return {
           intent: intent, refused: false,
-          text: L.title + "\n" + body + "\nالمصدر: " + (L.source || "") + " — " + (L.pages || ""),
+          text: L.title + "\n" + body + "\nالمصدر: " + (L.source || "") + " — " + arNum(L.pages || ""),
           doc: lessons[0].docs[0], lessonKey: lessons[0].key,
           refs: res.slice(1, 4).map(function (r) { return r.d; })
         };
@@ -490,7 +495,7 @@
       return {
         intent: intent, refused: false,
         text: (LD.title || "") + "\n" + paras.join("\n") +
-          "\nالمصدر: " + (LD.source || "") + " — " + (LD.pages || "") +
+          "\nالمصدر: " + (LD.source || "") + " — " + arNum(LD.pages || "") +
           (mm.unit ? "\n" + mm.subject + " · " + mm.unit : ""),
         doc: bestL.docs[0], lessonKey: bestL.key,
         refs: res.slice(1, 4).map(function (r) { return r.d; })
