@@ -13,12 +13,15 @@ const htmlPath = process.argv[2] ? process.argv[2] : join(root, "dist", "AzharTe
 const isBank = (f) => /^data-bank-[a-z0-9]+\.js$/.test(f);
 const banks = readdirSync(root).filter(isBank);
 
-/* تشغيل مجموعة سكربتات بنوك في سياق معزول وحساب الأسئلة لكل مادة */
-function countBanks(sources) {
+/* تشغيل مجموعة سكربتات بنوك في سياق معزول وإرجاع QUIZZES */
+function load(sources) {
   const win = {};
   const ctx = vm.createContext({ window: win, console });
   for (const s of sources) vm.runInContext(s, ctx, { timeout: 20000 });
-  const Q = win.QUIZZES || {};
+  return win.QUIZZES || {};
+}
+
+function perSubject(Q) {
   const per = {};
   for (const id of Object.keys(Q)) {
     const n = ((Q[id] && Q[id].questions) || []).length;
@@ -28,7 +31,8 @@ function countBanks(sources) {
 }
 
 const treeSources = banks.map((f) => readFileSync(join(root, f), "utf8"));
-const tree = countBanks(treeSources);
+const treeQ = load(treeSources);
+const tree = perSubject(treeQ);
 
 if (!existsSync(htmlPath)) {
   console.error("check-banks: built file not found at", htmlPath);
@@ -42,8 +46,8 @@ const missing = banks.filter((f) => {
   return !html.includes(src);
 });
 
-/* ٢. حساب الأسئلة من داخل الملف المبني نفسه: نستخرج بلوكات <script> اللي محتواها
-   مطابق حرفيًا لملف بنك، بترتيب ظهورها في الملف (نفس ترتيب التحميل). */
+/* ٢. حساب الأسئلة من داخل الملف المبني نفسه: بلوكات <script> اللي محتواها مطابق
+   حرفيًا لملف بنك، بترتيب ظهورها في الملف (نفس ترتيب التحميل). */
 const bankSrc = new Set(treeSources.map((s) => s.trim()));
 const inline = [];
 const re = /<script>([\s\S]*?)<\/script>/g;
@@ -52,7 +56,33 @@ while ((m = re.exec(html))) {
   const body = m[1].trim();
   if (bankSrc.has(body)) inline.push(m[1]);
 }
-const built = countBanks(inline);
+const built = perSubject(load(inline));
+
+/* ٣. البنك المظلَّل: ملف بيستبدل كائن مادة، وكل أسئلته اختفت من المحصلة النهائية.
+   ده أخطر من مجرد مادة موزعة على أكتر من بنك: تعديل الملف ده مالوش أي أثر على الشاشة. */
+const replaceOwners = {};
+for (const f of banks) {
+  const src = readFileSync(join(root, f), "utf8");
+  if (!src.includes("Object.assign(window.QUIZZES")) continue;
+  const kre = /^\s{0,2}"([a-z0-9_]+)"\s*:\s*\{/gm;
+  let km;
+  while ((km = kre.exec(src))) (replaceOwners[km[1]] = replaceOwners[km[1]] || []).push(f);
+}
+const shadowed = [];
+const shared = [];
+for (const [subject, files] of Object.entries(replaceOwners)) {
+  if (files.length < 2) continue;
+  const finalStems = new Set(((treeQ[subject] && treeQ[subject].questions) || []).map((x) => x && x.q).filter(Boolean));
+  let dead = 0;
+  for (const f of files.slice(0, -1)) {
+    const win = {};
+    try { vm.runInContext(readFileSync(join(root, f), "utf8"), vm.createContext({ window: win, console })); } catch (e) { continue; }
+    const mine = (((win.QUIZZES || {})[subject] || {}).questions || []).map((x) => x && x.q).filter(Boolean);
+    const alive = mine.filter((s) => finalStems.has(s)).length;
+    if (mine.length && alive === 0) { dead++; shadowed.push({ subject, file: f, questions: mine.length, winner: files[files.length - 1] }); }
+  }
+  if (!dead) shared.push({ subject, files });
+}
 
 const subjects = Array.from(new Set([...Object.keys(tree), ...Object.keys(built)])).sort();
 const rows = subjects.map((s) => [s, tree[s] || 0, built[s] || 0]);
@@ -81,5 +111,16 @@ if (!totalBuilt) {
   console.error("\nFAIL: no questions at all in the built file");
   failed = true;
 }
+if (shadowed.length) {
+  console.error("\nFAIL: a bank's block for a subject is entirely replaced by a later bank.");
+  console.error("Editing these files would change nothing on screen:");
+  for (const s of shadowed) console.error("  - " + s.subject + ": " + s.file + " (" + s.questions + " questions) is replaced by " + s.winner);
+  failed = true;
+}
+if (shared.length) {
+  console.log("\nnote: these subjects are built from more than one bank, which is fine:");
+  for (const s of shared) console.log("  - " + s.subject + ": " + s.files.join(", "));
+}
+
 if (failed) process.exit(1);
 console.log("\nOK: every bank file is loaded and every subject count matches (" + totalBuilt + " questions).");
