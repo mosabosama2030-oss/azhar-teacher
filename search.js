@@ -198,5 +198,75 @@
     return h;
   }
 
+  /* ---------- واجهة البحث: مربع في الشريط + شاشة نتائج ---------- */
+  function uiEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  /* الشاشة مسار في التطبيق: أي إعادة رسم بتعيد رسمها بدل ما ترجع للرئيسية */
+  function show() {
+    var A = window.APP || {};
+    var query = (A.state && A.state.searchQuery) || "";
+    var res = search(query);
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">بحث في كل المحتوى: الدروس، بنك الأسئلة، الفيديوهات، والكتب الخارجية. النتيجة بتوديك على مكان الحاجة.</p></div>';
+    if (res.note) {
+      h += '<div class="card"><p style="margin:0">' + uiEsc(res.note) + '</p></div>';
+    } else if (!res.hits.length) {
+      h += '<div class="card"><p style="margin:0">مفيش نتيجة لـ«' + uiEsc(query) + '». جرّبي كلمة أقصر أو اسم الدرس.</p></div>';
+    } else {
+      h += '<p class="hint" style="margin:0 0 10px">' + res.hits.length + ' نتيجة من ' + res.total + ' مطابقة، في ' + res.corpus + ' عنصر من المحتوى.</p>';
+      res.hits.forEach(function (hit) {
+        var d = hit.doc;
+        var btn = "";
+        if (d.kind === "درس") btn = '<button class="ghost-btn dark" data-lesson="' + uiEsc(d.ref) + '">افتح الدرس</button>';
+        else if (d.kind === "سؤال") btn = '<button class="ghost-btn dark" data-quiz="' + uiEsc(d.subjectId) + '">افتح اختبار المادة</button>';
+        else if (d.kind === "فيديو") btn = '<button class="ghost-btn dark" data-route-go="videos">شاشة الفيديوهات</button>';
+        else btn = '<button class="ghost-btn dark" data-route-go="external">الكتب الخارجية</button>';
+        h += '<div class="card" style="margin-bottom:10px">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">' +
+          '<span class="badge muted">' + uiEsc(d.kind) + '</span>' +
+          (d.page ? '<span class="badge">' + uiEsc(d.page) + '</span>' : '') +
+          (hit.tier === 1 ? '<span class="badge warn">تقريبي</span>' : '') +
+          '</div>' +
+          '<strong style="font-size:15px;display:block;margin-bottom:6px">' + uiEsc(d.title) + '</strong>' +
+          '<div style="line-height:1.9">' + highlight(hit.snippet, res.tokens) + '</div>' +
+          (d.source ? '<div class="hint" style="margin:8px 0 0">' + uiEsc(d.source) + '</div>' : '') +
+          '<div style="margin-top:10px">' + btn + '</div></div>';
+      });
+    }
+    var title = document.getElementById("page-title");
+    if (title) title.textContent = "البحث";
+    var view = document.getElementById("view");
+    if (view) { view.innerHTML = h; if (A.bind) A.bind(); }
+  }
+  function openResults(query) {
+    var A = window.APP || {};
+    if (!A.state) return show();
+    A.state.searchQuery = query;
+    A.state.route = "search";
+    if (A.render) A.render(); else show();
+  }
+  function mountSearch() {
+    var bar = document.querySelector(".topbar-actions");
+    if (!bar || document.getElementById("search-box")) return;
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;align-items:center;gap:6px";
+    wrap.innerHTML = '<input id="search-box" type="search" placeholder="ابحث في المحتوى…" aria-label="بحث" style="width:180px;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.18);font-family:inherit;font-size:13px;background:rgba(255,255,255,.9);color:inherit">' +
+      '<button id="search-go" class="icon-btn" title="بحث" aria-label="بحث">🔍</button>';
+    bar.insertBefore(wrap, bar.firstChild);
+    var input = wrap.querySelector("#search-box");
+    var run = function () {
+      var q = (input.value || "").trim();
+      if (!q) { input.focus(); return; }
+      openResults(q);
+    };
+    wrap.querySelector("#search-go").addEventListener("click", run);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); run(); } });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountSearch);
+  else mountSearch();
+  window.AZHAR_SEARCH_UI = { open: openResults, show: show, mount: mountSearch };
+
   window.AZHAR_SEARCH = { search: search, render: renderResults, norm: norm, tokens: tokens, build: buildIndex };
 })();
