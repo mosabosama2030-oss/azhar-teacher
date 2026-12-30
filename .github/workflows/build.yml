@@ -34,8 +34,12 @@ jobs:
         with:
           path: ~/.cache/puppeteer
           key: puppeteer-${{ runner.os }}-${{ hashFiles('package.json') }}
+      # التثبيت في مجلد منفصل: npm install في جذر المشروع بيسحب electron وelectron-builder
+      # (تحميل كبير ومش محتاجينه للفحص ده)، وده اللي وقّع أول تشغيل للبوابة.
       - name: Install the headless browser
-        run: npm install --no-save --no-audit --no-fund puppeteer
+        run: |
+          npm install --prefix /tmp/pptr --no-audit --no-fund puppeteer
+          ln -sfn /tmp/pptr/node_modules node_modules
       # بيشتغل على الملف اللي البناء لسه كاتبه: screens-pass بيقارن بصمة dist/build.json
       # وبيرفض يفحص نسخة قديمة.
       - name: Gate - every screen is reachable with an empty console
