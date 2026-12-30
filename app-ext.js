@@ -329,6 +329,27 @@
       'هنا خلاصة فيديوهات المراجعة: كل عنصر مكتوب فيه اسم المدرس والقناة ورابط الفيديو والدقيقة اللي تبدأ عندها النقطة. ' +
       'دي حاجة مختلفة عن بنك الأسئلة: سؤال البنك مصدره كتاب بصفحته، وعنصر الفيديو مصدره شرح مسجّل.' +
       '</p></div>';
+    var V = window.VIDEOS || {};
+    if (all.length && Array.isArray(V.coverage) && V.coverage.length) {
+      h += '<div class="card tight" style="margin-bottom:16px"><strong style="font-size:15px">التغطية: إيه اللي اتغطى فعلاً</strong>' +
+        '<table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px">' +
+        '<tr><th style="text-align:start;padding:4px">المادة</th><th style="text-align:start;padding:4px">المنهج</th>' +
+        '<th style="text-align:start;padding:4px">الحالة</th><th style="text-align:start;padding:4px">عدد العناصر</th></tr>';
+      V.coverage.forEach(function (c) {
+        h += '<tr style="border-top:1px solid rgba(0,0,0,.07)">' +
+          '<td style="padding:4px">' + esc(c.subject) + '</td>' +
+          '<td style="padding:4px">' + esc(c.track) + '</td>' +
+          '<td style="padding:4px">' + esc(String(c.status).replace(/\*\*/g, '')) + '</td>' +
+          '<td style="padding:4px">' + esc(c.count) + '</td></tr>';
+      });
+      h += '</table>';
+      if (Array.isArray(V.notes) && V.notes.length) {
+        h += '<ul style="margin:10px 0 0;padding-inline-start:18px;font-size:13px">';
+        V.notes.forEach(function (n) { h += '<li style="margin:3px 0">' + esc(String(n).replace(/\*\*/g, '')) + '</li>'; });
+        h += '</ul>';
+      }
+      h += '</div>';
+    }
     if (!all.length) {
       h += '<div class="card" style="text-align:center;padding:44px 18px">' +
         '<div style="font-size:34px;opacity:.35">▷</div>' +
@@ -432,7 +453,9 @@
         '</div>' +
         '<h3 style="margin:0 0 6px;font-size:17px">' + esc(it.title || "خلاصة") + '</h3>' +
         '<p class="hint" style="margin:0 0 10px">المدرس: ' + esc(it.teacher || "") +
-          (it.channel ? ' · القناة: ' + esc(it.channel) : '') + '</p>';
+          (it.channel ? ' · القناة: ' + esc(it.channel) : '') +
+          (it.duration ? ' · المدة: ' + esc(it.duration) : '') + '</p>' +
+        (it.summary ? '<p style="margin:0 0 10px;font-size:14px">' + esc(it.summary) + '</p>' : '');
       if (it.points && it.points.length) {
         h += '<div style="margin:0 0 10px"><strong style="font-size:14px">النقاط الأساسية</strong><ul style="margin:6px 0 0;padding-inline-start:18px">';
         it.points.forEach(function (p) { h += '<li style="margin:3px 0">' + esc(p) + '</li>'; });
