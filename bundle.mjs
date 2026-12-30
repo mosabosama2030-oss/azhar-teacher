@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -115,4 +116,7 @@ html = html.replace("</body>", inline + "</body>");
 
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(join(root, "dist", "AzharTeacher-offline.html"), html, "utf8");
+/* ختم البناء: أي فحص بعد كده يتأكد إنه بيفحص الملف اللي اتولد دلوقتي، مش نسخة قديمة */
+const digest = createHash("sha256").update(html, "utf8").digest("hex");
+writeFileSync(join(root, "dist", "build.json"), JSON.stringify({ sha256: digest, bytes: Buffer.byteLength(html, "utf8"), banks: bankFiles.length, builtAt: new Date().toISOString() }, null, 2));
 console.log("banks:", bankFiles.length, "| voice clips:", Object.keys(voice).length, "| wrote dist/AzharTeacher-offline.html", html.length, "bytes");
