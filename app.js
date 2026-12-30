@@ -543,6 +543,14 @@
     }, 1000);
   }
 
+  /* سطر المصدر: لا نكرر رقم الصفحة لو كان مذكورًا داخل اسم المصدر */
+  function srcLine(it) {
+    var s = String(it.source || "").trim(), p = String(it.page || "").trim();
+    if (!p) return s;
+    if (s.indexOf(p) >= 0) return s;
+    return s ? s + " — " + p : p;
+  }
+
   function viewQuizzes() {
     header("quizzes", "الاختبارات");
     var all = Object.keys(QUIZZES);
@@ -724,7 +732,7 @@
       (ss.limitSec ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div><div id="qclock" class="clock"></div></div>';
     var answered = ss.answers.length > ss.idx;
     h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
-      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(it.source || "") + ' — ' + esc(it.page || "") + '</p>';
+      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(srcLine(it)) + '</p>';
     if (it.type === "essay") {
       var ea = ss.answers[ss.idx];
       h += '<p class="hint" style="margin:0 0 8px">سؤال مقالي · اكتب إجابتك ثم قارنها بالنموذج وقيّم نفسك بنقاط الروبرك.</p>' +
@@ -735,7 +743,7 @@
       } else {
         h += '<div class="card tight" style="margin-top:14px;background:#f7f9f7"><strong>النموذج:</strong>' +
           '<p style="margin:8px 0 0;line-height:1.9">' + esc(it.model || "") + '</p>' +
-          '<p class="hint" style="margin:8px 0 0">' + esc(it.source || "") + ' — ' + esc(it.page) + '</p></div>';
+          '<p class="hint" style="margin:8px 0 0">' + esc(srcLine(it)) + '</p></div>';
         h += '<div class="card tight" style="margin-top:10px"><strong>التقييم:</strong>';
         (it.rubric || []).forEach(function (r, ri) {
           h += '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)">' +
@@ -762,7 +770,7 @@
       var a = ss.answers[ss.idx];
       h += '<div class="card tight" style="margin-top:14px;background:' + (a.correct ? "#eef7f2" : "#fdf0ea") + '">' +
         '<strong>' + (a.correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + esc(it.options[it.answer])) + '</strong>' +
-        '<p class="hint" style="margin:6px 0 0">' + esc(it.explain) + ' <span style="opacity:.7">(' + esc(it.source) + ' — ' + esc(it.page) + ')</span></p></div>';
+        '<p class="hint" style="margin:6px 0 0">' + esc(it.explain) + ' <span style="opacity:.7">(' + esc(srcLine(it)) + ')</span></p></div>';
     }
     if (answered) {
       h += '<div style="margin-top:14px"><button class="primary-btn" data-snext="1">' + (ss.idx + 1 < total ? "السؤال التالي" : "اعرض النتيجة") + '</button></div>';
