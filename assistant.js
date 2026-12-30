@@ -198,6 +198,14 @@
     "عم": "uncle", "خادمه": "maid", "بيت": "manor", "قصر": "manor", "باب": "door", "بذور": "seeds",
     "شجره": "tree", "غرفه": "room", "انجلترا": "england", "الهند": "india", "يتيم": "orphan",
     "قصه": "story", "فصل": "chapter", "شخصيه": "character", "معني": "mean", "كلمه": "word",
+    /* القارئ الإنجليزي: كلمات المتن التي يسأل بها الطالب بالعربي */
+    "مينا": "port", "ميناء": "port", "وباء": "outbreak", "كوليرا": "cholera",
+    "اثر": "effect", "تاثير": "effect", "بعت": "sent", "بعتت": "sent", "ارسل": "sent",
+    "حسنت": "improved", "تحسن": "improved", "بتحس": "feel", "تحس": "feel", "شعور": "feel",
+    "بتشتغل": "work", "تشتغل": "work", "اشتغل": "worked", "بتعمل": "do", "عمل": "did",
+    "قابل": "met", "التقي": "met", "لقا": "found", "لقت": "found", "وجد": "found",
+    "سافر": "travel", "رحل": "left", "وصل": "arrived", "رجع": "returned",
+    "مرض": "ill", "مات": "died", "موت": "death", "ام": "mother", "اب": "father",
     /* مصطلحات الحاسب: الكتاب يذكر المصطلح العربي والإنجليزي معًا بين قوسين */
     "التجريد": "abstraction", "تجريد": "abstraction",
     "التحليل": "decomposition", "تحليل": "decomposition",
