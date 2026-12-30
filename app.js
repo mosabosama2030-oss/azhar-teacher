@@ -1327,6 +1327,8 @@
       state.session = null;
     }
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
+    /* المسارات اللي شاشتها في app-screens.js: التطبيق يسلّمها بدل ما يرسم شاشة تانية فوقها */
+    if (window.AZHAR_SCREENS && /^(papers|paper:|paperres:|coverage)/.test(state.route)) return window.AZHAR_SCREENS.go(state.route);
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
     if (state.route === "home") { viewHome(); mountTiles_(); return; }
@@ -1359,8 +1361,21 @@
     var h = decodeURIComponent((location.hash || "").slice(1));
     if (h.indexOf("?") > -1) { var parts = h.split("?"); state.route = parts[0]; state.ask = parts.slice(1).join("?"); }
     else if (h) state.route = h;
+    /* تحديث الصفحة على شاشة بره app.js لازم يرجّعها لنفس الشاشة، مش للرئيسية */
+    var extRoute = state.route || "";
+    if (window.AZHAR_SCREENS && (extRoute.indexOf("papers") === 0 || extRoute.indexOf("paper:") === 0 ||
+        extRoute.indexOf("paperres:") === 0 || extRoute.indexOf("coverage") === 0)) {
+      state.route = "home";
+      try { window.AZHAR_SCREENS.go(extRoute); } catch (e) {}
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function (b) {
-      b.addEventListener("click", function () { state.route = b.getAttribute("data-route"); render(); });
+      b.addEventListener("click", function () {
+        /* الشاشات اللي بره app.js (نماذج الامتحانات، تغطية المنهج) بتملك مسارها بنفسها.
+           لو كتبنا مسارها في state.route هنا، أول render بعد كده يلاقي مسار مش بتاعه. */
+        if (b.hasAttribute("data-ext-route")) return;
+        state.route = b.getAttribute("data-route");
+        render();
+      });
     });
     document.getElementById("focus-btn").addEventListener("click", function () {
       openFocus("fiqh", 0);

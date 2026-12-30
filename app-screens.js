@@ -729,6 +729,8 @@
     if (window.__xpc) { clearInterval(window.__xpc); window.__xpc = null; }
     pendingSubmit = null;
     try { history.replaceState(null, "", "#" + route); } catch (e) {}
+    /* المسار بيُكتب في حالة التطبيق كمان: أي render بعد كده لازم يعرف إن الشاشة دي بتاعتنا */
+    try { if (window.APP && window.APP.state) window.APP.state.route = route; } catch (e) {}
     renderRoute(route);
   }
   function renderRoute(route) {
