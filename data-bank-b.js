@@ -543,7 +543,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "أحكام الأسرة"
     ],
     "answer": 0,
-    "page": "ص ٨",
+    "page": "ص ٧",
     "explain": "من أهداف الوحدة: «يحدد معنى السمعيات (سؤال القبر — نعيم القبر وعذابه)».",
     "ev": "rule"
    }
