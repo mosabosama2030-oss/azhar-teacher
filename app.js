@@ -773,7 +773,7 @@
     var it = ITEMS[ss.queue[ss.idx]];
     if (!it) { ss.idx = 0; it = ITEMS[ss.queue[0]]; }
     var total = ss.queue.length;
-    header("quizzes", (ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid));
+    header("quizzes", ss.title || ((ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid)));
     if (ss.done) return viewSessionSummary();
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
       ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : (ss.mode === "essay" ? 'وضع المقالي: كتابة ثم تقييم بالنموذج' : 'وضع التدريب: التصحيح بعد كل سؤال')) +
@@ -1121,7 +1121,7 @@
       });
       h += '</div>';
     });
-    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقريري</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
+    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقرير الأسبوع</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
       '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
     view.innerHTML = h;
     bind();
@@ -1380,6 +1380,8 @@
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     /* المسارات اللي شاشتها في app-screens.js: التطبيق يسلّمها بدل ما يرسم شاشة تانية فوقها */
     if (window.AZHAR_SCREENS && /^(papers|paper:|paperres:|coverage)/.test(state.route)) return window.AZHAR_SCREENS.go(state.route);
+    /* الأربعة أقسام: شاشاتها في tests-sections.js */
+    if (window.AZHAR_TESTS && window.AZHAR_TESTS.handles(state.route)) return window.AZHAR_TESTS.go(state.route);
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
     if (state.route === "search" && window.AZHAR_SEARCH_UI) return window.AZHAR_SEARCH_UI.show();
