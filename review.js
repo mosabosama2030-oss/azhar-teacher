@@ -26,6 +26,13 @@
     });
   }
 
+  /* زر القراءة بصوت — الشكل والنطق في speech.js */
+  function spkRow(kind, text, label) {
+    var S = window.AZHAR_SPEECH;
+    if (!S || typeof S.btn !== "function") return "";
+    return '<div class="azh-speak-row">' + S.btn(kind, text, label) + '</div>';
+  }
+
   /* اليوم الحقيقي — مش todayISO بتاع الخطة اللي بيتحدد في نطاق الترم */
   function todayStr() {
     var d = new Date();
@@ -263,7 +270,8 @@
       bindList();
       return;
     }
-    h += '<div class="card"><h2 style="margin:0 0 12px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>';
+    h += '<div class="card"><h2 style="margin:0 0 12px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
+      spkRow("q", it.text);
     (it.options || []).forEach(function (o, i) {
       var cls = "option";
       if (i === it.answer) cls += " correct";
@@ -273,7 +281,8 @@
     h += '<div class="card tight" style="margin-top:14px;background:' + (a.correct ? "#eef7f2" : "#fdf0ea") + '">' +
       '<strong>' + (a.correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + esc(it.options[it.answer])) + '</strong>' +
       '<p class="hint" style="margin:6px 0 0">' + esc(it.explain || "") + ' <span style="opacity:.7">(' + esc(it.page || "") + ')</span></p>' +
-      '<p class="hint" style="margin:8px 0 0">المراجعة الجاية: <strong>' + esc(fmtDate(a.due)) + '</strong></p></div>';
+      '<p class="hint" style="margin:8px 0 0">المراجعة الجاية: <strong>' + esc(fmtDate(a.due)) + '</strong></p>' +
+      spkRow("a", (a.correct ? "إجابة صحيحة. " : "الإجابة الصحيحة: " + it.options[it.answer] + ". ") + (it.explain || "")) + '</div>';
     h += '<div style="margin-top:14px"><button class="primary-btn" data-review-next="1">' +
       (left ? "السؤال اللي بعده (" + arNum(left) + ")" : "خلاص، اعرض الخلاصة") + '</button></div>';
     h += '</div>';
@@ -310,7 +319,8 @@
 
     h2 += '<div class="card"><div class="hint" style="margin-bottom:8px">اختر الإجابة</div>' +
       '<h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
-      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(it.source || "") + (it.page ? ' — ' + esc(it.page) : '') + '</p>';
+      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(it.source || "") + (it.page ? ' — ' + esc(it.page) : '') + '</p>' +
+      spkRow("q", it.text);
     (it.options || []).forEach(function (o, i) {
       h2 += '<button class="option" data-ropt="' + i + '">' + esc(o) + '</button>';
     });

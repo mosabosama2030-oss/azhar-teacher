@@ -48,6 +48,15 @@
   function weekdayOf(s) { return AR_DAYS[parseDay(s).getDay()]; }
   function fmtDate(s) { var d = parseDay(s); return d.getDate() + " " + AR_MONTHS[d.getMonth()]; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  /* زر قراءة بصوت: الشكل هنا، والنطق نفسه في speech.js. لو الملف مش محمّل، الزر ما يظهرش. */
+  function spk(kind, text, label) {
+    if (!window.AZHAR_SPEECH || typeof window.AZHAR_SPEECH.btn !== "function") return "";
+    return window.AZHAR_SPEECH.btn(kind, text, label);
+  }
+  function spkRow(kind, text, label) {
+    var b = spk(kind, text, label);
+    return b ? '<div class="azh-speak-row">' + b + '</div>' : "";
+  }
   function todayISO() {
     var n = new Date();
     var s = ymd(n);
@@ -649,14 +658,15 @@
         '<div id="qclock" class="clock"></div></div>';
     }
     h += '<div class="card"><div class="hint" style="margin-bottom:8px">سؤال ' + (st.idx + 1) + ' من ' + q.questions.length + '</div>' +
-      '<h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(qq.q) + '</h2>';
+      '<h2 style="margin:0 0 16px;font-size:19px;line-height:1.7">' + esc(qq.q) + '</h2>' +
+      spkRow("q", qq.q);
     /* سؤال مقالي أو بلا خيارات: يتعرض كسؤال مفتوح بدل ما الشاشة تقع.
        data-normalize بينقل أغلبها لمجموعة essays، لكن مش كلها، وأي سؤال جديد ممكن يوصل هنا. */
     var opts = (qq && qq.options) || [];
     if (!opts.length) {
       h += '<div class="card tight" style="margin-bottom:12px"><p class="hint" style="margin:0">' +
         'السؤال ده مقالي — اكتب إجابتك في الورقة، وبعدين قارنها بالإجابة النموذجية اللي تحت.</p></div>';
-      if (qq && qq.model) h += '<div class="card tight"><div class="hint" style="margin:0 0 6px">الإجابة النموذجية</div><div>' + esc(qq.model) + '</div></div>';
+      if (qq && qq.model) h += '<div class="card tight"><div class="hint" style="margin:0 0 6px">الإجابة النموذجية</div><div>' + esc(qq.model) + '</div>' + spkRow("a", qq.model) + '</div>';
       h += '<button class="primary-btn" data-next="1" style="margin-top:12px">التالي</button>';
       view.innerHTML = h; bind(); return;
     }
@@ -672,7 +682,8 @@
       var a = st.answers[st.idx];
       h += '<div class="card tight" style="margin-top:14px;background:' + (a.correct ? "#eef7f2" : "#fdf0ea") + '">' +
         '<strong>' + (a.correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + esc(qq.options[qq.answer])) + '</strong>' +
-        '<p class="hint" style="margin:6px 0 0">' + esc(qq.explain) + ' <span style="opacity:.7">(' + esc(qq.page) + ')</span></p></div>' +
+        '<p class="hint" style="margin:6px 0 0">' + esc(qq.explain) + ' <span style="opacity:.7">(' + esc(qq.page) + ')</span></p>' +
+        spkRow("a", (a.correct ? "إجابة صحيحة. " : "الإجابة الصحيحة: " + qq.options[qq.answer] + ". ") + (qq.explain || "")) + '</div>' +
         '<div style="margin-top:14px"><button class="primary-btn" data-next="1">' + (st.idx + 1 < q.questions.length ? "السؤال التالي" : "اعرض النتيجة") + '</button></div>';
     }
     h += '</div>';
@@ -785,7 +796,8 @@
       ? window.AZHAR_PRESSURE.checkinCard() : "";
     if (ciCard) h += ciCard;
     h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
-      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(srcLine(it)) + '</p>';
+      '<p class="hint" style="margin:0 0 16px;opacity:.85">المصدر: ' + esc(srcLine(it)) + '</p>' +
+      spkRow("q", it.text);
     if (it.type === "essay") {
       var ea = ss.answers[ss.idx];
       h += '<p class="hint" style="margin:0 0 8px">سؤال مقالي · اكتب إجابتك ثم قارنها بالنموذج وقيّم نفسك بنقاط الروبرك.</p>' +
@@ -796,7 +808,8 @@
       } else {
         h += '<div class="card tight" style="margin-top:14px;background:#f7f9f7"><strong>النموذج:</strong>' +
           '<p style="margin:8px 0 0;line-height:1.9">' + esc(it.model || "") + '</p>' +
-          '<p class="hint" style="margin:8px 0 0">' + esc(srcLine(it)) + '</p></div>';
+          '<p class="hint" style="margin:8px 0 0">' + esc(srcLine(it)) + '</p>' +
+          spkRow("a", it.model || "", "اقرأ الإجابة") + '</div>';
         h += '<div class="card tight" style="margin-top:10px"><strong>التقييم:</strong>';
         (it.rubric || []).forEach(function (r, ri) {
           h += '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)">' +
@@ -824,7 +837,8 @@
       var a = ss.answers[ss.idx];
       h += '<div class="card tight" style="margin-top:14px;background:' + (a.correct ? "#eef7f2" : "#fdf0ea") + '">' +
         '<strong>' + (a.correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + esc(it.options[it.answer])) + '</strong>' +
-        '<p class="hint" style="margin:6px 0 0">' + esc(it.explain) + ' <span style="opacity:.7">(' + esc(srcLine(it)) + ')</span></p></div>';
+        '<p class="hint" style="margin:6px 0 0">' + esc(it.explain) + ' <span style="opacity:.7">(' + esc(srcLine(it)) + ')</span></p>' +
+        spkRow("a", (a.correct ? "إجابة صحيحة. " : "الإجابة الصحيحة: " + it.options[it.answer] + ". ") + (it.explain || "")) + '</div>';
     }
     if (answered) {
       h += '<div style="margin-top:14px"><button class="primary-btn" data-snext="1">' + (ss.idx + 1 < total ? "السؤال التالي" : "اعرض النتيجة") + '</button></div>';
@@ -1028,12 +1042,20 @@
         help: themeCountText(),
         render: function () { return window.AZHAR_THEME_PICKER_HTML ? window.AZHAR_THEME_PICKER_HTML() : ""; },
         bind: function (el, cb) { if (window.AZHAR_THEME_PICKER_BIND) window.AZHAR_THEME_PICKER_BIND(el, cb); } },
-      { g: "الصوت", k: "mute", label: "كتم الصوت", type: "bool", def: false,
-        help: "بيقفل كل الأصوات والقراءة بصوت عالي، ومنها ترحيب الافتتاح." },
-      { g: "الصوت", k: "volume", label: "مستوى الصوت (٠–١٠٠)", type: "num", min: 0, max: 100, def: 80,
-        help: "بيتحكم في صوت التصحيح والترحيب مع بعض." },
-      { g: "الصوت", k: "effects", label: "أصوات التصحيح", type: "bool", def: true,
-        help: "نغمة قصيرة بعد الإجابة الصح أو الغلط." },
+      { g: "الصوت", k: "mute", label: "كتم كل الأصوات", type: "bool", def: false,
+        help: "بيقفل كل حاجة مرة واحدة: القراءة والمؤثرات والترحيب والتعليقات." },
+      { g: "الصوت", k: "volume", label: "المستوى العام (٠–١٠٠)", type: "num", min: 0, max: 100, def: 80,
+        help: "بيتضرب في مستوى كل نوع تحت. غيّره عشان تعلّي أو توطّي كل الأصوات مع بعض." },
+      { g: "الصوت", k: "voiceRate", label: "سرعة قراءة النص", type: "select",
+        options: [["1", "عادي"], ["1.15", "أسرع شوية"], ["1.3", "أسرع"], ["1.5", "سريع"], ["1.75", "سريع جدًا"]], def: "1.3",
+        help: "سرعة نطق السؤال والإجابة. الافتراضي أسرع من نطق ويندوز العادي (١٫٣×)." },
+      { g: "الصوت", k: "clipRate", label: "سرعة التعليقات المسجّلة", type: "select",
+        options: [["0.9", "أبطأ"], ["1", "عادي"], ["1.1", "أسرع شوية"], ["1.25", "أسرع"], ["1.4", "سريع"]], def: "1.1",
+        help: "سرعة مقاطع معلمة الأزهر المسجّلة (النصائح والترحيب والتصحيح). النبرة بتفضل زي ما هي." },
+      { g: "الصوت", k: "voiceId", label: "صوت القراءة", type: "custom",
+        help: "الأصوات العربية المثبتة على ويندوز، وإزاي تتأكد إن القراءة شغالة.",
+        render: function () { return window.AZHAR_SPEECH ? window.AZHAR_SPEECH.settingsCardHTML() : ""; },
+        bind: function (el, cb) { if (window.AZHAR_SPEECH) window.AZHAR_SPEECH.bindSettingsCard(el, cb); } },
       { g: "التشجيع", k: "pressureOff", label: "إيقاف طبقة الحالة", type: "bool", def: false,
         help: "لما تتفعّل، التطبيق بيبطّل يسأل عن حالتك وبيبطل يعدّل الجلسات على أساسها. البيانات القديمة بتفضل مكانها." },
       { g: "التشجيع", k: "encourage", label: "رسائل التشجيع", type: "bool", def: true,
@@ -1070,6 +1092,19 @@
       { g: "الامتحانات الشفوية", k: "oralArabic", label: "تاريخ الشفوي — المطالعة", type: "text",
         help: "يُعرض في الخطة. اتركه فارغًا حتى يتحدد." }
     ];
+    /* تحكم لكل نوع صوت لوحده: مفتاح تشغيل + مستوى، فوق المستوى العام. */
+    [
+      ["q", "قراءة السؤال", "زر «اقرأ السؤال» في شاشة السؤال والامتحان."],
+      ["a", "قراءة الإجابة", "زر «اقرأ الإجابة» في شاشة الإجابة والشرح والمراجعة."],
+      ["sfx", "مؤثرات التصحيح", "مقاطع صح/غلط، تصفيق نهاية الجلسة، وتنبيه العدّاد."],
+      ["greeting", "الترحيب", "مقطع الترحيب حسب وقت اليوم أول ما التطبيق يفتح."],
+      ["clips", "تعليقات معلمة الأزهر", "نصيحة المادة، «لسه مبدئتيش»، وتذكير العدّاد."]
+    ].forEach(function (r) {
+      spec.push({ g: "الصوت", k: "audio." + r[0] + ".on", label: r[1] + " — تشغيل", type: "bool", def: true,
+        help: r[2] });
+      spec.push({ g: "الصوت", k: "audio." + r[0] + ".vol", label: r[1] + " — مستوى (٠–١٠٠)", type: "num", min: 0, max: 100, def: 100,
+        help: "مستوى النوع ده لوحده، بيتضرب في المستوى العام." });
+    });
     SUBJECTS.forEach(function (s) {
       spec.push({ g: "أوزان المواد", k: "weights." + s.id, label: s.name + " — الوزن", type: "num", min: 1, max: 10, def: s.weight,
         help: "وزن المادة في توزيع جلسات الخطة. الأعلى يعني أولوية أكبر." });
@@ -1121,7 +1156,7 @@
       });
       h += '</div>';
     });
-    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقريري</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
+    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقرير الأسبوع</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
       '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
     view.innerHTML = h;
     bind();
@@ -1344,8 +1379,14 @@
     if (vol <= 0) return false;
     try {
       if (kind === "greeting") {
-        var src = window.AZHAR_GREETING_SRC || "assets/greeting.mp3";
-        var a = new Audio(src);
+        /* الترحيب مقطع مسجّل حسب الوقت (g1..g4) — مفيش ملف assets/greeting.mp3 في الحزمة */
+        if (window.AZHAR_VOICE && typeof window.AZHAR_VOICE.has === "function") {
+          var hh = new Date().getHours();
+          var gid = (hh >= 5 && hh < 11) ? "g1" : (hh >= 11 && hh < 16) ? "g2" : (hh >= 16 && hh < 21) ? "g3" : "g4";
+          if (window.AZHAR_VOICE.has(gid)) { window.AZHAR_VOICE.say(gid, { force: true }); return true; }
+        }
+        if (!window.AZHAR_GREETING_SRC) return false;
+        var a = new Audio(window.AZHAR_GREETING_SRC);
         a.volume = Math.max(0, Math.min(1, vol));
         var pr = a.play();
         if (pr && pr.catch) pr.catch(function () {});

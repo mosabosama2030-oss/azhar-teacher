@@ -96,7 +96,7 @@ function inlineFonts(css) {
 /* صوت التعليقات مدمج كـ data URI حتى يعمل الملف الأوفلاين بلا شبكة */
 const vdir = join(root, "assets", "voice");
 const vmap = {
-  g1:"g1", g2:"g2", g3:"g3", g4:"g4", c1:"c1", c2:"c2", c3:"c3", w1:"w1", w2:"w2",
+  g1:"g1", g2:"g2", g3:"g3", g4:"g4", c1:"c1", c2:"c2", c3:"c3", w1:"w1", w2:"w1",
   f1:"f1", s1:"s1", e1:"e1", e2:"e2",
   "a-arabic2":"a1", "a-arabic1":"a2", "a-osoul2":"a3", "a-osoul1":"a4", "a-fiqh":"a5",
   "a-science":"a6", "a-social":"a7", "a-math":"a8", "a-english":"a9", "a-culture":"a10",
@@ -112,12 +112,8 @@ for (const [id, f] of Object.entries(vmap)) {
 }
 html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n</body>");
 
-const scripts = ["data-config.js", "data-themes.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js"];
+const scripts = ["data-config.js", "data-themes.js", "speech.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js"];
 let inline = "";
-/* دروس الفقه الشافعي: تُضاف بعد data-lessons.js قبل بناء الحزمة */
-const fiqhLessonFiles = ["data-lessons-fiqh.js", "data-lessons-fiqh-b1.js", "data-lessons-fiqh-b2.js", "data-lessons-fiqh-b3.js", "data-lessons-fiqh-b4.js"];
-const fiqhAt = scripts.indexOf("review.js") > -1 ? scripts.indexOf("review.js") : scripts.indexOf("data-lessons.js");
-scripts.splice(fiqhAt + 1, 0, ...fiqhLessonFiles.filter((f) => existsSync(join(root, f))));
 for (const s of scripts) inline += "\n<script>\n" + read(s) + "\n</script>\n";
 html = html.replace(/<script src="[^"]+"><\/script>\s*/g, "");
 html = html.replace("</body>", inline + "</body>");

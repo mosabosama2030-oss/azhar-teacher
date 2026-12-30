@@ -13,7 +13,8 @@
 
   var STORE_KEY = "azhar-teacher-v1";
   var FALLBACK = "classic";
-  var GREETING_SRC = "assets/greeting.mp3";
+  /* مفيش ملف assets/greeting.mp3 في الحزمة: الترحيب هو مقاطع g1..g4 المدمجة. */
+  var GREETING_SRC = "";
 
   /* ---------- سجل الثيمات ---------- */
   var THEMES = [
@@ -105,13 +106,14 @@
   function playGreeting() {
     try {
       if (typeof window.playSound === "function") {
-        var ok = window.playSound("greeting");
-        if (ok !== false) return;
+        if (window.playSound("greeting") !== false) return;
       }
     } catch (e) {}
+    /* احتياطي: مقطع الترحيب المدمج حسب الوقت، وبس لو ملف خارجي متحدد فعلًا */
+    if (!GREETING_SRC) return;
     try {
       var a = new Audio(GREETING_SRC);
-      a.volume = 0.85;
+      a.volume = audioLevel("greeting") * 0.85;
       var p = a.play();
       if (p && p.catch) p.catch(function () {});
     } catch (e) {}
@@ -367,35 +369,6 @@
     return false;
   }
 
-  /* لو مفيش صف «المظهر» جاهز من طبقة التطبيق، نزرع الكارت هنا */
-  function mountVoiceControls(view) {
-    if ((location.hash || "").slice(1) !== "settings") return;
-    if (view.querySelector(".azh-voice-ctl")) return;
-    var speeds = [0.75, 1, 1.25, 1.5];
-    var cur = voiceSpeed();
-    var wrap = document.createElement("div");
-    wrap.className = "azh-voice-ctl card";
-    var btns = speeds.map(function (v) {
-      return '<button type="button" class="azh-spd' + (v === cur ? " is-on" : "") + '" data-spd="' + v + '">' +
-        (v === 1 ? "١×" : (v === 0.75 ? "٠٫٧٥×" : v === 1.25 ? "١٫٢٥×" : "١٫٥×")) + '</button>';
-    }).join("");
-    wrap.innerHTML = '<strong>سرعة الصوت</strong>' +
-      '<div class="hint" style="margin:4px 0 10px">سرعة تعليقات معلمة الأزهر. النبرة تفضل زي ما هي.</div>' +
-      '<div class="azh-spds">' + btns + '</div>';
-    var host = view.querySelector(".azh-theme-card");
-    if (host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
-    else view.insertBefore(wrap, view.firstChild);
-    wrap.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("[data-spd]") : null;
-      if (!b) return;
-      var v = parseFloat(b.getAttribute("data-spd")) || 1;
-      try { localStorage.setItem("azhar-voice-speed", String(v)); } catch (err) {}
-      [].forEach.call(wrap.querySelectorAll(".azh-spd"), function (x) { x.classList.remove("is-on"); });
-      b.classList.add("is-on");
-      voiceSay("c1");
-    });
-  }
-
   function mountPicker(view) {
     if ((location.hash || "").slice(1) !== "settings") return;
     if (view.querySelector(".azh-theme-card,[data-azh-theme-card],.azh-picker,[data-theme-picker]")) return;
@@ -628,7 +601,7 @@
   var VOICE_FILES = {
     g1: "g1.mp3", g2: "g2.mp3", g3: "g3.mp3", g4: "g4.mp3",
     c1: "c1.mp3", c2: "c2.mp3", c3: "c3.mp3",
-    w1: "w1.mp3", w2: "w2.mp3",
+    w1: "w1.mp3", w2: "w1.mp3",
     f1: "f1.mp3", s1: "s1.mp3", e1: "e1.mp3", e2: "e2.mp3",
     "a-arabic2": "a1.mp3", "a-arabic1": "a2.mp3", "a-osoul2": "a3.mp3", "a-osoul1": "a4.mp3",
     "a-fiqh": "a5.mp3", "a-science": "a6.mp3", "a-social": "a7.mp3", "a-math": "a8.mp3",
@@ -639,12 +612,53 @@
   var voiceAudio = null, voiceBusy = false, voiceQueue = null, voiceLast = "";
   var VOICE_BOOT_AT = Date.now();
 
-  function voiceSettings() {
+  /* «أصوات التصحيح» في الإعدادات: بيقفل مقاطع التصحيح المسجّلة (c1..c3 و w1..w2). */
+  function effectsOn() {
     var d = readProgress() || {};
     var st = d.settings || {};
-    var muted = st.sound === false || st.mute === true || st.muted === true || st.voice === false;
-    var vol = typeof st.volume === "number" ? st.volume : 1;
-    return { muted: !!muted, volume: Math.max(0, Math.min(1, vol)) };
+    return st.effects !== false;
+  }
+
+  /* ---------- تحكم الصوت: مستوى عام + مفتاح ومستوى لكل نوع لوحده ----------
+     الإعدادات بتحفظ: mute (كتم عام) و volume (المستوى العام ٠–١٠٠)،
+     و audio.<kind>.on / audio.<kind>.vol لكل نوع من الخمسة.
+     المستوى الفعلي = المستوى العام × مستوى النوع. النوع بيتحدد من اسم المقطع. */
+  var AUDIO_KINDS = ["q", "a", "sfx", "greeting", "clips"];
+  function clamp01(n) { return n < 0 ? 0 : (n > 1 ? 1 : n); }
+  function audioCfg() {
+    var st = (readProgress() || {}).settings || {};
+    /* الإعدادات بتحفظ من ٠ لـ١٠٠، والمحرك بيشتغل من ٠ لـ١. أي قيمة فوق ١ كانت
+       بتتقص لـ١ قبل كده — يعني المستوى ما كانش بيتغير غير عند الصفر. */
+    var master = typeof st.volume === "number" ? (st.volume > 1 ? st.volume / 100 : st.volume) : 0.8;
+    return {
+      muted: st.mute === true || st.sound === false || st.muted === true || st.voice === false,
+      master: clamp01(master),
+      per: st.audio || {},
+      legacyEffects: st.effects
+    };
+  }
+  function audioOn(kind) {
+    var c = audioCfg();
+    if (c.muted) return false;
+    if (kind === "sfx" && c.legacyEffects === false) return false;   /* المفتاح القديم لسه بيحترم */
+    var e = c.per[kind] || {};
+    return e.on !== false;
+  }
+  function audioLevel(kind) {
+    if (!audioOn(kind)) return 0;
+    var c = audioCfg();
+    var e = c.per[kind] || {};
+    var v = typeof e.vol === "number" ? e.vol : 100;
+    return clamp01(c.master * clamp01(v / 100));
+  }
+  function kindOfVoice(id) {
+    if (/^g[1-4]$/.test(id)) return "greeting";
+    if (/^[cws][1-9]$/.test(id) || /^sfx-/.test(id)) return "sfx";
+    return "clips";                                   /* a-* و f1 و e1/e2 */
+  }
+  window.AZHAR_AUDIO = { kinds: AUDIO_KINDS, on: audioOn, level: audioLevel, cfg: audioCfg, kindOf: kindOfVoice };
+  function voiceSettings() {
+    return { muted: !audioOn("clips"), volume: audioLevel("clips") };
   }
 
   function voiceDay() {
@@ -663,9 +677,16 @@
   }
 
   function voiceSpeed() {
-    var v = 1;
-    try { v = parseFloat(localStorage.getItem("azhar-voice-speed") || "1") || 1; } catch (e) {}
-    return (v >= 0.5 && v <= 2) ? v : 1;
+    var st = (readProgress() || {}).settings || {};
+    var v = parseFloat(st.clipRate);
+    if (!(v >= 0.5 && v <= 2)) {
+      v = 1.1;                                        /* الافتراضي أسرع شوية من الطبيعي */
+      try {
+        var legacy = parseFloat(localStorage.getItem("azhar-voice-speed"));
+        if (legacy >= 0.5 && legacy <= 2) v = legacy; /* الإعداد القديم لسه بيحترم */
+      } catch (e) {}
+    }
+    return v;
   }
   function voiceSrc(id) {
     var packed = window.AZHAR_VOICE_DATA;
@@ -675,8 +696,9 @@
 
   function voiceSay(id, opts) {
     if (!id || !VOICE_FILES[id]) return false;
-    var cfg = voiceSettings();
-    if (cfg.muted) return false;
+    /* الكتم العام + مفتاح النوع + مستوى النوع × المستوى العام */
+    var level = audioLevel(kindOfVoice(id));
+    if (level <= 0) return false;
     var file = voiceSrc(id);
     var booting = (Date.now() - VOICE_BOOT_AT) < 5000 && !(opts && opts.force);
     if (voiceBusy || booting) {
@@ -688,7 +710,7 @@
     try {
       if (!voiceAudio) voiceAudio = new Audio();
       voiceAudio.src = file;
-      voiceAudio.volume = cfg.volume;
+      voiceAudio.volume = level;
       try { voiceAudio.preservesPitch = true; voiceAudio.mozPreservesPitch = true; voiceAudio.webkitPreservesPitch = true; } catch (e) {}
       try { voiceAudio.playbackRate = voiceSpeed(); } catch (e) {}
       var after = (opts && opts.after) || null;
@@ -705,14 +727,14 @@
 
   /* تصفيق: يبدأ بعد ما الكلام يخلص بشوية، وبنفس الكتم والصوت */
   function applause(kind) {
-    var cfg = voiceSettings();
-    if (cfg.muted) return false;
+    var level = audioLevel("sfx");
+    if (level <= 0) return false;
     var id = kind === "short" ? "sfx-applause-short" : "sfx-applause-long";
     if (!VOICE_FILES[id]) return false;
     setTimeout(function () {
       try {
         var a = new Audio(voiceSrc(id));
-        a.volume = Math.min(1, cfg.volume) * 0.75;
+        a.volume = Math.min(1, level) * 0.75;
         var pr = a.play();
         if (pr && pr.catch) pr.catch(function () {});
       } catch (e) {}
@@ -752,7 +774,8 @@
 
     /* إجابة صحيحة / غلط — مرة واحدة لكل سؤال */
     var card = view.querySelector(".card");
-    if (/إجابة صحيحة/.test(txt)) sayWith("c" + (1 + Math.floor(Math.random() * 3)), card, "azh-mo-ok");
+    if (!effectsOn()) { /* «أصوات التصحيح» موقوفة من الإعدادات */ }
+    else if (/إجابة صحيحة/.test(txt)) sayWith("c" + (1 + Math.floor(Math.random() * 3)), card, "azh-mo-ok");
     else if (/الإجابة الصحيحة:/.test(txt)) sayWith("w" + (1 + Math.floor(Math.random() * 2)), card, "azh-mo-soft");
 
     /* نهاية الجلسة */
@@ -839,7 +862,6 @@
     voicePass(view);
     mountAdvice(view);
     mountPicker(view);
-    mountVoiceControls(view);
     mountCmdbar(view);
     mountSettingsApp(view);
     bindCtx();

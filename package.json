@@ -32,6 +32,7 @@
       "theme-3.css",
       "theme-4.css",
       "app.js",
+      "speech.js",
       "review.js",
       "app-screens.js",
       "app-ext.js",
