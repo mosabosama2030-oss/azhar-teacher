@@ -1121,6 +1121,9 @@
     if (state.route.indexOf("essay:") === 0) return startSession(state.route.split(":")[1], "essay");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
+    if (state.route === "external") return ext("viewExternal");
+    if (state.route === "videos") return ext("viewVideos");
+    if (state.route.indexOf("videos:") === 0) return ext("viewVideosSubject", state.route.split(":")[1]);
     if (state.route === "predict") return ext("viewPredict");
     if (state.route.indexOf("predict:") === 0) return ext("viewPredictPaper", state.route.split(":")[1]);
     if (state.route === "assistant") return ext("viewAssistant");
