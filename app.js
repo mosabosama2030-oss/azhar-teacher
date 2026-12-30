@@ -526,7 +526,7 @@
           var has = !!LESSONS[key];
           var ev = l.examEvidence;
           var evLine = (ev && (ev.questions || ev.papers))
-            ? '<span class="badge muted" style="margin-inline-start:6px">ظهر في ' + arNum(ev.questions) + ' سؤال' + (ev.papers ? (' في ' + arNum(ev.papers) + ' ورقة') : '')</span>'
+            ? '<span class="badge muted" style="margin-inline-start:6px">ظهر في ' + arNum(ev.questions) + ' سؤال' + (ev.papers ? (' في ' + arNum(ev.papers) + ' ورقة') : '') + '</span>'
             : '';
           h += '<div class="lesson"><span>' + esc(l.title) + evLine + '</span><span class="pg">ص ' + l.page +
             (has ? ' · <button class="go" data-lesson="' + key + '">افتح</button>' : '') + '</span></div>';
