@@ -281,8 +281,75 @@
     sel += '</select>';
     return '<div class="azh-speak-line" data-voice-status>' + line + '</div>' +
       (ar.length ? '<div class="azh-speak-pick"><strong>الصوت المستخدم</strong>' + sel + '</div>' : '') +
-      '<div class="azh-speak-test"><button type="button" class="ghost-btn dark" data-speak-test="1">جرّب الصوت</button>' +
-      '<span class="hint">بيقرى جملة قصيرة بالمستوى اللي اخترته فوق.</span></div>';
+      '<div class="azh-speak-test"><button type="button" class="ghost-btn dark" data-speak-test="1">اختبر الصوت</button>' +
+      '<span class="hint">بيقرى سؤال حقيقي قصير، وبعدها يقولك الصوت والسرعة والمدة.</span></div>' +
+      '<div class="azh-speak-result" data-speak-result hidden></div>';
+  }
+
+  /* ---------- اختبر الصوت: نطق حقيقي + تقرير بالعربي تحت الزر ---------- */
+  var TEST_TEXT = "أي المجموعات التالية كلها من أدوات النداء؟ يا، أيا، هيا، أي، الهمزة.";
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function arRate(r) { return arNum(String(r).replace(".", "٫")) + "×"; }
+  function arPct(v) { return arNum(Math.round(v * 100)) + "٪"; }
+
+  function paintResult(box, info) {
+    if (!box) return;
+    box.hidden = false;
+    var h = "";
+    if (info.pending) {
+      h = '<div class="azh-speak-res-line">… جاري النطق بصوت <strong>' + esc(info.voice) + '</strong> — السرعة ' + arRate(info.rate) + '</div>';
+      box.innerHTML = h;
+      return;
+    }
+    if (info.ok) {
+      var secs = (info.ms / 1000);
+      h = '<div class="azh-speak-res-ok">✓ الصوت طلع</div>' +
+        '<div class="azh-speak-res-line">الصوت: <strong>' + esc(info.voice || "—") + '</strong> (' + esc(info.lang || "—") + ')</div>' +
+        '<div class="azh-speak-res-line">السرعة: <strong>' + arRate(info.rate) + '</strong> · المستوى: <strong>' + arPct(info.volume) + '</strong></div>' +
+        '<div class="azh-speak-res-line">مدة الجملة: <strong>' + arNum(secs.toFixed(1)).replace(".", "٫") + ' ثانية</strong> (' + arNum(String(info.chars)) + ' حرف)</div>' +
+        (secs > 6 ? '<div class="azh-speak-res-tip">لو حسّيتها بطيئة، اختار سرعة أعلى من «سرعة قراءة النص» فوق.</div>' : '');
+    } else if (info.why === "muted") {
+      h = '<div class="azh-speak-res-bad">✕ مفيش صوت لأن كل الأصوات مكتومة</div>' +
+        '<div class="azh-speak-res-line">شيل «كتم كل الأصوات» من فوق وجرّب تاني.</div>';
+    } else if (info.why === "no-arabic-voice" || info.why === "loading") {
+      h = '<div class="azh-speak-res-bad">✕ مفيش صوت عربي على الجهاز، فمفيش نطق</div>' +
+        '<div class="azh-speak-res-line">١) إعدادات ويندوز › الوقت واللغة › الكلام.</div>' +
+        '<div class="azh-speak-res-line">٢) «إضافة أصوات» ثم <strong>العربية (مصر)</strong> واختار «إضافة».</div>' +
+        '<div class="azh-speak-res-line">٣) استنى التحميل (مرة واحدة بالإنترنت)، وبعدها القراءة بتشتغل أوفلاين.</div>' +
+        '<div class="azh-speak-res-line">أقرب صوت عربي في ويندوز ١٠ اسمه «هدى».</div>';
+    } else if (info.why === "kind-off") {
+      h = '<div class="azh-speak-res-bad">✕ قراءة السؤال موقوفة من الإعدادات</div>' +
+        '<div class="azh-speak-res-line">شغّل «قراءة السؤال — تشغيل» من فوق وجرّب تاني.</div>';
+    } else if (info.why === "silent") {
+      h = '<div class="azh-speak-res-bad">✕ المستوى صفر</div>' +
+        '<div class="azh-speak-res-line">علّي «قراءة السؤال — مستوى» أو «المستوى العام» من فوق.</div>';
+    } else if (info.why === "error") {
+      h = '<div class="azh-speak-res-bad">✕ محرك الصوت رفض ينطق</div>' +
+        '<div class="azh-speak-res-line">الصوت: <strong>' + esc(info.voice || "—") + '</strong> · التفاصيل: ' + esc(info.error || "—") + '</div>' +
+        '<div class="azh-speak-res-line">ده بيحصل على أجهزة مفيهاش كارت صوت. جرّب على جهاز تاني أو شغّل السماعات.</div>';
+    } else {
+      h = '<div class="azh-speak-res-bad">✕ مفيش نطق</div>' +
+        '<div class="azh-speak-res-line">جرّب تاني، ولو المشكلة فضلت قول للي عملك التطبيق.</div>';
+    }
+    box.innerHTML = h;
+  }
+
+  function runTest(box) {
+    if (!box) return;
+    paintResult(box, { pending: true, voice: (pickVoice() || {}).name || "—", rate: rate() });
+    var t0 = Date.now();
+    var r = say(TEST_TEXT, {
+      kind: "q",
+      onend: function () {
+        paintResult(box, {
+          ok: true, voice: (pickVoice() || {}).name || r.voice, lang: (pickVoice() || {}).lang || r.lang,
+          rate: r.rate, volume: r.volume, ms: Date.now() - t0, chars: TEST_TEXT.length
+        });
+      }
+    });
+    if (r.ok) return;
+    if (r.why === "unsupported") { paintResult(box, { why: "error", error: "unsupported" }); return; }
+    paintResult(box, { why: r.why, voice: (pickVoice() || {}).name || "—" });
   }
 
   function settingsCardHTML() { return '<div class="azh-speak-card">' + statusHTML() + '</div>'; }
@@ -293,8 +360,7 @@
       var b = e.target && e.target.closest ? e.target.closest("[data-speak-test]") : null;
       if (!b) return;
       e.preventDefault();
-      var r = say("التجربة دي بتتأكد إن صوت القراءة شغال. لو سمعت الكلام، يبقى كل حاجة تمام.");
-      if (!r.ok) setActive(null);
+      runTest(root.querySelector("[data-speak-result]"));
     });
     root.addEventListener("change", function (e) {
       var s = e.target && e.target.closest ? e.target.closest("[data-voice-pick]") : null;
@@ -350,6 +416,12 @@
       ".azh-speak-warn{color:#8a6a12;font-weight:700}" +
       ".azh-speak-pick{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px}" +
       ".azh-speak-test{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}" +
+      ".azh-speak-result{margin-top:12px;padding:10px 14px;border-radius:10px;background:#f6f8f5;border:1px solid rgba(0,0,0,.08);font-size:13.5px;line-height:1.9}" +
+      ".azh-speak-res-ok{color:#1f6b4a;font-weight:700}" +
+      ".azh-speak-res-bad{color:#a4341c;font-weight:700}" +
+      ".azh-speak-res-tip{margin-top:6px;color:#8a6a12}" +
+      "[data-theme='night'] .azh-speak-result{background:#1b2230;border-color:#2f3b4d}" +
+      "[data-theme='contrast'] .azh-speak-result{background:#fff;border:2px solid #000}" +
       "[data-theme='night'] .azh-speak{background:#1d2430;border-color:#2f3b4d;color:#e8eefb}" +
       "[data-theme='night'] .azh-speak.is-on{background:#1f3b30;border-color:#3f8f6b;color:#cfe9dd}" +
       "[data-theme='night'] .azh-speak-note{background:#2a2415;border-color:#6b5a2a;color:#f0e6cc}" +
@@ -372,6 +444,7 @@
     diagnose: diagnose,
     chunkText: chunkText,
     settingsCardHTML: settingsCardHTML,
+    runTest: runTest,
     bindSettingsCard: bindSettingsCard,
     isSpeaking: function () { return speaking; }
   };

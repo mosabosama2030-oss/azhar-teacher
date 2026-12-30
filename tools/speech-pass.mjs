@@ -280,6 +280,35 @@ await sp(() => window.AZHAR_GOTO('settings'));
 await waitFor('[data-set="audio.q.on"]');
 await toggle('audio.q.on');
 
+/* 5ج) زر «اختبر الصوت» جوه الإعدادات: بينطق وبيكتب تحت الزر الصوت والسرعة والمدة */
+await sp(() => window.AZHAR_GOTO('settings'));
+await waitFor('[data-speak-test]');
+await sp(() => document.querySelector('[data-speak-test]').click());
+await new Promise((r) => setTimeout(r, 600));
+const testBox = await sp(() => {
+  const b = document.querySelector('[data-speak-result]');
+  return b ? { hidden: b.hasAttribute('hidden'), text: b.textContent } : null;
+});
+ok(!!testBox && testBox.hidden === false, 'the test button opens a result panel');
+ok(!!testBox && /الصوت طلع/.test(testBox.text), 'the panel says the sound came out', testBox && testBox.text.slice(0, 60));
+ok(!!testBox && /Microsoft Hoda/.test(testBox.text), 'the panel names the voice that spoke', testBox && testBox.text.slice(0, 80));
+ok(!!testBox && /السرعة/.test(testBox.text) && /١٫٣×/.test(testBox.text), 'the panel shows the rate in Arabic digits', testBox && testBox.text.slice(0, 120));
+ok(!!testBox && /ثانية/.test(testBox.text), 'the panel shows how long the sentence took', testBox && testBox.text.slice(0, 160));
+
+/* 5د) نفس الزر لما الصوت مكتوم: بيقول السبب مش بيسكت بس */
+await sp(() => window.AZHAR_GOTO('settings'));
+await waitFor('[data-set="mute"]');
+await toggle('mute');
+await sp(() => window.AZHAR_GOTO('settings'));
+await waitFor('[data-speak-test]');
+await sp(() => document.querySelector('[data-speak-test]').click());
+await new Promise((r) => setTimeout(r, 400));
+const mutedBox = await sp(() => { const b = document.querySelector('[data-speak-result]'); return b ? b.textContent : ''; });
+ok(/مكتومة/.test(mutedBox), 'muted: the panel says the sound is muted', mutedBox.slice(0, 60));
+await sp(() => window.AZHAR_GOTO('settings'));
+await waitFor('[data-set="mute"]');
+await toggle('mute');
+
 /* 6) الإعدادات بتفضل بعد قفل التطبيق وفتحه تاني (بتتحفظ مع التقدم) */
 await page.reload({ waitUntil: 'load' });
 await new Promise((r) => setTimeout(r, 1200));
