@@ -46,6 +46,9 @@ jobs:
       # وبيرفض يفحص نسخة قديمة.
       - name: Gate - every screen is reachable with an empty console
         run: node tools/screens-pass.mjs dist/AzharTeacher-offline.html
+      # بوابة المراجعة المتباعدة: دوس حقيقي — إجابة غلط، قفل التطبيق، فتحه، والسؤال مستني
+      - name: Gate - a wrong answer survives a restart and comes back in review
+        run: node tools/review-pass.mjs dist/AzharTeacher-offline.html
       - uses: actions/upload-artifact@v4
         with:
           name: offline-html
