@@ -270,7 +270,7 @@
       if (titleHits) {
         /* مطابقة عنوان الدرس أهم من تكرار الكلمة داخل نصه */
         sc += 1.6 * titleHits * (d.kind === "lesson" ? 1 : 0.6);
-        if (titleHits === uniq.length) sc += 1.5;
+        if (titleHits === uniq.length) sc += 3.5;
       }
       if (tl && phrase && tl.indexOf(phrase) >= 0) sc += 1.2;
       if (phrase.length > 8 && d.ntext.indexOf(phrase) >= 0) sc += 1.6;
@@ -298,6 +298,16 @@
         var dt = tokens(d.qtext), un = 0, miss = 0;
         dt.forEach(function (tk) { if (tk.length < 2) return; un++; if (uniq.indexOf(tk) < 0) miss++; });
         if (un >= 2 && miss === 0) sc += 3.0;
+      }
+      /* أسئلة النفي: بند «ليس من …» لا يجيب سؤالًا عن المهام المطلوبة */
+      if (d.qtext && /ليس من|غير أن|ما عدا/.test(normalize(d.qtext)) && !/ليس|غير|مش|ما عدا|لا /.test(normalize(q))) sc *= 0.6;
+      /* سؤال «ليه»: البند الذي يذكر السبب أرجح من بند التاريخ أو العدد */
+      if (d.qtext && /ليه|لماذا|ليش|بسبب ايه|عشان ايه/.test(normalize(q)) && /سبب|بسبب|لان|حتي|كي /.test(normalize(d.qtext))) sc += 1.5;
+      /* عمليات متضادة في الصرف: «تحذف» لا يجيبها بند «تزاد» */
+      if (d.qtext) {
+        var nq2 = normalize(q), nqt = normalize(d.qtext);
+        if (/تحذف|حذف/.test(nq2) && /تزاد|زياده|تزاد/.test(nqt) && !/تحذف|حذف/.test(nqt)) sc *= 0.55;
+        if (/تزاد|زياده/.test(nq2) && /تحذف|حذف/.test(nqt) && !/تزاد|زياده/.test(nqt)) sc *= 0.55;
       }
       if (d.kind === "lesson") sc *= 1.12;
       if (opts.preferSimple && d.simple) sc *= 1.4;
