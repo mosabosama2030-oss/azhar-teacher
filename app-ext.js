@@ -6,7 +6,8 @@
   var state = A.state, esc = A.esc, shortName = A.shortName, fmtDate = A.fmtDate, subj = A.subj,
     header = A.header, bind = A.bind, mmss = A.mmss, minutes = A.minutes, paperMinutes = A.paperMinutes,
     exportLog = A.exportLog, save = A.save, engCfg = A.engCfg, activeExams = A.activeExams,
-    srcAllowed = A.srcAllowed, srcTypeOf = A.srcTypeOf;
+    srcAllowed = A.srcAllowed, srcTypeOf = A.srcTypeOf,
+    logStats = A.logStats, recordAttempt = A.recordAttempt, startSession = A.startSession, buildPlan = A.buildPlan;
 
   /* ---------- طبقة التوقع: قائمة مستقلة عن بنك التدريب ---------- */
   var PRED_TIER = {
