@@ -1186,7 +1186,7 @@
       evd = ll && ll.examEvidence;
     } catch (e) { evd = null; }
     if (evd && (evd.questions || evd.papers)) {
-      body += '<p class="hint" style="margin:0 0 12px">ظهر في ' + arNum(evd.questions) + ' سؤال' + (evd.papers ? (' في ' + arNum(evd.papers) + ' ورقة') : '')' +
+      body += '<p class="hint" style="margin:0 0 12px">ظهر في ' + arNum(evd.questions) + ' سؤال' + (evd.papers ? (' في ' + arNum(evd.papers) + ' ورقة') : '') +
         (evd.years ? ' — ' + esc(evd.years) : '') + '</p>';
     }
     body += '<div class="card">';
