@@ -8,12 +8,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما تعريف التفاعل الكيميائي؟",
     "options": [
-     "عملية يتم فيها كسر الروابط في جزيئات المواد المتفاعلة وتكوين روابط جديدة في جزيئات المواد الناتجة",
      "عملية تتحد فيها مادتان أو أكثر معًا لتكوين مركب جديد واحد كما في تفاعل الماغنسيوم مع أكسجين الهواء",
      "عملية تتفكك فيها بعض المركبات باستخدام نوع من الطاقة كالحرارة أو الضوء إلى مكونات أبسط منها",
      "عملية يحل فيها عنصر محل عنصر آخر في أحد مركباته كما في تفاعل الخارصين مع كبريتات النحاس"
-    ],
-    "answer": 0,
+    ,
+     "عملية يتم فيها كسر الروابط في جزيئات المواد المتفاعلة وتكوين روابط جديدة في جزيئات المواد الناتجة"],
+    "answer": 3,
     "page": "ص ٣",
     "format": "تعريف",
     "explain": "تعريف الكتاب في بداية الدرس الأول."
@@ -34,12 +34,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما أنواع التفاعلات الكيميائية الرئيسية في الكتاب؟",
     "options": [
-     "الاتحاد المباشر، والانحلال، والإحلال البسيط، والإحلال المزدوج",
      "الاتحاد المباشر والانحلال فقط دون الإحلال البسيط أو الإحلال المزدوج",
+     "الاتحاد المباشر، والانحلال، والإحلال البسيط، والإحلال المزدوج",
      "الأكسدة والاختزال والترسيب والتعادل بين الحمض والقاعدة فقط",
      "التسخين والتبريد والذوبان والتبخر والترشيح والتقطير للمواد"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٣",
     "format": "تعريف",
     "explain": "شكل (١) تصنيف التفاعلات في الكتاب."
@@ -47,12 +47,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما تفاعل الاتحاد المباشر؟",
     "options": [
-     "تفاعلات تتحد فيها مادتان أو أكثر لتكوين مركب جديد",
      "تفاعلات تتفكك فيها بعض المركبات بالحرارة أو الضوء إلى مكونات أبسط منها",
      "تفاعل يحل فيه عنصر محل عنصر آخر في أحد مركباته كما في تفاعل الخارصين مع كبريتات النحاس",
+     "تفاعلات تتحد فيها مادتان أو أكثر لتكوين مركب جديد",
      "تفاعل بين مركبين أيونيين تتبادل فيه الأنيونات والكاتيونات مواضعها فيتكون مركبان جديدان"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٣",
     "format": "تعريف",
     "explain": "A + B → AB كما في شكل (٢)."
@@ -60,12 +60,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "عند حرق شريط الماغنسيوم في الهواء يتكون:",
     "options": [
-     "أكسيد الماغنسيوم MgO",
      "أكسيد الحديد المغناطيسي",
      "أكسيد النحاس",
      "غاز الأكسجين"
-    ],
-    "answer": 0,
+    ,
+     "أكسيد الماغنسيوم MgO"],
+    "answer": 3,
     "page": "ص ٤",
     "format": "تطبيق",
     "explain": "2Mg + O₂ → 2MgO بسرعة وبلهب أبيض ساطع."
@@ -86,12 +86,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ماذا يحدث عند تسخين سلك النحاس في الهواء؟",
     "options": [
-     "يحترق بلهب مرن وتتكون طبقة سوداء من أكسيد النحاس CuO",
      "يشتعل بسرعة ويحترق بلهب أبيض ساطع وتنتج مادة بيضاء هي أكسيد الماغنسيوم",
+     "يحترق بلهب مرن وتتكون طبقة سوداء من أكسيد النحاس CuO",
      "يحترق مكونًا شررًا واضحًا وينتج أكسيد الحديد المغناطيسي بصفة أساسية",
      "ينحل بالتسخين إلى زئبق فضي اللون وغاز الأكسجين كما في أكسيد الزئبق الأحمر"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٤",
     "format": "تطبيق",
     "explain": "2Cu + O₂ → 2CuO."
@@ -99,12 +99,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "أي الفلزات أكثر نشاطًا كيميائيًا من النحاس حسب التجربة؟",
     "options": [
-     "الماغنسيوم والحديد",
      "الذهب والفضة والبلاتين",
      "النحاس والخارصين",
+     "الماغنسيوم والحديد",
      "لا يمكن المقارنة بين الفلزات"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٤",
     "format": "مقارنة",
     "explain": "الكتاب: الماغنسيوم أكثر نشاطًا من الحديد، والحديد أكثر نشاطًا من النحاس."
@@ -112,12 +112,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما تفاعل الانحلال؟",
     "options": [
-     "تفاعلات تتفكك فيها بعض المركبات باستخدام نوع من الطاقة كالحرارة أو الضوء إلى مكونات أبسط",
      "تفاعلات تتحد فيها مادتان أو أكثر لتكوين مركب جديد كما في تفاعل الماغنسيوم مع أكسجين الهواء",
      "تفاعلات يحل فيها عنصر محل عنصر آخر في أحد مركباته كما في تفاعل الخارصين مع كبريتات النحاس",
      "تفاعل بين مركبين أيونيين تتبادل فيه الأنيونات والكاتيونات مواضعها فيتكون مركبان جديدان"
-    ],
-    "answer": 0,
+    ,
+     "تفاعلات تتفكك فيها بعض المركبات باستخدام نوع من الطاقة كالحرارة أو الضوء إلى مكونات أبسط"],
+    "answer": 3,
     "page": "ص ٤",
     "format": "تعريف",
     "explain": "AB → A + B مع طاقة."
@@ -138,12 +138,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "لماذا يجب تجنب إطالة النظر إلى لهب احتراق الماغنسيوم؟",
     "options": [
-     "لأنه ينتج ضوءًا على الشدة فوق بنفسجية قد تؤذي شبكية العين",
      "لأن الحديد يحترق في لهب بنزن مكونًا شررًا واضحًا وينتج أكسيد الحديد المغناطيسي",
+     "لأنه ينتج ضوءًا على الشدة فوق بنفسجية قد تؤذي شبكية العين",
      "لأن النحاس لا يحترق بلهب مرئي وتتكون على سطحه طبقة سوداء من أكسيد النحاس",
      "لأن أكسيد الزئبق الأحمر ينحل بالتسخين إلى زئبق فضي اللون وغاز الأكسجين"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٤",
     "format": "تطبيق",
     "explain": "احتياطات الأمن والسلامة المذكورة في الكتاب."
@@ -151,12 +151,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "أي المعادلات التالية تمثل احتراق الماغنسيوم؟",
     "options": [
-     "2Mg + O₂ → 2MgO",
      "3Fe + 2O₂ → Fe₃O₄",
      "2Cu + O₂ → 2CuO",
+     "2Mg + O₂ → 2MgO",
      "2HgO → 2Hg + O₂"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٤",
     "format": "تطبيق",
     "explain": "معادلة احتراق الماغنسيوم في الكتاب."
@@ -190,12 +190,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما تعريف تفاعل الإحلال البسيط؟",
     "options": [
-     "تفاعل يحل فيه عنصر محل عنصر آخر في أحد مركباته",
      "تفاعل تتحد فيه مادتان أو أكثر لتكوين مركب جديد واحد كما في احتراق الماغنسيوم",
      "تفاعل تتفكك فيه المركبات بالحرارة أو الضوء إلى مكونات أبسط منها",
      "تفاعل بين حمض وقاعدة ينتج عنه ملح وماء ويسمى تفاعل التعادل"
-    ],
-    "answer": 0,
+    ,
+     "تفاعل يحل فيه عنصر محل عنصر آخر في أحد مركباته"],
+    "answer": 3,
     "page": "ص ٥",
     "explain": "«تفاعلات الإحلال البسيط: تفاعلات يحل فيها عنصر محل آخر في أحد مركباته».",
     "ev": "text"
@@ -216,12 +216,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "معادلة تفاعل الماغنسيوم مع حمض الهيدروكلوريك المخفف تنتج:",
     "options": [
-     "كلوريد الماغنسيوم وغاز الهيدروجين",
      "أكسيد الماغنسيوم وماء عند حرق الماغنسيوم في الهواء",
+     "كلوريد الماغنسيوم وغاز الهيدروجين",
      "هيدروكسيد الصوديوم وغاز الهيدروجين عند تفاعل الصوديوم مع الماء",
      "أكسيد الحديد المغناطيسي عند احتراق الصوف الفولاذي في لهب بنزن"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٥",
     "explain": "Mg + 2HCl → MgCl2 + H2.",
     "ev": "text"
@@ -229,12 +229,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ترتيب العناصر الفلزية تنازليًا حسب درجة نشاطها الكيميائي يُعرف بـ:",
     "options": [
-     "متسلسلة النشاط الكيميائي",
      "الجدول الدوري للعناصر",
      "سلسلة التفاعلات الكيميائية",
+     "متسلسلة النشاط الكيميائي",
      "مقياس الرقم الهيدروجيني للحمضية والقلوية"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٦",
     "explain": "«ترتيب العناصر الفلزية ترتيبًا تنازليًا حسب درجة نشاطها الكيميائي» = متسلسلة النشاط الكيميائي.",
     "ev": "text"
@@ -242,20 +242,20 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "الفلزات التي تلي الهيدروجين في متسلسلة النشاط الكيميائي:",
     "options": [
-     "لا تتفاعل مع الأحماض المخففة ولا تحل محل الهيدروجين",
      "الفلزات التي تسبق الهيدروجين تحل محله في الأحماض المخففة",
      "معظم الفلزات تتحد مع الأكسجين عند تسخينها في الهواء الجوي",
      "يمكن مقارنة نشاطها بمعدل تصاعد الفقاعات مع الحمض المخفف"
-    ],
-    "answer": 0,
+    ,
+     "لا تتفاعل مع الأحماض المخففة ولا تحل محل الهيدروجين"],
+    "answer": 3,
     "page": "ص ٦",
     "explain": "«الفلزات التي تلي الهيدروجين في المتسلسلة لا تتفاعل مع الأحماض المخففة والماء».",
     "ev": "text"
    },
    {
     "q": "لماذا لا يتفاعل الألومنيوم فورًا مع حمض الهيدروكلوريك المخفف؟",
-    "options": ["لأن الفلزات التى تلى الهيدروجين لا تتفاعل مع الأحماض المخففة ولا مع الماء إطلاقًا", "لأن الماغنسيوم أقل فى نشاطه الكيميائى من الصوديوم فيحتاج ماءً ساخنًا ليبدأ تفاعله", "لأن الخارصين أكثر نشاطًا من النحاس فيحل محله فى محاليل أملاحه", "لأن طبقة من أكسيد الألومنيوم تغطى سطحه وتعمل كعازل يمنع وصول الحمض للمعدن"],
-    "answer": 3,
+    "options": [ "لأن طبقة من أكسيد الألومنيوم تغطى سطحه وتعمل كعازل يمنع وصول الحمض للمعدن","لأن الفلزات التى تلى الهيدروجين لا تتفاعل مع الأحماض المخففة ولا مع الماء إطلاقًا", "لأن الماغنسيوم أقل فى نشاطه الكيميائى من الصوديوم فيحتاج ماءً ساخنًا ليبدأ تفاعله", "لأن الخارصين أكثر نشاطًا من النحاس فيحل محله فى محاليل أملاحه"],
+    "answer": 0,
     "page": "ص ٧",
     "explain": "«لوجود طبقة من أكسيد الألومنيوم (Al2O3) تغطي سطحه، وتعمل كعازل يمنع وصول الحمض للمعدن».",
     "ev": "text"
@@ -263,12 +263,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ناتج تفاعل الصوديوم مع الماء:",
     "options": [
-     "هيدروكسيد الصوديوم وغاز الهيدروجين",
      "أكسيد الصوديوم والماء عند تسخين الصوديوم في الهواء",
+     "هيدروكسيد الصوديوم وغاز الهيدروجين",
      "كلوريد الصوديوم وغاز الهيدروجين عند تفاعل الصوديوم مع حمض الهيدروكلوريك",
      "كربونات الصوديوم وماء وثاني أكسيد الكربون"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٧",
     "explain": "2Na + 2H2O → 2NaOH + H2 + heat.",
     "ev": "text"
@@ -276,12 +276,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "من احتياطات الأمن والسلامة عند تفاعل الصوديوم مع الماء:",
     "options": [
-     "لا يستخدم الماء نهائيًا في إطفاء حرائق الصوديوم",
      "ارتداء نظارات واقية عند حرق الماغنسيوم لتجنب الضوء العالي الشدة والأشعة فوق البنفسجية",
      "تجنب إطالة النظر إلى وهج احتراق الماغنسيوم لأنه قد يؤذي شبكية العين",
+     "لا يستخدم الماء نهائيًا في إطفاء حرائق الصوديوم",
      "أن فلز الصوديوم يُحفظ عادة في الكيروسين بعيدًا عن الهواء والرطوبة"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٧",
     "explain": "«وأن الماء لا يستخدم نهائيًا في إطفاء حرائق الصوديوم، يجب تجهيز كمية من الرمل الجاف لاستخدامها في حالة الطوارئ».",
     "ev": "text"
@@ -289,12 +289,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "الفلزات التي تسبق الهيدروجين في متسلسلة النشاط:",
     "options": [
-     "تحل محل الهيدروجين في الأحماض المخففة",
      "لا تتفاعل مع الأحماض المخففة ولا مع الماء إطلاقًا",
      "معظم الفلزات تتحد مع الأكسجين عند تسخينها في الهواء الجوي",
      "يمكن مقارنة نشاطها بمعدل تصاعد الفقاعات مع الحمض المخفف"
-    ],
-    "answer": 0,
+    ,
+     "تحل محل الهيدروجين في الأحماض المخففة"],
+    "answer": 3,
     "page": "ص ٦",
     "explain": "«الفلزات التي تسبق الهيدروجين في المتسلسلة تحل محله في محلول الحمض».",
     "ev": "text"
@@ -323,12 +323,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "كم خطوة أساسية يعتمد عليها التفكير الحاسوبي؟",
     "options": [
-     "أربع خطوات",
      "ثلاث خطوات",
+     "أربع خطوات",
      "خمس خطوات",
      "ست خطوات"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٦",
     "format": "تعريف",
     "explain": "تحليل المشكلة، التعرف على الأنماط، التجريد، تصميم الخوارزمية."
@@ -336,12 +336,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما معنى (Decomposition) في التفكير الحاسوبي؟",
     "options": [
-     "تحليل المشكلة: تقسيم المشكلة الكبيرة إلى أجزاء صغيرة",
      "التجريد: التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية",
      "التعرف على الأنماط: ملاحظة التشابه بين المشكلات المتشابهة",
+     "تحليل المشكلة: تقسيم المشكلة الكبيرة إلى أجزاء صغيرة",
      "تصميم الخوارزمية: وضع خطوات محددة ومرتبة لحل المشكلة"
    ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٦",
     "format": "تعريف",
     "explain": "الكتاب يسميها تحليل المشكلة."
@@ -349,12 +349,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما معنى (Abstraction)؟",
     "options": [
-     "التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية",
      "تقسيم المشكلة الكبيرة إلى أجزاء صغيرة يسهل حلها واحدة بعد الأخرى",
      "ملاحظة التشابه بين المشكلات واستخدام الحل نفسه في المشكلات المشابهة",
      "وضع خطوات محددة ومرتبة لحل المشكلة"
-   ],
-    "answer": 0,
+   ,
+     "التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية"],
+    "answer": 3,
     "page": "ص ٦",
     "format": "تعريف",
     "explain": "التجريد: التركيز على المهم وترك التفاصيل."
@@ -375,12 +375,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما ترتيب خطوات حل المشكلة في الكتاب؟",
     "options": [
-     "فهم المشكلة، تحديد المدخلات والمخرجات، وضع خطوات الحل، تحويل الحل إلى كود، اختبار الحل",
      "فهم المشكلة، وتحديد المدخلات والمخرجات، وتحويل الحل إلى كود، واختبار الحل",
+     "فهم المشكلة، تحديد المدخلات والمخرجات، وضع خطوات الحل، تحويل الحل إلى كود، اختبار الحل",
      "تحديد المدخلات والمخرجات، وفهم المشكلة، ووضع خطوات الحل، واختبار الحل، وتحويل الحل إلى كود",
      "وضع خطوات الحل، وفهم المشكلة، وتحديد المدخلات والمخرجات، واختبار الحل، وتحويل الحل إلى كود"
    ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٦",
     "format": "تطبيق",
     "explain": "الخطوات الخمس كما وردت في الكتاب."
@@ -388,12 +388,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "عند تحديد المدخلات والمخرجات نستخدم أي خطوة من خطوات التفكير الحاسوبي؟",
     "options": [
-     "التجريد (Abstraction)",
      "تحليل المشكلة (Decomposition)",
      "تصميم الخوارزمية",
+     "التجريد (Abstraction)",
      "التعرف على الأنماط (Pattern Recognition)"
    ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٧",
     "format": "تطبيق",
     "explain": "الكتاب: عند تحديد المدخلات والمخرجات ← نستخدم التجريد."
@@ -401,12 +401,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "عند حل مشكلات متشابهة نستخدم:",
     "options": [
-     "التعرف على الأنماط",
      "التجريد الذي يترك التفاصيل غير الضرورية",
      "تصميم الخوارزمية",
      "تحليل المشكلة وتقسيمها إلى أجزاء"
-   ],
-    "answer": 0,
+   ,
+     "التعرف على الأنماط"],
+    "answer": 3,
     "page": "ص ٧",
     "format": "تطبيق",
     "explain": "الكتاب يربط كل خطوة بالخطوة المناسبة من التفكير الحاسوبي."
@@ -427,12 +427,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "في مثال جمع رقمين، ما المدخلات؟",
     "options": [
-     "رقمان يدخلهما المستخدم",
      "المتغير sum",
+     "رقمان يدخلهما المستخدم",
      "الأمر print الذي يطبع الناتج على الشاشة",
      "عملية الجمع التي تُنفَّذ على الرقمين المدخلين"
    ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٧",
     "format": "تطبيق",
     "explain": "المشكلة: حساب مجموع رقمين يدخلهما المستخدم، فهما المدخلات."
@@ -488,12 +488,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما تعريف الخوارزمية؟",
     "options": [
-     "مجموعة من الخطوات المرتبة ترتيبًا منطقيًا لحل مشكلة معينة",
      "خطوات مرتبة نتبعها في حياتنا اليومية",
      "رسم يوضح تسلسل التنفيذ من البداية إلى النهاية بالأسهم",
+     "مجموعة من الخطوات المرتبة ترتيبًا منطقيًا لحل مشكلة معينة",
      "بيانات وأمثلة يتعلم منها الكمبيوتر ويستنتج طريقة الحل"
    ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ١٩",
     "explain": "«الخوارزمية: هي مجموعة من الخطوات المرتبة ترتيبًا منطقيًا لحل مشكلة معينة».",
     "ev": "text"
@@ -501,12 +501,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "في خريطة التدفق، الشكل البيضاوي يُستخدم لـ:",
     "options": [
-     "البداية والنهاية",
      "العمليات",
      "الإدخال والإخراج",
      "اتخاذ القرار"
-    ],
-    "answer": 0,
+    ,
+     "البداية والنهاية"],
+    "answer": 3,
     "page": "ص ١٩",
     "explain": "«الشكل البيضاوي: للبداية والنهاية».",
     "ev": "text"
@@ -527,12 +527,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "في خريطة التدفق، متوازي الأضلاع يُستخدم لـ:",
     "options": [
-     "الإدخال والإخراج",
      "البداية والنهاية",
+     "الإدخال والإخراج",
      "العمليات",
      "القرار"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ١٩",
     "explain": "«المتوازي أضلاع: للإدخال والإخراج».",
     "ev": "text"
@@ -540,12 +540,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "في خريطة التدفق، المعين يُستخدم لـ:",
     "options": [
-     "اتخاذ القرار (الشرط)",
      "البداية والنهاية",
      "الإدخال والإخراج في الخريطة",
+     "اتخاذ القرار (الشرط)",
      "العمليات الحسابية في الخريطة"
    ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ١٩",
     "explain": "«المعين: لاتخاذ القرار (الشرط)».",
     "ev": "text"
@@ -553,12 +553,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "الخوارزميات التسلسلية (Sequential) هي التي:",
     "options": [
-     "تنفذ خطوة بعد خطوة بترتيب ثابت وتعتمد كل خطوة على ما قبلها",
      "تعتمد على شرط If وتنفذ البديل إذا لم يتحقق الشرط",
      "تكرر نفس العملية عدة مرات حتى يتحقق شرط التوقف",
      "تبحث عن عنصر داخل قائمة ثم تطبع نتيجة البحث"
-   ],
-    "answer": 0,
+   ,
+     "تنفذ خطوة بعد خطوة بترتيب ثابت وتعتمد كل خطوة على ما قبلها"],
+    "answer": 3,
     "page": "ص ٢٠",
     "explain": "«تنفذ خطوة بعد خطوة بترتيب ثابت، حيث تعتمد كل خطوة على التي قبلها».",
     "ev": "text"
@@ -579,12 +579,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "خوارزمية معرفة هل الرقم زوجي أم فردي تبدأ بـ:",
     "options": [
-     "أدخل الرقم، ثم إذا كان يقبل القسمة على ٢ فهو زوجي وإلا فهو فردي",
      "أدخل الرقم، ثم إذا كان أكبر من صفر اطبع موجب، وإلا اطبع سالب",
+     "أدخل الرقم، ثم إذا كان يقبل القسمة على ٢ فهو زوجي وإلا فهو فردي",
      "أدخل ثلاثة أرقام، ثم اجمعها واقسم الناتج على ثلاثة",
      "أدخل الاسم، ثم اطبع الاسم مسبوقًا بكلمة Hello على الشاشة"
    ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ١٩",
     "explain": "مثال الكتاب: «1. أدخل الرقم 2. إذا كان يقبل القسمة على 2 ← زوجي 3. غير ذلك ← فردي».",
     "ev": "text"
@@ -592,12 +592,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "لغة البرمجة التي يُكتب بها في هذا الدرس خوارزميات بسيطة هي:",
     "options": [
-     "Python",
      "Java",
      "C++",
+     "Python",
      "Visual Basic"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ١٩",
     "explain": "من أهداف الدرس: «يكتب خوارزميات بسيطة بلغة Python».",
     "ev": "text"
@@ -605,12 +605,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "مثال الكتاب على الخوارزمية التسلسلية هو:",
     "options": [
-     "إدخال الاسم ثم طباعته مسبوقًا بكلمة Hello",
      "معرفة هل الرقم موجب أم سالب باستخدام شرط If",
      "طباعة كلمة Hello خمس مرات باستخدام عداد i",
      "إدخال قائمة من الأرقام ثم ترتيبها من الأصغر إلى الأكبر"
-   ],
-    "answer": 0,
+   ,
+     "إدخال الاسم ثم طباعته مسبوقًا بكلمة Hello"],
+    "answer": 3,
     "page": "ص ٢٠",
     "explain": "«مثال: ادخل الاسم ثم اطبع الاسم مسبوق بكلمة Hello».",
     "ev": "text"
@@ -639,12 +639,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "أي التالية معادلة أسية؟",
     "options": [
-     "2^x = 8",
      "x² = 9",
+     "2^x = 8",
      "x − 7 = 3²",
      "x + 5 = 9"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٧",
     "format": "تطبيق",
     "explain": "المتغير في الأس في 2^x = 8."
@@ -652,12 +652,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما الخاصية المستخدمة في حل المعادلة الأسية من الصورة a^x = b؟",
     "options": [
-     "خاصية تساوي القوى: إذا كان a^x = a^y فإن x = y حيث a > 0 و a ≠ 1",
      "الضرب التبادلي",
      "قانون الجذور",
+     "خاصية تساوي القوى: إذا كان a^x = a^y فإن x = y حيث a > 0 و a ≠ 1",
      "التحليل بإخراج عامل مشترك"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٧",
     "format": "تعريف",
     "explain": "خاصية تساوي القوى هي أساس الحل."
@@ -665,12 +665,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "حل المعادلة 3^(x+1) = 81 هو:",
     "options": [
-     "x = 3",
      "x = 4",
      "x = 2",
      "x = −5"
-    ],
-    "answer": 0,
+    ,
+     "x = 3"],
+    "answer": 3,
     "page": "ص ٨",
     "format": "تطبيق",
     "explain": "81 = 3^4، إذن x + 1 = 4 ومنها x = 3."
@@ -691,12 +691,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "حل المعادلة (2/3)^(x+2) = 27/8 هو:",
     "options": [
-     "x = −5",
      "x = 5",
+     "x = −5",
      "x = 3",
      "x = −3"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٨",
     "format": "تطبيق",
     "explain": "27/8 = (3/2)^3 = (2/3)^(−3)، إذن x + 2 = −3 ومنها x = −5."
@@ -704,12 +704,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "حل المعادلة 9^(x+2) = 3^x هو:",
     "options": [
-     "x = −4",
      "x = 4",
      "x = 2",
+     "x = −4",
      "x = −2"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٨",
     "format": "تطبيق",
     "explain": "9 = 3²، إذن 3^(2x+4) = 3^x، ومنها 2x + 4 = x أي x = −4."
@@ -717,12 +717,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "حل المعادلة (125)^(x+1) = (625)^(x−1) هو:",
     "options": [
-     "x = 7",
      "x = −4",
      "x = −7",
      "x = −1"
-    ],
-    "answer": 0,
+    ,
+     "x = 7"],
+    "answer": 3,
     "page": "ص ٨",
     "format": "تطبيق",
     "explain": "125 = 5³ و625 = 5⁴، إذن 3x + 3 = 4x − 4 ومنها x = 7."
@@ -743,12 +743,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "لحل 4^(x) = 8 نكتب الأساسين بصورة أساس واحد، فيكون الحل:",
     "options": [
-     "x = 3/2",
      "x = 2",
+     "x = 3/2",
      "x = 3",
      "x = 1/2"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٧–٨",
     "format": "تطبيق",
     "explain": "4 = 2² و8 = 2³، إذن 2x = 3 ومنها x = 3/2."
@@ -782,12 +782,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما قيمة (3^8)^0 ؟",
     "options": [
-     "1",
      "0",
      "3^8",
+     "1",
      "24"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٥",
     "explain": "أي عدد غير الصفر مرفوعًا لأس صفر يساوي 1.",
     "ev": "text"
@@ -795,12 +795,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما ناتج (a^4)^7 ؟",
     "options": [
-     "a^28",
      "a^11",
      "a^3",
      "a^47"
-    ],
-    "answer": 0,
+    ,
+     "a^28"],
+    "answer": 3,
     "page": "ص ٥",
     "explain": "قانون قوة القوة: (a^m)^n = a^(m×n)، فـ 4×7 = 28.",
     "ev": "text"
@@ -821,12 +821,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "إذا كان 2^x = 5 فما قيمة 8^x ؟",
     "options": [
-     "125",
      "32",
+     "125",
      "27",
      "7^−10"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٥",
     "explain": "8^x = (2^3)^x = (2^x)^3 = 5^3 = 125.",
     "ev": "text"
@@ -834,12 +834,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما ناتج (x^3)^5 ÷ (x^8)^2 ؟",
     "options": [
-     "1/x",
      "x",
      "x^(−2)",
+     "1/x",
      "x^31"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٥",
     "explain": "(x^3)^5 = x^15، و(x^8)^2 = x^16، والطرح يعطي x^(−1) = 1/x.",
     "ev": "text"
@@ -847,12 +847,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "ما ناتج (a^(−3) b)^2 ؟",
     "options": [
-     "a^(−6) b^2",
      "a^3 b^3",
      "a^(−5) b^3",
      "9a^4 / 4b^2"
-    ],
-    "answer": 0,
+    ,
+     "a^(−6) b^2"],
+    "answer": 3,
     "page": "ص ٥",
     "explain": "نضرب الأسس في 2: a^(−6) b^2.",
     "ev": "text"
@@ -873,12 +873,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "المعادلة الأسية هي معادلة:",
     "options": [
-     "تحتوي على متغير في الأس",
      "درجتها 2 دائمًا",
+     "تحتوي على متغير في الأس",
      "تحتوي على جذر تربيعي",
      "تحتوي على كسر عادي"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٧",
     "explain": "«المعادلة الأسية هي معادلة تحتوي على متغير في الأس».",
     "ev": "text"
@@ -886,12 +886,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "أي التالية ليست معادلة أسية؟",
     "options": [
-     "x^2 = 9",
      "2^x = 8",
      "3^(x−4) = 1/9",
+     "x^2 = 9",
      "5^x = 125"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٧",
     "explain": "الكتاب يمثل للمعادلات غير الأسية بـ x^2 = 9 و x − 7 = 3^2، لأن المتغير ليس في الأس.",
     "ev": "text"
@@ -899,12 +899,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "إذا كان 5^x = 125 فما قيمة x ؟",
     "options": [
-     "3",
      "125",
      "5^8",
      "7^−10"
-    ],
-    "answer": 0,
+    ,
+     "3"],
+    "answer": 3,
     "page": "ص ٧",
     "explain": "125 = 5^3، وبتساوي القوى x = 3.",
     "ev": "text"
@@ -925,12 +925,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "بكتيريا تتكاثر بالانشطار كل ساعتين، فبعد كم ساعة يصل عدد الخلايا إلى 1024 خلية بدءًا من خلية واحدة؟",
     "options": [
-     "20 ساعة",
      "10 ساعات",
+     "20 ساعة",
      "24 ساعة",
      "12 ساعة"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٧",
     "explain": "1024 = 2^10، أي عشرة انشطارات، وكل انشطار كل ساعتين ⇒ 20 ساعة.",
     "ev": "text"
@@ -938,12 +938,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "يمكن كتابة 125 في صورة أس للأساس 5 باستخدام التحليل:",
     "options": [
-     "125 = 5^3",
      "125 = 5^2",
      "125 = 5^4",
+     "125 = 5^3",
      "125 = 25^3"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٧",
     "explain": "من هامش الدرس: تحليل 125 = 5×5×5 = 5^3.",
     "ev": "text"
@@ -959,12 +959,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "Why had Mary never learned to be kind or caring?",
     "options": [
-     "Because no one loved her or taught her how",
      "Because she was born cruel",
      "Because her parents gave her too many toys",
      "Because she preferred the servants to her parents"
-    ],
-    "answer": 0,
+    ,
+     "Because no one loved her or taught her how"],
+    "answer": 3,
     "page": "ص ١٠",
     "explain": "النص: أمها كانت تهتم بالحفلات والملابس وأبوها كان منشغلًا بأوراقه، ولم يحتضنها أحد. «In truth, Mary had no one to show her how to be kind»."
    },
@@ -983,36 +983,36 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "Who met Mary at the port in England?",
     "options": [
-     "Mrs. Medlock",
      "Martha",
+     "Mrs. Medlock",
      "Dickon",
      "Mr. Craven"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ١٢",
     "explain": "«At the port, a woman named Mrs. Medlock met her with a stiff nod»."
    },
    {
     "q": "What is the name of the house where Mary's uncle lives?",
     "options": [
-     "Misselthwaite Manor",
      "Thrushcross Grange",
      "Wuthering Heights",
+     "Misselthwaite Manor",
      "Manderley House"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ١٢",
     "explain": "النص يسمي البيت «Misselthwaite Manor»، وهو بيت عمها Mr. Archibald Craven."
    },
    {
     "q": "What impression does Mr. Craven give, based on what others say about him?",
     "options": [
-     "Lonely and distant",
      "Kind and caring",
      "Violent and mean",
      "Cheerful and welcoming"
-    ],
-    "answer": 0,
+    ,
+     "Lonely and distant"],
+    "answer": 3,
     "page": "ص ١٣",
     "explain": "Mrs. Medlock: «he's not much for company… Keeps to himself» بعد موت زوجته."
    },
@@ -1031,36 +1031,36 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "What did Martha tell Mary about the locked garden?",
     "options": [
-     "Mr. Craven locked it and buried the key when his wife died, ten years ago",
      "It was full of flowers that bloom all year",
+     "Mr. Craven locked it and buried the key when his wife died, ten years ago",
      "It belonged to a neighbour",
      "It had been sold to another family"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ١٤",
     "explain": "«when she died, Mr. Craven locked the door and buried the key… It's been ten years»."
    },
    {
     "q": "What led Mary to find the key?",
     "options": [
-     "A robin that flew to the ivy-covered wall",
      "A map she found in the library",
      "Martha told her exactly where it was",
+     "A robin that flew to the ivy-covered wall",
      "She dug randomly in the soil"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ١٥",
     "explain": "العصفور (robin) قادها إلى الجدار المغطى باللبلاب حيث وجدت المفتاح تحت الأوراق."
    },
    {
     "q": "Why is Mary's smile at the end of Chapter 1 important?",
     "options": [
-     "She experienced joy and curiosity for the first time",
      "She found a new friend",
      "She remembered her mother",
      "She was planning a prank"
-    ],
-    "answer": 0,
+    ,
+     "She experienced joy and curiosity for the first time"],
+    "answer": 3,
     "page": "ص ١٥",
     "explain": "«something long asleep—had begun to wake. And for the first time in her life, Mary Lennox smiled»."
    },
@@ -1079,36 +1079,36 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "What did Mary feel when she first entered the secret garden?",
     "options": [
-     "Hope",
      "Fear of the dark",
+     "Hope",
      "Anger at Martha",
      "Boredom"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٢١",
     "explain": "«And for the first time, Mary felt something she had never felt before. Hope»."
    },
    {
     "q": "How does Mary feel about working in the garden?",
     "options": [
-     "She enjoys it and feels strong and alive",
      "She finds it boring",
      "She grows angry with the robin",
+     "She enjoys it and feels strong and alive",
      "She gets tired and gives up"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٢٣",
     "explain": "«her arms ached… But she didn't mind. In fact, she loved it… felt more alive than she ever had»."
    },
    {
     "q": "Who is Dickon?",
     "options": [
-     "Martha's twelve-year-old brother who knows plants and animals",
      "Mr. Craven's gardener",
      "Mary's cousin",
      "The driver of the carriage"
-    ],
-    "answer": 0,
+    ,
+     "Martha's twelve-year-old brother who knows plants and animals"],
+    "answer": 3,
     "page": "ص ٢١",
     "explain": "Martha: «He's me brother… Twelve. But everyone says he's got a gift» مع النباتات والحيوانات."
    },
@@ -1127,36 +1127,36 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "The word «moorland» (p. 13) means:",
     "options": [
-     "Wild open land covered with heather, wind and mist",
      "A crowded city street",
+     "Wild open land covered with heather, wind and mist",
      "A garden inside a house",
      "A sandy beach by the sea"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ١٣",
     "explain": "النص يفسرها بنفسه: «moorland—wild open spaces covered in heather, wind, and mist»."
    },
    {
     "q": "The word «sour-faced» (p. 10) describes someone who looks:",
     "options": [
-     "Unhappy and bad-tempered",
      "Kind and gentle",
      "Sleepy and calm",
+     "Unhappy and bad-tempered",
      "Pale and ill only"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ١٠",
     "explain": "«a thin, sour-faced girl with a sharp tongue and a quicker temper» — أي عبوسة حادة الطبع."
    },
    {
     "q": "The quotation «She had never been taught to be anything else» (p. 17) suggests that:",
     "options": [
-     "Children learn how to behave from the way they are raised",
      "Children can never change",
      "Mary was naturally cruel",
      "Kindness is not important in the story"
-    ],
-    "answer": 0,
+    ,
+     "Children learn how to behave from the way they are raised"],
+    "answer": 3,
     "page": "ص ١٧",
     "explain": "الاقتباس المعروض للمناقشة في نهاية الفصل، ومعناه أن سلوك الأطفال نتاج تربيتهم — وهو ما يمهّد لتغيّر ماري."
    },
@@ -1176,12 +1176,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "What did Mary carry with her to the garden?",
     "options": [
-     "Her bundle of seeds and trowel, and the key",
      "A basket of food",
+     "Her bundle of seeds and trowel, and the key",
      "A lantern and a map",
      "A spade and a bucket"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٢٦",
     "explain": "«She carried her bundle of seeds and trowel, and she always checked that the key was safe in her pocket».",
     "ev": "text"
@@ -1189,12 +1189,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "Why did Mary want to meet Dickon?",
     "options": [
-     "She needed someone who understood how to tend plants",
      "She wanted him to fix the door",
      "She was lonely and wanted a friend of her own age",
+     "She needed someone who understood how to tend plants",
      "Martha told her to give him a message"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٢٦",
     "explain": "«She needed someone who understood the language of growing things. She needed Dickon».",
     "ev": "text"
@@ -1202,12 +1202,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "How old is Dickon?",
     "options": [
-     "Twelve",
      "Ten",
      "Fourteen",
      "Sixteen"
-    ],
-    "answer": 0,
+    ,
+     "Twelve"],
+    "answer": 3,
     "page": "ص ٢٧",
     "explain": "«Dickon Sowerby was twelve, with a broad, weather-worn face and kind brown eyes».",
     "ev": "text"
@@ -1228,12 +1228,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "What did Dickon say when Mary asked if the fox was his?",
     "options": [
-     "That the fox was his own self, but they were friendly",
      "That he had bought the fox",
+     "That the fox was his own self, but they were friendly",
      "That the fox belonged to Martha",
      "That the fox was lost"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٢٧",
     "explain": "«Nay, he's not mine. He's his own self. But we're friendly, he and I».",
     "ev": "text"
@@ -1241,12 +1241,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "How does Dickon treat animals?",
     "options": [
-     "He never scares them and talks to them like friends",
      "He keeps them in cages",
      "He trains them with food only",
+     "He never scares them and talks to them like friends",
      "He ignores them"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٢٨",
     "explain": "«I never scare 'em. I talk to 'em like friends. Most creatures understand if you speak gentle-like».",
     "ev": "text"
@@ -1254,12 +1254,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "What secret did Mary tell Dickon?",
     "options": [
-     "The secret garden",
      "The key to the house",
      "Her life in India",
      "Mr. Craven's letters"
-    ],
-    "answer": 0,
+    ,
+     "The secret garden"],
+    "answer": 3,
     "page": "ص ٢٨",
     "explain": "«I found a garden… A secret one. No one knows it's there. I've been working in it».",
     "ev": "text"
@@ -1280,12 +1280,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "Which plants did Dickon name in the garden?",
     "options": [
-     "Crocus, narcissus and heliotrope",
      "Roses, lilies and tulips",
+     "Crocus, narcissus and heliotrope",
      "Palms, ferns and cactus",
      "Wheat, barley and oats"
     ],
-    "answer": 0,
+    "answer": 1,
     "page": "ص ٢٩",
     "explain": "«Dickon pointed out plants by name: crocus, narcissus, heliotrope».",
     "ev": "text"
@@ -1293,12 +1293,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "When did Dickon say they would have blooms?",
     "options": [
-     "By May, if the sun stayed kind",
      "By next winter",
      "In two weeks",
+     "By May, if the sun stayed kind",
      "After a year"
     ],
-    "answer": 0,
+    "answer": 2,
     "page": "ص ٢٩",
     "explain": "«We'll have blooms by May if the sun stays kind».",
     "ev": "text"
@@ -1306,12 +1306,12 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    {
     "q": "What made Mary happiest while working with Dickon?",
     "options": [
-     "The work itself and the company of someone who understood it",
      "The money she would earn",
      "The praise from Mrs. Medlock",
      "The idea of leaving the manor"
-    ],
-    "answer": 0,
+    ,
+     "The work itself and the company of someone who understood it"],
+    "answer": 3,
     "page": "ص ٢٩",
     "explain": "«She didn't know what felt better—the work itself, or the company of someone who understood it so completely».",
     "ev": "text"
