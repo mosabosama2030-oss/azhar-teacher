@@ -40,7 +40,6 @@
       "pressure.js",
       "report.js",
       "search.js",
-      "data-bank-hanafi.js",
       "data-*.js",
       "assets/**"
     ],
