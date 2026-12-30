@@ -154,7 +154,12 @@
     document.body.appendChild(el);
 
     var hold = reduce ? 1200 : 4250, fade = reduce ? 0 : 520;
-    setTimeout(function () { playGreeting(); }, 260);
+    setTimeout(function () {
+      var h = new Date().getHours();
+      var gid = (h >= 5 && h < 11) ? "g1" : (h >= 11 && h < 16) ? "g2" : (h >= 16 && h < 21) ? "g3" : "g4";
+      var nm = document.querySelector(".azh-splash-name");
+      if (!sayWith(gid, nm, "azh-mo-title", { force: true })) playGreeting();
+    }, 260);
     function out() {
       if (el.dataset.out) return;
       el.dataset.out = "1";
@@ -363,6 +368,34 @@
   }
 
   /* لو مفيش صف «المظهر» جاهز من طبقة التطبيق، نزرع الكارت هنا */
+  function mountVoiceControls(view) {
+    if ((location.hash || "").slice(1) !== "settings") return;
+    if (view.querySelector(".azh-voice-ctl")) return;
+    var speeds = [0.75, 1, 1.25, 1.5];
+    var cur = voiceSpeed();
+    var wrap = document.createElement("div");
+    wrap.className = "azh-voice-ctl card";
+    var btns = speeds.map(function (v) {
+      return '<button type="button" class="azh-spd' + (v === cur ? " is-on" : "") + '" data-spd="' + v + '">' +
+        (v === 1 ? "١×" : (v === 0.75 ? "٠٫٧٥×" : v === 1.25 ? "١٫٢٥×" : "١٫٥×")) + '</button>';
+    }).join("");
+    wrap.innerHTML = '<strong>سرعة الصوت</strong>' +
+      '<div class="hint" style="margin:4px 0 10px">سرعة تعليقات معلمة الأزهر. النبرة تفضل زي ما هي.</div>' +
+      '<div class="azh-spds">' + btns + '</div>';
+    var host = view.querySelector(".azh-theme-card");
+    if (host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
+    else view.insertBefore(wrap, view.firstChild);
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-spd]") : null;
+      if (!b) return;
+      var v = parseFloat(b.getAttribute("data-spd")) || 1;
+      try { localStorage.setItem("azhar-voice-speed", String(v)); } catch (err) {}
+      [].forEach.call(wrap.querySelectorAll(".azh-spd"), function (x) { x.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      voiceSay("c1");
+    });
+  }
+
   function mountPicker(view) {
     if ((location.hash || "").slice(1) !== "settings") return;
     if (view.querySelector(".azh-theme-card,[data-azh-theme-card],.azh-picker,[data-theme-picker]")) return;
@@ -590,6 +623,173 @@
     if (btn) btn.onclick = function () { gotoSubject(btn.getAttribute("data-adv-go")); };
   }
 
+  /* ===== التعليقات الصوتية: صوت واحد، بلا تداخل، ويحترم كتم الصوت ===== */
+  /* كل ملف صوتى اسمه assets/voice/<id>.mp3 — القائمة بتتملى لما التسجيلات تبقى جاهزة */
+  var VOICE_FILES = {
+    g1: "g1.mp3", g2: "g2.mp3", g3: "g3.mp3", g4: "g4.mp3",
+    c1: "c1.mp3", c2: "c2.mp3", c3: "c3.mp3",
+    w1: "w1.mp3", w2: "w2.mp3",
+    f1: "f1.mp3", s1: "s1.mp3", e1: "e1.mp3", e2: "e2.mp3",
+    "a-arabic2": "a1.mp3", "a-arabic1": "a2.mp3", "a-osoul2": "a3.mp3", "a-osoul1": "a4.mp3",
+    "a-fiqh": "a5.mp3", "a-science": "a6.mp3", "a-social": "a7.mp3", "a-math": "a8.mp3",
+    "a-english": "a9.mp3", "a-culture": "a10.mp3", "a-quran": "a11.mp3", "a-computer": "a12.mp3",
+    "a-art": "a13.mp3", "a-advanced": "a14.mp3",
+    "sfx-applause-long": "applause-long.mp3", "sfx-applause-short": "applause-short.mp3"
+  };
+  var voiceAudio = null, voiceBusy = false, voiceQueue = null, voiceLast = "";
+  var VOICE_BOOT_AT = Date.now();
+
+  function voiceSettings() {
+    var d = readProgress() || {};
+    var st = d.settings || {};
+    var muted = st.sound === false || st.mute === true || st.muted === true || st.voice === false;
+    var vol = typeof st.volume === "number" ? st.volume : 1;
+    return { muted: !!muted, volume: Math.max(0, Math.min(1, vol)) };
+  }
+
+  function voiceDay() {
+    var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem("azhar-voice-day") || "{}"); } catch (e) {}
+    if (store.k !== k) store = { k: k, fired: {} };
+    return store;
+  }
+  function voiceFiredOnce(id) {
+    var st = voiceDay();
+    if (st.fired[id]) return true;
+    st.fired[id] = 1;
+    try { localStorage.setItem("azhar-voice-day", JSON.stringify(st)); } catch (e) {}
+    return false;
+  }
+
+  function voiceSpeed() {
+    var v = 1;
+    try { v = parseFloat(localStorage.getItem("azhar-voice-speed") || "1") || 1; } catch (e) {}
+    return (v >= 0.5 && v <= 2) ? v : 1;
+  }
+  function voiceSrc(id) {
+    var packed = window.AZHAR_VOICE_DATA;
+    if (packed && packed[id]) return packed[id];      /* النسخة المدمجة: data URI */
+    return "assets/voice/" + VOICE_FILES[id];
+  }
+
+  function voiceSay(id, opts) {
+    if (!id || !VOICE_FILES[id]) return false;
+    var cfg = voiceSettings();
+    if (cfg.muted) return false;
+    var file = voiceSrc(id);
+    var booting = (Date.now() - VOICE_BOOT_AT) < 5000 && !(opts && opts.force);
+    if (voiceBusy || booting) {
+      if (opts && opts.queue) { voiceQueue = { id: id, opts: opts }; return "queued"; }
+      return false;                                  /* لا تداخل: السطر الجديد يستنى أو يتلغى */
+    }
+    voiceBusy = true;
+    voiceLast = id;
+    try {
+      if (!voiceAudio) voiceAudio = new Audio();
+      voiceAudio.src = file;
+      voiceAudio.volume = cfg.volume;
+      try { voiceAudio.preservesPitch = true; voiceAudio.mozPreservesPitch = true; voiceAudio.webkitPreservesPitch = true; } catch (e) {}
+      try { voiceAudio.playbackRate = voiceSpeed(); } catch (e) {}
+      var after = (opts && opts.after) || null;
+      voiceAudio.onended = voiceAudio.onerror = function () {
+        voiceBusy = false;
+        if (after) { try { after(); } catch (e) {} }
+        if (voiceQueue) { var q = voiceQueue; voiceQueue = null; voiceSay(q.id, q.opts); }
+      };
+      var pr = voiceAudio.play();
+      if (pr && pr.catch) pr.catch(function () { voiceBusy = false; });
+    } catch (e) { voiceBusy = false; return false; }
+    return true;
+  }
+
+  /* تصفيق: يبدأ بعد ما الكلام يخلص بشوية، وبنفس الكتم والصوت */
+  function applause(kind) {
+    var cfg = voiceSettings();
+    if (cfg.muted) return false;
+    var id = kind === "short" ? "sfx-applause-short" : "sfx-applause-long";
+    if (!VOICE_FILES[id]) return false;
+    setTimeout(function () {
+      try {
+        var a = new Audio(voiceSrc(id));
+        a.volume = Math.min(1, cfg.volume) * 0.75;
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } catch (e) {}
+    }, 300);
+    return true;
+  }
+  window.AZHAR_APPLAUSE = applause;
+
+  window.AZHAR_VOICE = {
+    say: voiceSay,
+    stop: function () { try { if (voiceAudio) { voiceAudio.pause(); voiceAudio.currentTime = 0; } } catch (e) {} voiceBusy = false; voiceQueue = null; },
+    has: function (id) { return !!VOICE_FILES[id]; },
+    files: function () { return VOICE_FILES; },
+    register: function (map) { for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) VOICE_FILES[k] = map[k]; }
+  };
+
+  /* ===== الحركة مع الصوت: نفس اللحظة، ولو الحركة ممنوعة الصوت بيكمل ===== */
+  function reduceMotion() {
+    try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+  function mo(el, cls, ms) {
+    if (!el || reduceMotion()) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(function () { if (el) el.classList.remove(cls); }, ms || 900);
+  }
+  function sayWith(id, el, cls, opts) {
+    var played = voiceSay(id, opts);
+    if (played && el && cls) mo(el, cls, 950);
+    return played;
+  }
+
+  function voicePass(view) {
+    var route = (location.hash || "").slice(1);
+    var txt = view.textContent || "";
+
+    /* إجابة صحيحة / غلط — مرة واحدة لكل سؤال */
+    var card = view.querySelector(".card");
+    if (/إجابة صحيحة/.test(txt)) sayWith("c" + (1 + Math.floor(Math.random() * 3)), card, "azh-mo-ok");
+    else if (/الإجابة الصحيحة:/.test(txt)) sayWith("w" + (1 + Math.floor(Math.random() * 2)), card, "azh-mo-soft");
+
+    /* نهاية الجلسة */
+    if (/النتيجة:\s*\d/.test(txt)) {
+      if (!voiceFiredOnce("result-" + (view.querySelector(".card h2") || {}).textContent)) {
+        sayWith("s1", view.querySelector(".card"), "azh-mo-rise", { queue: true, after: function () { applause("long"); } });
+      }
+    } else if (/أحسن نتيجة ليكي|أفضل نتيجة/.test(txt) && /\b(8|9|10)\s*\//.test(txt)) {
+      if (!voiceFiredOnce("highscore")) { applause("short"); }
+    }
+
+    /* أول مرة */
+    if (route === "home" && /لسه ما بدأتش|0\s*أسئلة|0\s*%/.test(txt) && !voiceFiredOnce("f1")) {
+      var r = voiceSay("f1", { queue: true });
+      if (r !== "queued" && !r) voiceSay("f1", { queue: true });
+    }
+
+    /* العدّاد لما يقرب */
+    if (route === "home") {
+      try {
+        var ex = new Date((window.CONFIG && CONFIG.firstExam) || "");
+        if (!isNaN(ex)) {
+          var d = Math.ceil((ex - new Date()) / 86400000);
+          var badge = document.querySelector("#side-countdown, .chip");
+          if (d === 7 && !voiceFiredOnce("e1")) sayWith("e1", badge, "azh-mo-badge");
+          if (d === 2 && !voiceFiredOnce("e2")) sayWith("e2", badge, "azh-mo-badge");
+        }
+      } catch (e) {}
+    }
+
+    /* نصيحة المستشارة، مرة واحدة فى اليوم */
+    if (route === "assistant" && !voiceFiredOnce("advice")) {
+      var f = pickFocus();
+      if (f) sayWith("a-" + f.id, view.querySelector(".azh-advice"), "azh-mo-rise");
+    }
+  }
+
   function personalPass(view) {
     setTitle();
     var route = (location.hash || "").slice(1);
@@ -636,8 +836,10 @@
     runCountUps(view);
     mountTiles();
     personalPass(view);
+    voicePass(view);
     mountAdvice(view);
     mountPicker(view);
+    mountVoiceControls(view);
     mountCmdbar(view);
     mountSettingsApp(view);
     bindCtx();
