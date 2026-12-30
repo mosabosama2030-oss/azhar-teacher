@@ -1,0 +1,271 @@
+/* =============================================================================
+   معلمة الأزهر — طبقة الرسوم (أشكال وجرافيك بذوق بناتي، متسقة مع الـ11 ثيم)
+   ملف مستقل تمامًا: لا يقرأ ولا يغيّر منطق التطبيق ولا بياناته.
+   بيقرأ متغيرات الثيم الموجودة (--accent, --accent-rgb, --warm, --warm-rgb,
+   --surface, --ink, --line) ويزوّد عليها ألوان الرسم، فكل ثيم يطلع بشكله.
+   كل الرسم SVG مدمج أو CSS — مفيش روابط خارجية، فالتطبيق أوفلاين زي ما هو.
+   ============================================================================= */
+
+/* ---------- 1) ألوان الرسم: مشتقة من الثيم + لمسة وردية ---------- */
+html:root, html[data-theme="classic"]{
+  --art-a:#f0c3d2; --art-b:#e8a33d; --art-c:#9fd6bf; --art-soft:rgba(200,165,60,.13);
+}
+html[data-theme="rose"]{
+  --art-a:#ffc2d8; --art-b:#ffd9a0; --art-c:#cdebd8; --art-soft:rgba(194,24,91,.10);
+}
+html[data-theme="blush"]{
+  --art-a:#ffc9bd; --art-b:#ffdca6; --art-c:#c9e8d6; --art-soft:rgba(207,58,38,.09);
+}
+html[data-theme="lavender"]{
+  --art-a:#d8c6ff; --art-b:#ffd3b0; --art-c:#bfe6d6; --art-soft:rgba(124,77,255,.10);
+}
+html[data-theme="mint"]{
+  --art-a:#b6f0e2; --art-b:#ffd9a8; --art-c:#f7c3d6; --art-soft:rgba(0,142,124,.10);
+}
+html[data-theme="peach"]{
+  --art-a:#ffd0b8; --art-b:#f9b7ae; --art-c:#cfe8cf; --art-soft:rgba(194,85,9,.09);
+}
+html[data-theme="sky"]{
+  --art-a:#bfe3ff; --art-b:#ffd9a8; --art-c:#f5c9dc; --art-soft:rgba(3,105,161,.09);
+}
+html[data-theme="night"]{
+  --art-a:#f3b6cd; --art-b:#f0b45a; --art-c:#9fd6bf; --art-soft:rgba(127,178,255,.13);
+}
+html[data-theme="contrast"]{
+  --art-a:#fff; --art-b:#fff; --art-c:#fff; --art-soft:rgba(0,0,0,.06);
+}
+html[data-theme="win10"], html[data-theme="win7"]{
+  --art-a:#cfe0f5; --art-b:#e6d9c4; --art-c:#cfe8dd; --art-soft:rgba(0,120,215,.07);
+}
+
+/* ألوان الخطوط والتعبئة داخل الرسم نفسه */
+.azart{--art-line:rgba(var(--accent-rgb),.55);--art-line-soft:rgba(var(--accent-rgb),.30);
+  --art-fill:rgba(var(--accent-rgb),.10);--art-fill-2:rgba(var(--warm-rgb),.20);--art-hi:#fff}
+html[data-theme="night"] .azart{--art-line:rgba(255,255,255,.62);--art-line-soft:rgba(255,255,255,.32);
+  --art-fill:rgba(255,255,255,.09);--art-fill-2:rgba(240,180,90,.22);--art-hi:#f7f4ec}
+html[data-theme="contrast"] .azart{--art-line:#000;--art-line-soft:#000;--art-fill:#fff;--art-fill-2:#fff;--art-hi:#fff}
+.azart svg{display:block;width:100%;height:auto;overflow:visible}
+.azart .ln{fill:none;stroke:var(--art-line);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.azart .ln-s{fill:none;stroke:var(--art-line-soft);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.azart .fl{fill:var(--art-fill)}
+.azart .fl-a{fill:var(--art-a)}
+.azart .fl-b{fill:var(--art-b)}
+.azart .fl-c{fill:var(--art-c)}
+.azart .hl{fill:var(--art-hi)}
+
+/* ---------- 2) خلفية ناعمة للشاشة (بقع لون + ورد متناثر) ---------- */
+.view{
+  background-image:
+    radial-gradient(38rem 22rem at 100% -6%, var(--art-soft), transparent 68%),
+    radial-gradient(26rem 18rem at 4% 104%, rgba(var(--warm-rgb),.10), transparent 70%);
+  background-repeat:no-repeat;
+  background-attachment:local;
+}
+html[data-theme="win10"] .view, html[data-theme="win7"] .view, html[data-theme="contrast"] .view{background-image:none}
+
+/* ---------- 3) شريط الترحيب في الرئيسية ---------- */
+.azart-banner{
+  position:relative;display:flex;align-items:center;gap:18px;overflow:hidden;
+  border-radius:24px;padding:16px 22px;margin:0 0 16px;
+  background:
+    linear-gradient(120deg, rgba(var(--accent-rgb),.10), rgba(var(--warm-rgb),.13) 62%, rgba(var(--accent-rgb),.06));
+  border:1px solid var(--line);
+}
+.azart-banner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(255,255,255,.55), transparent 26%),
+    radial-gradient(circle at 12% 92%, rgba(var(--warm-rgb),.20), transparent 32%);
+}
+.azart-banner-art{flex:0 0 208px;width:208px;max-width:34%;filter:drop-shadow(0 8px 14px rgba(var(--accent-rgb),.14))}
+.azart-banner-body{position:relative;z-index:1;min-width:0;flex:1 1 auto}
+.azart-banner-vine{
+  position:absolute;top:50%;inset-inline-start:32%;width:30%;height:56px;transform:translateY(-50%);
+  background-color:rgba(var(--accent-rgb),.42);opacity:.5;pointer-events:none;
+  -webkit-mask:var(--illus-band) no-repeat center/contain;
+  mask:var(--illus-band) no-repeat center/contain;
+}
+.azart-banner-hi{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.azart-banner-name{
+  font-family:var(--font-display);font-size:26px;line-height:1.4;margin:2px 0 4px;color:var(--muted);
+}
+.azart-banner-name em{font-style:normal;color:var(--accent);font-size:1.12em}
+.azart-banner-line{font-size:12.5px;color:var(--muted);line-height:1.8}
+.azart-banner-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.azart-petal{
+  position:absolute;width:11px;height:8px;border-radius:62% 62% 45% 45%;
+  background:var(--art-a);opacity:.75;
+}
+@media(max-width:760px){
+  .azart-banner-art{flex-basis:104px;width:104px}
+  .azart-banner-name{font-size:20px}
+  .azart-banner{padding:12px 14px;border-radius:18px}
+}
+
+/* ---------- 4) رسم المواد جوه البلاطات ---------- */
+.azart-tile-art{
+  position:absolute;top:10px;inset-inline-end:12px;width:38%;max-width:62px;opacity:.30;
+  pointer-events:none;overflow:hidden;transition:opacity .25s,transform .25s;
+}
+.azart-tile-art svg{width:100%;height:auto}
+.azart-tile-art .ln{stroke:rgba(255,255,255,.92);stroke-width:2.6}
+.azart-tile-art .ln-s{stroke:rgba(255,255,255,.55)}
+.azart-tile-art .fl{fill:rgba(255,255,255,.13)}
+.azart-tile-art .fl-a{fill:rgba(255,255,255,.20)}
+.azart-tile-art .fl-b{fill:rgba(255,255,255,.28)}
+.azart-tile-art .fl-c{fill:rgba(255,255,255,.16)}
+.azart-tile-art .hl{fill:rgba(255,255,255,.55)}
+.azh-tile.is-big .azart-tile-art{width:34%;max-width:150px;top:22px;inset-inline-end:26px;opacity:.26}
+.azh-tile:hover .azart-tile-art,.azh-tile:focus-visible .azart-tile-art{opacity:.72;transform:translateY(-2px)}
+.azh-tile .azh-tile-ic{display:none}
+.azh-tile .azh-tile-name,.azh-tile .azh-tile-meta,.azh-tile .azh-tile-big,.azh-tile .azh-tile-sub{
+  position:relative;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.22);
+}
+html[data-theme="win10"] .azart-tile-art,html[data-theme="win7"] .azart-tile-art{opacity:.42}
+html[data-theme="win10"] .azh-tile .azh-tile-name,html[data-theme="win10"] .azh-tile .azh-tile-meta{text-shadow:none}
+
+/* ---------- 5) رسم المواد في شاشة المواد + رأس المادة ---------- */
+.subj-card{position:relative;overflow:hidden}
+.subj-card .azart-card-art{
+  position:absolute;top:10px;inset-inline-end:10px;width:74px;opacity:.9;pointer-events:none;
+}
+.subj-card .subj-icon{position:relative;z-index:1}
+.subj-card .azart-card-art svg{width:100%;height:auto}
+.subj-card:hover .azart-card-art{opacity:1}
+html[data-theme="win10"] .subj-card .azart-card-art,html[data-theme="win7"] .subj-card .azart-card-art{display:none}
+
+.azart-subject-head{
+  display:flex;align-items:center;gap:13px;margin:0 0 12px;padding:10px 16px;border-radius:18px;
+  background:linear-gradient(120deg,rgba(var(--accent-rgb),.08),rgba(var(--warm-rgb),.10));
+  border:1px solid var(--line);
+}
+.azart-subject-head .azart-head-art{flex:0 0 68px;width:68px;opacity:.95}
+.azart-subject-head .azart-head-body{min-width:0}
+.azart-subject-head .azart-head-title{font-family:var(--font-display);font-size:19px;color:var(--accent);line-height:1.5}
+.azart-subject-head .azart-head-sub{font-size:12px;color:var(--muted);margin-top:2px}
+html[data-theme="win10"] .azart-subject-head,html[data-theme="win7"] .azart-subject-head,html[data-theme="contrast"] .azart-subject-head{background:none}
+
+/* ---------- 6) لمسات صغيرة: شرطة القسم، حالة فاضية ---------- */
+h2.section{position:relative}
+.azart-spark{display:inline-block;width:13px;height:13px;color:var(--warm);opacity:.9;vertical-align:-1px}
+.empty .azart-empty-art{width:190px;max-width:64%;margin:0 auto 6px}
+
+/* ---------- 7) شاشة الدخول المتحركة ---------- */
+.azart-splash-scene{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;
+}
+.azart-splash-arch{
+  width:min(880px,96vw);opacity:.94;
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.18));
+}
+.azart-splash-arch .ln{stroke:rgba(255,255,255,.5)}
+.azart-splash-arch .ln-s{stroke:rgba(255,255,255,.58)}
+.azart-splash-arch .fl{fill:rgba(255,255,255,.07)}
+.azart-splash-arch .fl-a{fill:rgba(255,255,255,.42)}
+.azart-splash-arch .fl-b{fill:rgba(var(--warm-rgb),.55)}
+.azart-splash-arch .fl-c{fill:rgba(255,255,255,.18)}
+.azart-splash-arch .hl{fill:rgba(255,255,255,.85)}
+.azart-splash-arch .azart-draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);
+  animation:azart-draw 1.05s cubic-bezier(.4,0,.2,1) forwards}
+.azart-splash-arch .azart-in{opacity:0;animation:azart-in .55s ease forwards}
+.azart-splash-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.azart-splash-petals .azart-petal{opacity:0;background:rgba(255,255,255,.55)}
+.azart-splash-glow2{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 44%,rgba(var(--warm-rgb),.22),transparent 46%);
+  opacity:0;animation:azart-in .9s .1s ease forwards;
+}
+@keyframes azart-draw{to{stroke-dashoffset:0}}
+@keyframes azart-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes azart-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes azart-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes azart-twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes azart-shimmer{0%{transform:translateX(-130%)}60%,100%{transform:translateX(130%)}}
+@keyframes azart-drift{
+  0%{opacity:0;transform:translate3d(0,10px,0) rotate(0)}
+  15%{opacity:.85}
+  100%{opacity:0;transform:translate3d(-14px,-90px,0) rotate(120deg)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .azart-banner-art .azart-float{animation:azart-float 6.5s ease-in-out infinite;transform-origin:50% 70%}
+  .azart-banner-art .azart-sway{animation:azart-sway 7.5s ease-in-out infinite;transform-origin:50% 90%}
+  .azart-banner .azart-sparkles .azart-tw{animation:azart-twinkle 3.6s ease-in-out infinite}
+  .azart-banner .azart-sparkles .azart-tw:nth-child(2){animation-delay:.9s}
+  .azart-banner .azart-sparkles .azart-tw:nth-child(3){animation-delay:1.7s}
+  .azart-banner::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(104deg,transparent 45%,rgba(255,255,255,.22) 50%,transparent 55%);
+    animation:azart-shimmer 8s ease-in-out 1.8s infinite;
+  }
+  .azart-banner-petals .azart-petal{animation:azart-drift 9s linear infinite}
+  .azart-banner-petals .azart-petal:nth-child(2){animation-delay:2.2s}
+  .azart-banner-petals .azart-petal:nth-child(3){animation-delay:4.1s}
+  .azart-banner-petals .azart-petal:nth-child(4){animation-delay:6.3s}
+  .azart-splash-petals .azart-petal{animation:azart-drift 2.6s ease-out forwards}
+  .azart-splash-arch .azart-sway{animation:azart-sway 6s ease-in-out infinite;transform-origin:50% 100%}
+  .subj-card .azart-card-art .azart-sway{animation:azart-sway 8s ease-in-out infinite;transform-origin:50% 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .azart-splash-arch .azart-draw{stroke-dashoffset:0;animation:none}
+  .azart-splash-arch .azart-in,.azart-splash-glow2{opacity:1;animation:none}
+  .azart-banner-petals,.azart-splash-petals{display:none}
+}
+
+/* ---------- 8) ويندوز وتباين عالٍ: خطوط بس، بلا لمعة ولا حركة ---------- */
+html[data-theme="win10"] .azart-banner,html[data-theme="win7"] .azart-banner{
+  background:var(--surface);border-radius:6px;
+}
+html[data-theme="win10"] .azart-banner::before,html[data-theme="win7"] .azart-banner::before{display:none}
+html[data-theme="win10"] .azart-banner-petals,html[data-theme="win7"] .azart-banner-petals{display:none}
+html[data-theme="contrast"] .azart-banner{background:#fff;border:2px solid #000}
+html[data-theme="contrast"] .azart-banner-petals,html[data-theme="contrast"] .azart-banner::before{display:none}
+html[data-theme="night"] .azart-banner{
+  background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(240,180,90,.13) 62%,rgba(127,178,255,.08));
+  border-color:rgba(255,255,255,.14);
+}
+html[data-theme="night"] .azart-banner::before,
+html[data-theme="contrast"] .azart-banner::before,
+html[data-theme="win10"] .azart-banner-vine,
+html[data-theme="win7"] .azart-banner-vine,
+html[data-theme="contrast"] .azart-banner-vine{display:none}
+html[data-theme="night"] .azart-banner-vine{background-color:rgba(255,255,255,.30)}
+
+/* ---------- 9) مقاس اسم شاشة الدخول مع العقد (الشاشات الكبيرة بس) ---------- */
+@media (min-width:761px){
+  /* اسم الترحيب: مقاس وخطوطه في وسط العقد، ومفيش تراكب مع الفانوس */
+  .azh-splash-name{
+    font-size:clamp(28px,3.2vw,44px);line-height:1.38;
+    max-width:min(440px,66vw);margin-inline:auto;
+  }
+  .azh-splash-inner{max-width:min(760px,92vw);margin-inline:auto}
+}
+
+
+/* ---------- 10) تباين مقروء: شاشة الدخول، الثيم الليلي، شرائح الحالة ---------- */
+.azh-splash-eyebrow{color:#fff;opacity:.86}
+.azh-splash-note{
+  color:#fff;opacity:1;font-weight:600;
+  display:inline-block;padding:5px 15px;border-radius:999px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.22);
+}
+html[data-theme="night"] .azh-tile-meta,
+html[data-theme="night"] .azh-tile-sub,
+html[data-theme="night"] .azh-tile-biglabel{opacity:1;color:rgba(255,255,255,.96)}
+html[data-theme="night"] .azh-tile-big{color:#fff}
+html[data-theme="night"] .side-foot .chip{
+  color:#FFE7B8;background:rgba(240,180,90,.20);border-color:rgba(240,180,90,.45);
+}
+html[data-theme="night"] .azh-chipstat{color:rgba(255,255,255,.88)}
+html[data-theme="night"] .azh-chipstat strong{color:#fff}
+
+/* شرائح الحالة: «جزئي» و«فيد التحقّق» كانوا باهتين على الفاتح */
+html:not([data-theme="win10"]):not([data-theme="win7"]):not([data-theme="contrast"]) .badge.muted{
+  background:rgba(var(--ink-rgb),.10);color:var(--ink);
+}
+html:not([data-theme="win10"]):not([data-theme="win7"]):not([data-theme="contrast"]) .badge.warn,
+html:not([data-theme="win10"]):not([data-theme="win7"]):not([data-theme="contrast"]) .badge.gold{
+  background:rgba(var(--warm-rgb),.26);color:#5C4105;
+}
+html[data-theme="night"] .badge.muted{background:rgba(255,255,255,.14);color:#F2F5F8}
+html[data-theme="night"] .badge.warn,html[data-theme="night"] .badge.gold{background:rgba(240,180,90,.26);color:#FFE7B8}
