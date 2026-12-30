@@ -957,9 +957,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
   "evidence": "text"
  },
  "english": {
-  "title": "English — The Secret Garden (Ch. 1–2)",
+  "title": "English — Al-Azhar Gen Z (Unit 1) + The Secret Garden (Ch. 1–2)",
   "subjectId": "english",
-  "source": "Rays of Wisdom Prep. 3 (Al-Azhar), The Secret Garden, pp. 10–25",
+  "source": "ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book (A-LEVEL), Presidency of Al-Azhar Institutes, First Edition 2025/2026 (ص ٢–٢٢)؛ و٢٩ سؤالًا من Rays of Wisdom Prep. 3 — The Secret Garden (ص ١٠–٢٥)",
   "questions": [
    {
     "q": "Why had Mary never learned to be kind or caring?",
@@ -970,7 +970,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Because she preferred the servants to her parents"
     ],
     "answer": 0,
-    "page": "p. 10",
+    "page": "ص ١٠",
     "explain": "النص: أمها كانت تهتم بالحفلات والملابس وأبوها كان منشغلًا بأوراقه، ولم يحتضنها أحد. «In truth, Mary had no one to show her how to be kind»."
    },
    {
@@ -982,7 +982,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "It had no effect on her family"
     ],
     "answer": 0,
-    "page": "p. 11",
+    "page": "ص ١١",
     "explain": "الضابط يخبرها بوباء الكوليرا وموت أمها، فتصبح بلا أب ولا أم ولا مربية."
    },
    {
@@ -994,7 +994,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Mr. Craven"
     ],
     "answer": 0,
-    "page": "p. 12",
+    "page": "ص ١٢",
     "explain": "«At the port, a woman named Mrs. Medlock met her with a stiff nod»."
    },
    {
@@ -1006,7 +1006,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Manderley House"
     ],
     "answer": 0,
-    "page": "p. 12",
+    "page": "ص ١٢",
     "explain": "النص يسمي البيت «Misselthwaite Manor»، وهو بيت عمها Mr. Archibald Craven."
    },
    {
@@ -1018,7 +1018,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Cheerful and welcoming"
     ],
     "answer": 0,
-    "page": "p. 13",
+    "page": "ص ١٣",
     "explain": "Mrs. Medlock: «he's not much for company… Keeps to himself» بعد موت زوجته."
    },
    {
@@ -1030,7 +1030,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "A cook who dislikes Mary"
     ],
     "answer": 0,
-    "page": "p. 14",
+    "page": "ص ١٤",
     "explain": "«Martha was a cheerful girl with freckles… and a strong Yorkshire accent»، وتكلم ماري بصراحة."
    },
    {
@@ -1042,7 +1042,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "It had been sold to another family"
     ],
     "answer": 0,
-    "page": "p. 14",
+    "page": "ص ١٤",
     "explain": "«when she died, Mr. Craven locked the door and buried the key… It's been ten years»."
    },
    {
@@ -1054,7 +1054,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "She dug randomly in the soil"
     ],
     "answer": 0,
-    "page": "p. 15",
+    "page": "ص ١٥",
     "explain": "العصفور (robin) قادها إلى الجدار المغطى باللبلاب حيث وجدت المفتاح تحت الأوراق."
    },
    {
@@ -1066,7 +1066,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "She was planning a prank"
     ],
     "answer": 0,
-    "page": "p. 15",
+    "page": "ص ١٥",
     "explain": "«something long asleep—had begun to wake. And for the first time in her life, Mary Lennox smiled»."
    },
    {
@@ -1078,7 +1078,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "She finds a map in her room"
     ],
     "answer": 0,
-    "page": "p. 19",
+    "page": "ص ١٩",
     "explain": "«The robin chirped and flew to the wall… began scratching at the dirt» فعرفت مكان الباب."
    },
    {
@@ -1090,7 +1090,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Boredom"
     ],
     "answer": 0,
-    "page": "p. 21",
+    "page": "ص ٢١",
     "explain": "«And for the first time, Mary felt something she had never felt before. Hope»."
    },
    {
@@ -1102,7 +1102,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "She gets tired and gives up"
     ],
     "answer": 0,
-    "page": "p. 23",
+    "page": "ص ٢٣",
     "explain": "«her arms ached… But she didn't mind. In fact, she loved it… felt more alive than she ever had»."
    },
    {
@@ -1114,7 +1114,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "The driver of the carriage"
     ],
     "answer": 0,
-    "page": "p. 21",
+    "page": "ص ٢١",
     "explain": "Martha: «He's me brother… Twelve. But everyone says he's got a gift» مع النباتات والحيوانات."
    },
    {
@@ -1126,7 +1126,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "A basket of fruit"
     ],
     "answer": 0,
-    "page": "p. 22",
+    "page": "ص ٢٢",
     "explain": "«Inside were packets of seeds—lavender, daisies, foxglove, forget-me-nots, and marigolds… a small wooden trowel and a note»."
    },
    {
@@ -1138,7 +1138,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "A sandy beach by the sea"
     ],
     "answer": 0,
-    "page": "p. 13",
+    "page": "ص ١٣",
     "explain": "النص يفسرها بنفسه: «moorland—wild open spaces covered in heather, wind, and mist»."
    },
    {
@@ -1150,7 +1150,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Pale and ill only"
     ],
     "answer": 0,
-    "page": "p. 10",
+    "page": "ص ١٠",
     "explain": "«a thin, sour-faced girl with a sharp tongue and a quicker temper» — أي عبوسة حادة الطبع."
    },
    {
@@ -1162,7 +1162,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Kindness is not important in the story"
     ],
     "answer": 0,
-    "page": "p. 17",
+    "page": "ص ١٧",
     "explain": "الاقتباس المعروض للمناقشة في نهاية الفصل، ومعناه أن سلوك الأطفال نتاج تربيتهم — وهو ما يمهّد لتغيّر ماري."
    },
    {
@@ -1174,7 +1174,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "The garden was covered in flowers"
     ],
     "answer": 0,
-    "page": "p. 26",
+    "page": "ص ٢٦",
     "explain": "«Spring was changing the moor… the brown earth was beginning to blush green».",
     "ev": "text"
    },
@@ -1187,7 +1187,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "A spade and a bucket"
     ],
     "answer": 0,
-    "page": "p. 26",
+    "page": "ص ٢٦",
     "explain": "«She carried her bundle of seeds and trowel, and she always checked that the key was safe in her pocket».",
     "ev": "text"
    },
@@ -1200,7 +1200,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Martha told her to give him a message"
     ],
     "answer": 0,
-    "page": "p. 26",
+    "page": "ص ٢٦",
     "explain": "«She needed someone who understood the language of growing things. She needed Dickon».",
     "ev": "text"
    },
@@ -1213,7 +1213,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Sixteen"
     ],
     "answer": 0,
-    "page": "p. 27",
+    "page": "ص ٢٧",
     "explain": "«Dickon Sowerby was twelve, with a broad, weather-worn face and kind brown eyes».",
     "ev": "text"
    },
@@ -1226,7 +1226,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "A goat and a duck"
     ],
     "answer": 0,
-    "page": "p. 27",
+    "page": "ص ٢٧",
     "explain": "«He was walking with a small fox trotting beside him… a crow perched calmly on his shoulder, and a small skipping lamb following behind».",
     "ev": "text"
    },
@@ -1239,7 +1239,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "That the fox was lost"
     ],
     "answer": 0,
-    "page": "p. 27",
+    "page": "ص ٢٧",
     "explain": "«Nay, he's not mine. He's his own self. But we're friendly, he and I».",
     "ev": "text"
    },
@@ -1252,7 +1252,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "He ignores them"
     ],
     "answer": 0,
-    "page": "p. 28",
+    "page": "ص ٢٨",
     "explain": "«I never scare 'em. I talk to 'em like friends. Most creatures understand if you speak gentle-like».",
     "ev": "text"
    },
@@ -1265,7 +1265,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Mr. Craven's letters"
     ],
     "answer": 0,
-    "page": "p. 28",
+    "page": "ص ٢٨",
     "explain": "«I found a garden… A secret one. No one knows it's there. I've been working in it».",
     "ev": "text"
    },
@@ -1278,7 +1278,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "That they should tell Mr. Craven"
     ],
     "answer": 0,
-    "page": "p. 29",
+    "page": "ص ٢٩",
     "explain": "«It's grand… It's wild, but not dead. Not at all. The roots are holdin' on».",
     "ev": "text"
    },
@@ -1291,7 +1291,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Wheat, barley and oats"
     ],
     "answer": 0,
-    "page": "p. 29",
+    "page": "ص ٢٩",
     "explain": "«Dickon pointed out plants by name: crocus, narcissus, heliotrope».",
     "ev": "text"
    },
@@ -1304,7 +1304,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "After a year"
     ],
     "answer": 0,
-    "page": "p. 29",
+    "page": "ص ٢٩",
     "explain": "«We'll have blooms by May if the sun stays kind».",
     "ev": "text"
    },
@@ -1317,7 +1317,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "The idea of leaving the manor"
     ],
     "answer": 0,
-    "page": "p. 29",
+    "page": "ص ٢٩",
     "explain": "«She didn't know what felt better—the work itself, or the company of someone who understood it so completely».",
     "ev": "text"
    }
