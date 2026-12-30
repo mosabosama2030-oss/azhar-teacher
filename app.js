@@ -994,10 +994,17 @@
     save();
   }
 
+  /* عدد الثيمات محسوب من السجل، مش مكتوب في النص، عشان ما يغلطش لما يتغير */
+  function themeCountText() {
+    var n = (window.AZHAR_THEMES && window.AZHAR_THEMES.length) || 0;
+    var ar = String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+    return "عدد الثيمات الجاهزة: " + ar + ". اختيارك بيتحفظ مع التقدم، وكل ثيم بيغيّر الألوان والرسومات وبس — مفيش حاجة في المحتوى بتتغير.";
+  }
+
   function settingsSpec() {
     var spec = [
       { g: "المظهر", k: "theme", label: "ثيم التطبيق", type: "custom", def: "classic",
-        help: "عشرة ثيمات جاهزة. اختيارك بيتحفظ مع التقدم، وكل ثيم بيغيّر الألوان والرسومات وبس — مفيش حاجة في المحتوى بتتغير.",
+        help: themeCountText(),
         render: function () { return window.AZHAR_THEME_PICKER_HTML ? window.AZHAR_THEME_PICKER_HTML() : ""; },
         bind: function (el, cb) { if (window.AZHAR_THEME_PICKER_BIND) window.AZHAR_THEME_PICKER_BIND(el, cb); } },
       { g: "الصوت", k: "mute", label: "كتم الصوت", type: "bool", def: false,
@@ -1342,6 +1349,7 @@
     if (window.AZHAR_SCREENS && /^(papers|paper:|paperres:|coverage)/.test(state.route)) return window.AZHAR_SCREENS.go(state.route);
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
+    if (state.route === "search" && window.AZHAR_SEARCH_UI) return window.AZHAR_SEARCH_UI.show();
     if (state.route === "home") { viewHome(); mountTiles_(); return; }
     if (state.route === "schedule") return viewSchedule();
     if (state.route === "plan") return viewPlan();
