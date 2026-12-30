@@ -72,7 +72,7 @@ const files = [];
 const html = readFileSync(join(outDir, 'index.html'), 'utf8');
 const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1].replace(/^\.\//, ''));
 const missingScripts = srcs.filter((s) => !files.includes(s));
-const bankSrcs = srcs.filter((s) => /^data-bank-[a-z0-9]+\.js$/.test(s));
+const bankSrcs = srcs.filter((s) => /^data-bank-[a-z0-9-]+\.js$/.test(s));
 
 /* ---------- 4) البنوك والخطوط والصوت ---------- */
 const fonts = files.filter((f) => /^assets\/fonts\/[^/]+\.woff2?$/.test(f));

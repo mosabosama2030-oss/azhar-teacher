@@ -10,7 +10,7 @@ import vm from "node:vm";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const htmlPath = process.argv[2] ? process.argv[2] : join(root, "dist", "AzharTeacher-offline.html");
 
-const isBank = (f) => /^data-bank-[a-z0-9]+\.js$/.test(f);
+const isBank = (f) => /^data-bank-[a-z0-9-]+\.js$/.test(f);
 const banks = readdirSync(root).filter(isBank);
 
 /* تشغيل مجموعة سكربتات بنوك في سياق معزول وإرجاع QUIZZES */
