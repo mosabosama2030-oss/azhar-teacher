@@ -26,8 +26,13 @@
       "main.js",
       "index.html",
       "styles.css",
+      "theme-1.css",
+      "theme-2.css",
+      "theme-3.css",
+      "theme-4.css",
       "app.js",
-      "data-*.js"
+      "data-*.js",
+      "assets/**"
     ],
     "win": {
       "target": [
