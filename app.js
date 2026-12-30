@@ -1121,7 +1121,7 @@
       });
       h += '</div>';
     });
-    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقرير الأسبوع</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
+    h += '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="ghost-btn dark" data-route-go="weekreport">تقريري</button><button class="primary-btn" data-route-go="how">كيف يعمل التطبيق؟</button>' +
       '<button class="ghost-btn dark" data-logexport2="1">تصدير النتائج والإعدادات</button></div>';
     view.innerHTML = h;
     bind();
