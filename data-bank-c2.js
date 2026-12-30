@@ -342,8 +342,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "Why had Mary never learned to be kind or caring?",
     "options": [
      "Because no one loved her or taught her how",
-     "Because she was born cruel",
-     "Because her parents gave her too many toys",
+     "Because she was born cruel and unkind to everyone",
+     "Because her parents gave her too many toys and clothes",
      "Because she preferred the servants to her parents"
     ],
     "answer": 0,
@@ -356,7 +356,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "It killed many people, including her parents, and left her an orphan",
      "It made her family move to England together",
      "It only killed the servants",
-     "It had no effect on her family"
+     "It made an officer take her to England"
     ],
     "answer": 0,
     "page": "ص ١١",
@@ -366,9 +366,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "Who met Mary at the port in England?",
     "options": [
      "Mrs. Medlock",
-     "Martha",
-     "Dickon",
-     "Mr. Craven"
+     "Martha the maid",
+     "Dickon Sowerby",
+     "Mr. Archibald Craven, her uncle"
     ],
     "answer": 0,
     "page": "ص ١٢",
@@ -378,8 +378,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "What is the name of the house where Mary's uncle lives?",
     "options": [
      "Misselthwaite Manor",
-     "Thrushcross Grange",
-     "Wuthering Heights",
+     "Thrushcross Grange in Yorkshire",
+     "Wuthering Heights in Yorkshire",
      "Manderley House"
     ],
     "answer": 0,
@@ -390,8 +390,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "What impression does Mr. Craven give, based on what others say about him?",
     "options": [
      "Lonely and distant",
-     "Kind and caring",
-     "Violent and mean",
+     "Kind, caring and friendly",
+     "Violent, mean and unkind",
      "Cheerful and welcoming"
     ],
     "answer": 0,
@@ -416,7 +416,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Mr. Craven locked it and buried the key when his wife died, ten years ago",
      "It was full of flowers that bloom all year",
      "It belonged to a neighbour",
-     "It had been sold to another family"
+     "Mistress Craven loved it, and when she died nobody was allowed to go in again"
     ],
     "answer": 0,
     "page": "ص ١٤",
@@ -427,8 +427,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "options": [
      "A robin that flew to the ivy-covered wall",
      "A map she found in the library",
-     "Martha told her exactly where it was",
-     "She dug randomly in the soil"
+     "Martha told her exactly where it was in the garden",
+     "A dream she had about the garden during the night"
     ],
     "answer": 0,
     "page": "ص ١٥",
@@ -440,7 +440,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "She experienced joy and curiosity for the first time",
      "She found a new friend",
      "She remembered her mother",
-     "She was planning a prank"
+     "She had found a friend of her own age"
     ],
     "answer": 0,
     "page": "ص ١٥",
@@ -450,7 +450,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "How does Mary find the door to the secret garden in Chapter 2?",
     "options": [
      "The robin leads her to it",
-     "Martha shows her the way",
+     "Martha shows her the way to the door",
      "A servant opens it for her",
      "She finds a map in her room"
     ],
@@ -462,8 +462,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "What did Mary feel when she first entered the secret garden?",
     "options": [
      "Hope",
-     "Fear of the dark",
-     "Anger at Martha",
+     "Fear of it",
+     "Anger",
      "Boredom"
     ],
     "answer": 0,
@@ -475,8 +475,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "options": [
      "She enjoys it and feels strong and alive",
      "She finds it boring",
-     "She grows angry with the robin",
-     "She gets tired and gives up"
+     "She grows angry with the robin in the garden",
+     "She feels tired and her arms ache, so she gives up"
     ],
     "answer": 0,
     "page": "ص ٢٣",
@@ -499,7 +499,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "options": [
      "Packets of seeds, a small wooden trowel and a note",
      "A bunch of cut flowers",
-     "A book about gardening",
+     "A small wooden trowel, a spade and a letter from his mother",
      "A basket of fruit"
     ],
     "answer": 0,
@@ -512,7 +512,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Wild open land covered with heather, wind and mist",
      "A crowded city street",
      "A garden inside a house",
-     "A sandy beach by the sea"
+     "A large old house with high towers and walls covered in ivy"
     ],
     "answer": 0,
     "page": "ص ١٣",
@@ -522,9 +522,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "The word «sour-faced» (ص ١٠) describes someone who looks:",
     "options": [
      "Unhappy and bad-tempered",
-     "Kind and gentle",
+     "Kind and gentle to everyone",
      "Sleepy and calm",
-     "Pale and ill only"
+     "Thin and frail from constant fevers"
     ],
     "answer": 0,
     "page": "ص ١٠",
@@ -536,7 +536,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Children learn how to behave from the way they are raised",
      "Children can never change",
      "Mary was naturally cruel",
-     "Kindness is not important in the story"
+     "Children who are raised badly never change"
     ],
     "answer": 0,
     "page": "ص ١٧",
@@ -546,7 +546,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "What was changing on the moor in spring?",
     "options": [
      "The air softened and the brown earth began to turn green",
-     "The snow was falling heavily",
+     "The snow was melting quickly and the roads turned to deep mud",
      "The river had dried up",
      "The garden was covered in flowers"
     ],
@@ -561,7 +561,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "Her bundle of seeds and trowel, and the key",
      "A basket of food",
      "A lantern and a map",
-     "A spade and a bucket"
+     "A spade, a bucket of water and a basket of food for the day"
     ],
     "answer": 0,
     "page": "ص ٢٦",
@@ -574,7 +574,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "She needed someone who understood how to tend plants",
      "She wanted him to fix the door",
      "She was lonely and wanted a friend of her own age",
-     "Martha told her to give him a message"
+     "She wanted him to take her back to India"
     ],
     "answer": 0,
     "page": "ص ٢٦",
@@ -585,7 +585,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "How old is Dickon?",
     "options": [
      "Twelve",
-     "Ten",
+     "Ten years old",
      "Fourteen",
      "Sixteen"
     ],
@@ -598,9 +598,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "Which animals walked with Dickon when Mary first met him?",
     "options": [
      "A fox, a crow and a lamb",
-     "A dog and two horses",
-     "A cat and a rabbit",
-     "A goat and a duck"
+     "A dog and two big horses",
+     "A cat and a white rabbit",
+     "A dog, a fox and two small birds"
     ],
     "answer": 0,
     "page": "ص ٢٧",
@@ -613,7 +613,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "That the fox was his own self, but they were friendly",
      "That he had bought the fox",
      "That the fox belonged to Martha",
-     "That the fox was lost"
+     "That the fox had followed him home one night and stayed"
     ],
     "answer": 0,
     "page": "ص ٢٧",
@@ -625,8 +625,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "options": [
      "He never scares them and talks to them like friends",
      "He keeps them in cages",
-     "He trains them with food only",
-     "He ignores them"
+     "He trains them with food only and never with kindness",
+     "He keeps them in cages and trains them with food only"
     ],
     "answer": 0,
     "page": "ص ٢٨",
@@ -638,7 +638,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "options": [
      "The secret garden",
      "The key to the house",
-     "Her life in India",
+     "Her life back in India",
      "Mr. Craven's letters"
     ],
     "answer": 0,
@@ -651,8 +651,8 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "options": [
      "That it was grand, wild but not dead",
      "That it was too small to fix",
-     "That it belonged to someone else",
-     "That they should tell Mr. Craven"
+     "That they should tell Mr. Craven",
+     "That it belonged to someone else"
     ],
     "answer": 0,
     "page": "ص ٢٩",
@@ -663,9 +663,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "Which plants did Dickon name in the garden?",
     "options": [
      "Crocus, narcissus and heliotrope",
-     "Roses, lilies and tulips",
+     "Roses, lilies and tulips from the garden",
      "Palms, ferns and cactus",
-     "Wheat, barley and oats"
+     "Crocus, narcissus, heliotrope and lavender"
     ],
     "answer": 0,
     "page": "ص ٢٩",
@@ -676,9 +676,9 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
     "q": "When did Dickon say they would have blooms?",
     "options": [
      "By May, if the sun stayed kind",
-     "By next winter",
+     "By next winter at the very latest",
      "In two weeks",
-     "After a year"
+     "By the end of the summer, after the seeds had grown"
     ],
     "answer": 0,
     "page": "ص ٢٩",
@@ -691,7 +691,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
      "The work itself and the company of someone who understood it",
      "The money she would earn",
      "The praise from Mrs. Medlock",
-     "The idea of leaving the manor"
+     "The idea of showing the garden to Mrs. Medlock and the servants"
     ],
     "answer": 0,
     "page": "ص ٢٩",
