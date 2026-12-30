@@ -784,7 +784,8 @@
     var it = ITEMS[ss.queue[ss.idx]];
     if (!it) { ss.idx = 0; it = ITEMS[ss.queue[0]]; }
     var total = ss.queue.length;
-    header("quizzes", (ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid));
+    view.style.justifyContent = ss.navRoute === "tests" ? "flex-start" : "";
+    header(ss.navRoute || "quizzes", ss.title || ((ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid)));
     if (ss.done) return viewSessionSummary();
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
       ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : (ss.mode === "essay" ? 'وضع المقالي: كتابة ثم تقييم بالنموذج' : 'وضع التدريب: التصحيح بعد كل سؤال')) +
@@ -792,7 +793,7 @@
       (P && !P.showTimer ? '' : '<div id="qclock" class="clock"></div>') + '</div>';
     var answered = ss.answers.length > ss.idx;
     var P = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) ? window.AZHAR_PRESSURE.adapt() : null;
-    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0)
+    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0 && !ss.noCheckin)
       ? window.AZHAR_PRESSURE.checkinCard() : "";
     if (ciCard) h += ciCard;
     h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
@@ -1423,6 +1424,8 @@
     if (window.AZHAR_SCREENS && /^(papers|paper:|paperres:|coverage)/.test(state.route)) return window.AZHAR_SCREENS.go(state.route);
     /* امتحان المحاكاة شاشته في mock-exam.js، وبياخد مساراته كلها بنفسه */
     if (window.AZHAR_MOCK && /^mockexam/.test(state.route)) return window.AZHAR_MOCK.go(state.route);
+    /* الأربعة أقسام: شاشاتها في tests-sections.js */
+    if (window.AZHAR_TESTS && window.AZHAR_TESTS.handles(state.route)) return window.AZHAR_TESTS.go(state.route);
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
     if (state.route === "search" && window.AZHAR_SEARCH_UI) return window.AZHAR_SEARCH_UI.show();

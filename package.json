@@ -38,6 +38,7 @@
       "review.js",
       "app-screens.js",
       "app-ext.js",
+      "tests-sections.js",
       "mock-exam.js",
       "app-export.js",
       "advisor.js",
