@@ -71,3 +71,11 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Gate - the packaged app carries every bank and the assets
         run: node tools/check-asar.mjs release/win-ia32-unpacked/resources/app.asar
+      - name: Extract the packaged app for the interactive gate
+        run: npx --yes @electron/asar extract release/win-ia32-unpacked/resources/app.asar verify-out
+      - name: Install the headless browser for the interactive gate
+        run: npm install --no-save --no-audit --no-fund puppeteer
+      # بوابة تفاعلية: البرنامج بيفتح، بيتنقّل، وبيجاوب. check-asar بيتأكد إن الملفات
+      # موجودة، وده مش كفاية — 1.0.4 عدّى check-asar وهو ميت.
+      - name: Gate - the packaged app opens, navigates and scores answers
+        run: node tools/verify-installer.mjs --dir verify-out

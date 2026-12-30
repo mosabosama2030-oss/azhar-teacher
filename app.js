@@ -884,7 +884,7 @@
     rec.at = new Date().toISOString();
     if (rec.ms == null && rec.secs != null) rec.ms = Math.round(rec.secs * 1000);
     if (rec.ms == null) rec.ms = 0;
-    rec.lessonId = rec.lessonId || lessonIdOf(questionByCode(rec.code));
+    rec.lessonId = rec.lessonId || (typeof questionByCode === "function" ? lessonIdOf(questionByCode(rec.code)) : null);
     var ss = state.session;
     if (ss) {
       if (!rec.sessionId) rec.sessionId = ss.sessionId;
