@@ -155,13 +155,13 @@ h2.section{position:relative}
   position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;
 }
 .azart-splash-arch{
-  width:min(760px,94vw);opacity:.94;
+  width:min(880px,96vw);opacity:.94;
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.18));
 }
 .azart-splash-arch .ln{stroke:rgba(255,255,255,.5)}
-.azart-splash-arch .ln-s{stroke:rgba(255,255,255,.44)}
+.azart-splash-arch .ln-s{stroke:rgba(255,255,255,.58)}
 .azart-splash-arch .fl{fill:rgba(255,255,255,.07)}
-.azart-splash-arch .fl-a{fill:rgba(255,255,255,.26)}
+.azart-splash-arch .fl-a{fill:rgba(255,255,255,.42)}
 .azart-splash-arch .fl-b{fill:rgba(var(--warm-rgb),.55)}
 .azart-splash-arch .fl-c{fill:rgba(255,255,255,.18)}
 .azart-splash-arch .hl{fill:rgba(255,255,255,.85)}
@@ -232,4 +232,40 @@ html[data-theme="contrast"] .azart-banner-vine{display:none}
 html[data-theme="night"] .azart-banner-vine{background-color:rgba(255,255,255,.30)}
 
 /* ---------- 9) مقاس اسم شاشة الدخول مع العقد (الشاشات الكبيرة بس) ---------- */
-@media (min-width:761px){ .azh-splash-name{font-size:62px} }
+@media (min-width:761px){
+  /* اسم الترحيب: مقاس وخطوطه في وسط العقد، ومفيش تراكب مع الفانوس */
+  .azh-splash-name{
+    font-size:clamp(28px,3.2vw,44px);line-height:1.38;
+    max-width:min(440px,66vw);margin-inline:auto;
+  }
+  .azh-splash-inner{max-width:min(760px,92vw);margin-inline:auto}
+}
+
+
+/* ---------- 10) تباين مقروء: شاشة الدخول، الثيم الليلي، شرائح الحالة ---------- */
+.azh-splash-eyebrow{color:#fff;opacity:.86}
+.azh-splash-note{
+  color:#fff;opacity:1;font-weight:600;
+  display:inline-block;padding:5px 15px;border-radius:999px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.22);
+}
+html[data-theme="night"] .azh-tile-meta,
+html[data-theme="night"] .azh-tile-sub,
+html[data-theme="night"] .azh-tile-biglabel{opacity:1;color:rgba(255,255,255,.96)}
+html[data-theme="night"] .azh-tile-big{color:#fff}
+html[data-theme="night"] .side-foot .chip{
+  color:#FFE7B8;background:rgba(240,180,90,.20);border-color:rgba(240,180,90,.45);
+}
+html[data-theme="night"] .azh-chipstat{color:rgba(255,255,255,.88)}
+html[data-theme="night"] .azh-chipstat strong{color:#fff}
+
+/* شرائح الحالة: «جزئي» و«فيد التحقّق» كانوا باهتين على الفاتح */
+html:not([data-theme="win10"]):not([data-theme="win7"]):not([data-theme="contrast"]) .badge.muted{
+  background:rgba(var(--ink-rgb),.10);color:var(--ink);
+}
+html:not([data-theme="win10"]):not([data-theme="win7"]):not([data-theme="contrast"]) .badge.warn,
+html:not([data-theme="win10"]):not([data-theme="win7"]):not([data-theme="contrast"]) .badge.gold{
+  background:rgba(var(--warm-rgb),.26);color:#5C4105;
+}
+html[data-theme="night"] .badge.muted{background:rgba(255,255,255,.14);color:#F2F5F8}
+html[data-theme="night"] .badge.warn,html[data-theme="night"] .badge.gold{background:rgba(240,180,90,.26);color:#FFE7B8}

@@ -21,7 +21,7 @@
     mint:     ["#008E7C", "#0B7A6B", "#127F72", "#1E8C7E", "#0FA88E", "#2AA79B", "#3A8E7E", "#17706A"],
     peach:    ["#C25509", "#A9542F", "#B84A2E", "#C96A4A", "#8E4A3A", "#D9756F", "#B0623A", "#A34A38"],
     sky:      ["#0369A1", "#075985", "#0E7490", "#1E6FA8", "#0284C7", "#155E8C", "#2A6E9E", "#0B4F72"],
-    night:    ["#2A3350", "#3B2A4A", "#24405A", "#46315C", "#2F3B4F", "#5A3A52", "#243B3B", "#4A3A6B"],
+    night:    ["#3B2E6B", "#2E3A63", "#4A2F63", "#1F4A5C", "#5B3163", "#2B3F5E", "#6A3A5C", "#24504A"],
     contrast: ["#000000", "#111111", "#222222", "#1A1A1A", "#000000", "#262626", "#0D0D0D", "#1F1F1F"],
     win10:    ["#0078D7", "#0F7B6C", "#4A3F8F", "#106EBE", "#005A9E", "#2D6E8C", "#1E5FA8", "#3A6EA5"],
     win7:     ["#1F5C99", "#2E6FA8", "#1B4F86", "#3D7A8C", "#2A6C9E", "#4A5E9E", "#356FA0", "#255E8C"]
@@ -174,29 +174,29 @@
 
   /* ---------- 4) مشهد شاشة الدخول: عقد + فانوس + ورد + مصحف ---------- */
   var SPLASH =
-    '<path class="ln azart-draw" style="--len:820" d="M46 418V152C46 94 100 46 160 26c60 20 114 68 114 126v266"/>' +
-    '<path class="ln-s azart-draw" style="--len:700" d="M76 418V160c0-44 38-86 84-104 46 18 84 60 84 104v258"/>' +
-    '<path class="ln-s azart-draw" style="--len:270" d="M26 418h268"/>' +
+    '<path class="ln azart-draw" style="--len:1180" d="M60 418V150C60 92 190 26 280 26c90 0 220 66 220 124v268"/>' +
+    '<path class="ln-s azart-draw" style="--len:1000" d="M110 418V158c0-46 90-96 170-108 80 12 170 62 170 108v260"/>' +
+    '<path class="ln-s azart-draw" style="--len:490" d="M36 418h488"/>' +
     '<g class="azart-in" style="animation-delay:.30s">' +
-      '<path class="ln" d="M160 26v36"/>' +
-      '<path class="fl fl-b" d="M148 62h24l-4 26h-16Z"/>' +
-      '<path class="ln" d="M148 62h24l-4 26h-16Z"/><path class="ln-s" d="M160 62v26M154 75h12"/>' +
-      '<path class="ln" d="M153 88h14l-3 8h-8Z"/><circle class="fl fl-b" cx="160" cy="100" r="3"/>' +
+      '<path class="ln" d="M280 26v36"/>' +
+      '<path class="fl fl-b" d="M268 62h24l-4 26h-16Z"/>' +
+      '<path class="ln" d="M268 62h24l-4 26h-16Z"/><path class="ln-s" d="M280 62v26M274 75h12"/>' +
+      '<path class="ln" d="M273 88h14l-3 8h-8Z"/><circle class="fl fl-b" cx="280" cy="100" r="3"/>' +
     '</g>' +
     '<g class="azart-in" style="animation-delay:.45s">' +
-      '<path class="ln-s" d="M58 344c10-12 24-14 32-4 6-12 20-16 28-6"/>' +
-      '<path class="fl fl-a" d="M56 340c-1-6 4-11 9-10 5 1 8 6 6 10-3 5-14 4-15 0Z"/>' +
-      '<path class="fl fl-a" d="M112 330c-2-6 1-11 6-12 5-1 9 3 9 8 0 6-11 9-15 4Z"/>' +
-      '<path class="fl fl-c" d="M86 352c-8 1-13-4-12-9 1-5 7-8 11-5 4 3 7 13 1 14Z"/>' +
-      '<path class="ln-s" d="M262 344c-10-12-24-14-32-4-6-12-20-16-28-6"/>' +
-      '<path class="fl fl-a" d="M264 340c1-6-4-11-9-10-5 1-8 6-6 10 3 5 14 4 15 0Z"/>' +
-      '<path class="fl fl-c" d="M234 352c8 1 13-4 12-9-1-5-7-8-11-5-4 3-7 13-1 14Z"/>' +
+      '<path class="ln-s" d="M178 344c10-12 24-14 32-4 6-12 20-16 28-6"/>' +
+      '<path class="fl fl-a" d="M176 340c-1-6 4-11 9-10 5 1 8 6 6 10-3 5-14 4-15 0Z"/>' +
+      '<path class="fl fl-a" d="M232 330c-2-6 1-11 6-12 5-1 9 3 9 8 0 6-11 9-15 4Z"/>' +
+      '<path class="fl fl-c" d="M206 352c-8 1-13-4-12-9 1-5 7-8 11-5 4 3 7 13 1 14Z"/>' +
+      '<path class="ln-s" d="M382 344c-10-12-24-14-32-4-6-12-20-16-28-6"/>' +
+      '<path class="fl fl-a" d="M384 340c1-6-4-11-9-10-5 1-8 6-6 10 3 5 14 4 15 0Z"/>' +
+      '<path class="fl fl-c" d="M354 352c8 1 13-4 12-9-1-5-7-8-11-5-4 3-7 13-1 14Z"/>' +
     '</g>' +
     '<g class="azart-in" style="animation-delay:.60s">' +
-      '<path class="fl fl-b" d="M64 92l3 7.4 7.4 3-7.4 3-3 7.4-3-7.4-7.4-3 7.4-3Z"/>' +
-      '<path class="fl fl-b" d="M256 122l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6Z"/>' +
-      '<circle class="fl hl" cx="26" cy="230" r="2.6"/><circle class="fl hl" cx="294" cy="286" r="2.2"/>' +
-      '<circle class="fl hl" cx="160" cy="392" r="2"/>' +
+      '<path class="fl fl-b" d="M186 100l3 7.4 7.4 3-7.4 3-3 7.4-3-7.4-7.4-3 7.4-3Z"/>' +
+      '<path class="fl fl-b" d="M398 150l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6Z"/>' +
+      '<circle class="fl hl" cx="40" cy="250" r="2.6"/><circle class="fl hl" cx="522" cy="296" r="2.2"/>' +
+      '<circle class="fl hl" cx="280" cy="392" r="2"/>' +
     '</g>';
 
   function splashScene() {
@@ -207,7 +207,7 @@
     }
     return '<div class="azart-splash-scene" aria-hidden="true">' +
       '<div class="azart-splash-glow2"></div>' +
-      '<div class="azart-splash-arch">' + svg(SPLASH, "azart", "0 0 320 300") + "</div>" +
+      '<div class="azart-splash-arch">' + svg(SPLASH, "azart", "0 0 560 430") + "</div>" +
       '<div class="azart-splash-petals">' + petals + "</div>" +
     "</div>";
   }
