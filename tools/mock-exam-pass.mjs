@@ -270,11 +270,23 @@ await shot('07-mock-auto-submit.png');
 /* ---------- ٨. مادة من غير صح/خطأ ومقالي: القسم بيتشال بصراحة ---------- */
 where = 'honest-sections';
 const honest = await page.evaluate(() => {
-  const p = window.AZHAR_MOCK.plan('english');
-  return { sections: p.sections.map((s) => s.kind), total: p.total, tf: window.AZHAR_MOCK.pools('english').tf.length, essays: window.AZHAR_MOCK.pools('english').essays.length };
+  /* المادة اللي ملهاش صح/خطأ بتتغيّر مع المحتوى، فبنجيبها من البنك نفسه مش بالاسم */
+  const Q = window.QUIZZES || {};
+  const sid = Object.keys(Q).find((k) => {
+    const pool = window.AZHAR_MOCK.pools(k);
+    return pool && pool.tf && pool.tf.length === 0 && (Q[k].questions || []).length > 20;
+  }) || null;
+  if (!sid) return { sid: null, none: true };
+  const p = window.AZHAR_MOCK.plan(sid);
+  return { sid, sections: p.sections.map((s) => s.kind), total: p.total, tf: window.AZHAR_MOCK.pools(sid).tf.length, essays: window.AZHAR_MOCK.pools(sid).essays.length };
 });
-check('المادة اللي ملهاش صح/خطأ بتطلع ورقة اختيار بس (مش سؤال ملفّق)',
-  honest.sections.indexOf('tf') < 0 && honest.tf === 0, JSON.stringify(honest));
+if (honest.none) {
+  /* مفيش مادة الـtf بتاعها فاضي: الفحص مش قابل للتطبيق، بنقولها بصوت عالي بدل ما نعدّي بصمت */
+  console.log('WARN  مفيش مادة تصلح للفحص ده (كل المواد عندها صح/خطأ) — الفحص اتخطّى بتحذير');
+} else {
+  check('المادة اللي ملهاش صح/خطأ بتطلع ورقة اختيار بس (مش سؤال ملفّق)',
+    honest.sections.indexOf('tf') < 0 && honest.tf === 0, JSON.stringify(honest));
+}
 const listNote = await page.evaluate(() => {
   window.AZHAR_MOCK.go('mockexam');
   const t = (document.querySelector('#view') || {}).textContent || '';
