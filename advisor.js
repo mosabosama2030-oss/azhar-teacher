@@ -199,9 +199,78 @@
     return out;
   }
 
+
+  /* ---------- خطة الأسبوع من محرّك التخطيط (AzhariPlanner) ---------- */
+  function buildSubjectsForEngines() {
+    var idx = (window.AZHAR_LOG && window.AZHAR_LOG.lessonIndex) ? window.AZHAR_LOG.lessonIndex() : {};
+    return subjects().map(function (s) {
+      var ls = (idx[s.id] || []).map(function (l) { return { id: l.id, title: l.title }; });
+      return { id: s.id, name: s.name, lessons: ls, lessonsTotal: ls.length || null };
+    });
+  }
+
+  function analyticsReport() {
+    if (!window.AzhariAnalytics || !window.AZHAR_LOG) return null;
+    try {
+      return window.AzhariAnalytics.analyze({
+        answers: window.AZHAR_LOG.answers(),
+        sessions: window.AZHAR_LOG.sessions(),
+        subjects: buildSubjectsForEngines(),
+        exams: exams().map(function (e) { return { subjectId: e.subjectId, date: e.date }; }),
+        now: new Date().toISOString()
+      });
+    } catch (e) { return null; }
+  }
+
+  function plannerPlan() {
+    var rep = analyticsReport();
+    if (!rep || !window.AzhariPlanner) return null;
+    try {
+      return window.AzhariPlanner.plan({
+        report: rep, now: new Date().toISOString(), exams: exams(), subjects: buildSubjectsForEngines()
+      });
+    } catch (e) { return null; }
+  }
+
+  function renderPlannerWeek(plan) {
+    var h = "";
+    if (plan.status === "needs-data") {
+      return '<p class="hint" style="margin:0">' + esc(plan.summary || "لسه محتاجة بيانات أكتر عشان أعملك خطة حقيقية. أول ١٠ أسئلة في أي مادة كفاية للبداية.") + "</p>";
+    }
+    if (plan.today && plan.today.blocks && plan.today.blocks.length) {
+      h += '<div style="margin-bottom:10px"><strong>النهاردة (' + esc(plan.today.dayName || plan.date) + ")</strong>";
+      plan.today.blocks.forEach(function (b) {
+        h += '<div style="margin-top:4px">• ' + esc(b.text || (b.subjectName + " — " + b.lessonTitle)) + "</div>";
+      });
+      h += "</div>";
+    }
+    (plan.week || []).forEach(function (d) {
+      h += '<div style="padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)"><strong>' + esc(d.date) + "</strong>";
+      if (d.rest) { h += ' <span class="badge muted">راحة</span>'; }
+      else {
+        (d.blocks || []).forEach(function (b) {
+          h += '<div style="margin-top:3px">• ' + esc(b.subjectName) + " — " + esc(b.lessonTitle || "") +
+            (b.questions ? ' <span class="hint">(' + b.questions + " أسئلة)</span>" : "") + "</div>";
+        });
+        if (!(d.blocks || []).length) h += ' <span class="hint">مفيش بلوكات</span>';
+      }
+      h += "</div>";
+    });
+    (plan.subjects || []).forEach(function (s) {
+      if (s.feasible === false) {
+        h += '<p class="hint" style="margin:8px 0 0">' + esc(s.subjectName || s.subjectId) + ": الخطة مش هتغطي المنهج كله بالمعدل الحالي — أقل حاجة «" +
+          esc((s.minimum && s.minimum.her) || "الحد الأدنى") + "».</p>";
+      }
+    });
+    if (plan.summary) h += '<p class="hint" style="margin:8px 0 0">' + esc(plan.summary) + "</p>";
+    return h;
+  }
+
   window.AZHAR_ADVISOR = {
     today: todayAdvice,
     week: weekPlan,
+    planner: plannerPlan,
+    renderPlanner: renderPlannerWeek,
     renderPlan: renderPlan,
     stats: function () { return stats((readState().log) || []); }
   };
