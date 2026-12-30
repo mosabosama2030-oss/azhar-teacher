@@ -181,7 +181,7 @@
       sid: sid, mode: mode || "practice", title: title || "", queue: codes.slice(),
       idx: 0, answers: [], startedAt: Date.now(), qStart: Date.now(), times: [],
       sessionId: "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
-      checkin: null, limitSec: null, noCheckin: true
+      checkin: null, limitSec: null, noCheckin: true, navRoute: "tests"
     };
     st.progress.sessions = st.progress.sessions || [];
     st.progress.sessions.push({
