@@ -82,9 +82,26 @@ console.log('scripts referenced by index.html: ' + srcs.length + ' | bank script
 console.log('fonts: ' + fonts.length + ' | voice clips: ' + voice.length);
 if (missingScripts.length) fail('scripts referenced but NOT in the package: ' + missingScripts.join(', '));
 else console.log('every script index.html asks for is inside the package');
-if (bankSrcs.length !== 107) fail('expected 107 bank scripts in index.html, found ' + bankSrcs.length);
+const MIN_BANKS = 107; /* آخر رقم معروف. الشرط اتجاه: النقص هو اللي بيفشل، مش الرقم. */
+if (bankSrcs.length < MIN_BANKS) fail('expected at least ' + MIN_BANKS + ' bank scripts in index.html, found ' + bankSrcs.length);
 if (!fonts.length) fail('no fonts packaged');
 if (!voice.length) fail('no voice clips packaged');
+
+/* ---------- 4ب) كل مدخل في build.files لازم يطابق ملفات موجودة فعلًا في الحزمة ---------- */
+let buildFiles = [];
+try { buildFiles = JSON.parse(readFileSync(join(outDir, 'package.json'), 'utf8')).build.files || []; } catch (e) { fail('package.json is not readable inside the package'); }
+const fileSet = new Set(files);
+const globToRe = (p) => new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$');
+const emptyEntries = [], missingEntries = [];
+for (const pat of buildFiles) {
+  const re = globToRe(pat);
+  const matched = files.filter((f) => re.test(f));
+  if (!matched.length) emptyEntries.push(pat);
+  if (!pat.includes('*') && !fileSet.has(pat)) missingEntries.push(pat);
+}
+console.log('build.files entries: ' + buildFiles.length + ' | entries that select nothing: ' + emptyEntries.length);
+if (emptyEntries.length) fail('build.files entries that select nothing inside the package: ' + emptyEntries.join(', '));
+if (missingEntries.length) fail('build.files names files that are not in the package: ' + missingEntries.join(', '));
 
 /* ---------- 5) البرنامج بيفتح ويتنقّل؟ ---------- */
 const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--allow-file-access-from-files', '--mute-audio'] });
@@ -192,7 +209,8 @@ const bank = await page.evaluate(() => {
   return { total, withOpts, essay, sum: total + essay, bad: badIdx.slice(0, 6), badCount: badIdx.length, emptyOpt };
 });
 console.log('questions: ' + bank.total + ' multiple-choice + ' + bank.essay + ' essay = ' + bank.sum + ' | bad answer index: ' + bank.badCount + ' | blank options: ' + bank.emptyOpt);
-if (bank.sum !== 3109) fail('expected 3109 questions in the installed copy, got ' + bank.sum);
+const MIN_QUESTIONS = 3109; /* آخر رقم معروف. الشرط اتجاه: النقص هو اللي بيفشل. */
+if (bank.sum < MIN_QUESTIONS) fail('expected at least ' + MIN_QUESTIONS + ' questions in the installed copy, got ' + bank.sum);
 if (bank.badCount) fail('answer index outside the options: ' + bank.bad.join(', '));
 if (bank.emptyOpt) fail(bank.emptyOpt + ' questions have a blank option');
 
