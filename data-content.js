@@ -138,6 +138,8 @@ window.OUTLINE = {
         { title:"فصل في أحكام قاطع الطريق", page:54 },
         { title:"فصل في أحكام البغاة", page:58 },
         { title:"فصل في حكم تارك الصلاة", page:61 }
+      ,
+        { title:"الجنايات وأنواع القتل — العمد والخطأ وشبه العمد" }
       ]},
       { title:"أحكام الصيد والذبائح والضحايا والأطعمة والعقيقة", page:65, lessons:[
         { title:"كتاب أحكام الصيد والذبائح والضحايا والأطعمة", page:66 },
@@ -199,9 +201,15 @@ window.OUTLINE = {
       { title:"الموضوع الأول: سماحة الإسلام في معاملة أهل الأديان الأخرى", page:9, lessons:[
         { title:"العدل مع غير المسلمين", page:14 },
         { title:"الإحسان إلى غير المسلمين", page:16 }
+      ,
+        { title:"سماحة الإسلام في معاملة أهل الأديان الأخرى", page:9 }
       ] },
-      { title:"الموضوع الثاني: التطرف والإرهاب", page:37, lessons:[] },
-      { title:"الموضوع الثالث: المذهب الأشعري", page:43, lessons:[] },
+      { title:"الموضوع الثاني: التطرف والإرهاب", page:37, lessons:[
+        { title:"التطرف والإرهاب", page:37 }
+      ] },
+      { title:"الموضوع الثالث: المذهب الأشعري", page:43, lessons:[
+        { title:"المذهب الأشعري", page:43 }
+      ] },
       { title:"الموضوع الرابع: حوارات أخلاقية", page:50, lessons:[
         { title:"الحوار الأول: حوار طالب ومعلمه", page:50 },
         { title:"الحوار الثاني: الحياء والعفة", page:54 },
@@ -330,5 +338,94 @@ OUTLINE.social = {
       { title:"تقييم ختامي على الوحدة الرابعة", page:106 },
       { title:"المراجعة العامة على الفصل الدراسي الأول", page:108 }
     ]}
+  ]
+};
+
+OUTLINE.art = {
+  termScope: "term1",
+  verified: false,
+  note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
+  units: [
+      { title:"التربية الفنية — الفصل الدراسي الأول (حسب دليل تقويم الطالب)", page:16, lessons:[
+        { title:"الثقافة الفنية: الأخشاب والحفر والتطعيم في التراث المصري", page:16 },
+        { title:"التذوق الفني: قراءة العمل الفني والتكوين والزخارف", page:23 },
+        { title:"التعبير الفني: الرسم عن مشاهد حياتية بعنصر الحركة والاتزان", page:31 },
+        { title:"التصميم الفني: النسبة والمنظور والظل والنور وتصميم الشعارات", page:37 },
+        { title:"الخزف: الطينات والأفران والزخرفة والتشطيب", page:45 }
+      ]}
+  ]
+};
+
+OUTLINE.advanced = {
+  termScope: "term1",
+  verified: false,
+  note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
+  units: [
+      { title:"Human Brain", page:2, lessons:[
+        { title:"The Wonders of the Human Brain", page:2 },
+        { title:"Keep Your Brain Healthy", page:9 },
+        { title:"A Sound Mind in a Sound Body", page:16 }
+      ]},
+      { title:"The Holy Mosque", page:24, lessons:[
+        { title:"The Holy Mosque", page:24 },
+        { title:"Pilgrimage - Hajj", page:32 },
+        { title:"Al-Masjid an-Nabawi", page:40 }
+      ]},
+      { title:"The Smart World Around You", page:48, lessons:[
+        { title:"Technology in our Daily Life", page:48 },
+        { title:"Modern Technology in Education", page:55 },
+        { title:"Modern Technology and Life Aspects", page:61 }
+      ]},
+      { title:"Time Management", page:68, lessons:[
+        { title:"Time Management", page:68 },
+        { title:"Mastering Time Management", page:76 },
+        { title:"Time Management Significance", page:84 }
+      ]},
+      { title:"Study Smart not Hard", page:92, lessons:[
+        { title:"Understanding Your Learning Style", page:92 },
+        { title:"Smart Study Techniques", page:99 },
+        { title:"Effective Note-Taking", page:106 }
+      ]},
+      { title:"Artificial Intelligence", page:114, lessons:[
+        { title:"Exploring AI Technologies", page:114 },
+        { title:"The Future of AI: Opportunities, Challenges", page:122 },
+        { title:"Unveiling AI Magic: Everyday Applications", page:130 }
+      ]},
+      { title:"Protecting our Environment", page:140, lessons:[
+        { title:"Tackling Plastic Waste", page:140 },
+        { title:"Recycling plastic for a greener future", page:148 },
+        { title:"The Impact of Plastic Pollution", page:159 }
+      ]},
+      { title:"Integrity", page:168, lessons:[
+        { title:"Integrity in Islam: A path to Excellence", page:168 },
+        { title:"The Pillars of Integrity: Building Character", page:176 },
+        { title:"The Role of Personal Integrity in Life and Work", page:185 }
+      ]}
+  ]
+};
+
+OUTLINE.quran = {
+  termScope: "term1",
+  verified: false,
+  note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
+  units: [
+      { title:"المنهج", page:21, lessons:[
+        { title:"تحفيظ: سورة المائدة من أول السورة إلى الآية ٢٦", page:21 },
+        { title:"تحفيظ: سورة المائدة من الآية ٢٧ إلى الآية ٥٠", page:21 },
+        { title:"تحفيظ: سورة المائدة من الآية ٥١ إلى الآية ٦٦", page:21 }
+      ]}
+  ]
+};
+
+OUTLINE.tajweed = {
+  termScope: "term1",
+  verified: false,
+  note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
+  units: [
+      { title:"المنهج", page:7, lessons:[
+        { title:"تجويد: باب الوقف والابتداء من أوله إلى نهايته", page:7 },
+        { title:"تجويد: باب المقطوع والموصول من أوله إلى نهايته (بنس و ما)", page:7 },
+        { title:"تجويد: من ثاني عشر (في ما) إلى واحد وعشرون (آلت وحين)", page:7 }
+      ]}
   ]
 };
