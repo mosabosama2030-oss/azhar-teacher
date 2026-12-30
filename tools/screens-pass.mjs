@@ -1,7 +1,7 @@
 /* فحص الشاشات: يفتح الملف المبني بلا شبكة، ويدوس على كل زرار تنقّل من كل مكان،
    في الاتجاهين، ويسجل أي خطأ في الكونسول أو أي شاشة فاضية.
    التشغيل: node tools/screens-pass.mjs [dist/AzharTeacher-offline.html] */
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,8 @@ const launchOpts = { headless: 'new', args: ['--no-sandbox', '--allow-file-acces
 if (CHROME) launchOpts.executablePath = CHROME;
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const file = process.argv[2] || join(root, 'dist', 'AzharTeacher-offline.html');
+/* مسار مطلق دايمًا: file:// بمسار نسبي مش URL صالح */
+const file = resolve(process.argv[2] || join(root, 'dist', 'AzharTeacher-offline.html'));
 
 /* الفحص لازم يكون على الملف اللي البناء لسه كاتبه، مش على نسخة قديمة سايبة في dist */
 const stampPath = join(dirname(file), 'build.json');
