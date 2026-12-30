@@ -70,23 +70,23 @@ window.OUTLINE = {
     note: "الكتاب خاص بالترم الأول، فالفهرس هو مقرر الترم كامل.",
     units: [
       { title:"القسم الأول: النحو", page:5, lessons:[
-        { title:"المنادى", page:7 },
-        { title:"المجرورات — بحرف الجر", page:14 },
-        { title:"الجر بالمضاف", page:18 },
-        { title:"نواصب المضارع", page:22 },
-        { title:"جوازم المضارع", page:40 }
+        { title:"المنادى", page:7, studyRank:11, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"المجرورات — بحرف الجر", page:14, studyRank:3, examEvidence:{ questions:9, papers:9, years:"2018-2019 / 2025-2026" } },
+        { title:"الجر بالمضاف", page:18, studyRank:6, examEvidence:{ questions:6, papers:6, years:"2018-2019 / 2025-2026" } },
+        { title:"نواصب المضارع", page:22, studyRank:2, examEvidence:{ questions:11, papers:11, years:"2018-2019 / 2025-2026" } },
+        { title:"جوازم المضارع", page:40, studyRank:7, examEvidence:{ questions:6, papers:5, years:"2018-2019 / 2025-2026" } }
       ]},
       { title:"القسم الثاني: الصرف", page:54, lessons:[
-        { title:"همزة الوصل", page:57 },
-        { title:"همزة القطع", page:60 },
-        { title:"مصادر الثلاثي", page:64 },
-        { title:"مصادر الرباعي", page:70 },
-        { title:"مصادر الخماسي والسداسي", page:75 },
-        { title:"المصدر الميمي", page:81 },
-        { title:"المصدر الصناعي", page:86 },
-        { title:"اسم المرة", page:89 },
+        { title:"همزة الوصل", page:57, studyRank:1, examEvidence:{ questions:14, papers:12, years:"2018-2019 / 2025-2026" } },
+        { title:"همزة القطع", page:60, studyRank:8, examEvidence:{ questions:5, papers:5, years:"2018-2019 / 2025-2026" } },
+        { title:"مصادر الثلاثي", page:64, studyRank:4, examEvidence:{ questions:8, papers:8, years:"2018-2019 / 2025-2026" } },
+        { title:"مصادر الرباعي", page:70, studyRank:5, examEvidence:{ questions:8, papers:8, years:"2018-2019 / 2025-2026" } },
+        { title:"مصادر الخماسي والسداسي", page:75, studyRank:12, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"المصدر الميمي", page:81, studyRank:13, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"المصدر الصناعي", page:86, studyRank:14, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"اسم المرة", page:89, studyRank:9, examEvidence:{ questions:2, papers:2, years:"2018-2019 / 2025-2026" } },
         { title:"اسم الهيئة", page:91 },
-        { title:"الكشف في المعاجم اللغوية", page:95 }
+        { title:"الكشف في المعاجم اللغوية", page:95, studyRank:10, examEvidence:{ questions:1, papers:1, years:"2018-2019" } }
       ]}
     ]
   },
@@ -202,22 +202,22 @@ window.OUTLINE = {
         { title:"العدل مع غير المسلمين", page:14 },
         { title:"الإحسان إلى غير المسلمين", page:16 }
       ,
-        { title:"سماحة الإسلام في معاملة أهل الأديان الأخرى", page:9 }
+        { title:"سماحة الإسلام في معاملة أهل الأديان الأخرى", page:9, studyRank:1, examEvidence:{ questions:11, papers:6, years:"2018-2019 / 2024-2025" } }
       ] },
       { title:"الموضوع الثاني: التطرف والإرهاب", page:37, lessons:[
-        { title:"التطرف والإرهاب", page:37 }
+        { title:"التطرف والإرهاب", page:37, studyRank:3, examEvidence:{ questions:2, papers:2, years:"2018-2019 / 2024-2025" } }
       ] },
       { title:"الموضوع الثالث: المذهب الأشعري", page:43, lessons:[
-        { title:"المذهب الأشعري", page:43 }
+        { title:"المذهب الأشعري", page:43, studyRank:4, examEvidence:{ questions:1, papers:1, years:"2024-2025" } }
       ] },
       { title:"الموضوع الرابع: حوارات أخلاقية", page:50, lessons:[
-        { title:"الحوار الأول: حوار طالب ومعلمه", page:50 },
-        { title:"الحوار الثاني: الحياء والعفة", page:54 },
-        { title:"الحوار الثالث: الأمانة", page:63 },
-        { title:"الحوار الرابع: الرحمة", page:68 },
-        { title:"الحوار الخامس: العدل والظلم", page:76 },
-        { title:"الحوار السادس: الحلم", page:82 },
-        { title:"الحوار السابع: إسبال الثوب وإعفاء اللحية", page:87 }
+        { title:"الحوار الأول: حوار طالب ومعلمه", page:50, studyRank:7, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"الحوار الثاني: الحياء والعفة", page:54, studyRank:5, examEvidence:{ questions:1, papers:1, years:"2018-2019" } },
+        { title:"الحوار الثالث: الأمانة", page:63, studyRank:6, examEvidence:{ questions:1, papers:1, years:"2024-2025" } },
+        { title:"الحوار الرابع: الرحمة", page:68, studyRank:8, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"الحوار الخامس: العدل والظلم", page:76, studyRank:2, examEvidence:{ questions:4, papers:4, years:"2018-2019 / 2024-2025" } },
+        { title:"الحوار السادس: الحلم", page:82, studyRank:9, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"الحوار السابع: إسبال الثوب وإعفاء اللحية", page:87, studyRank:10, examEvidence:{ questions:0, papers:0, years:"" } }
       ]}
     ]
   }
@@ -282,27 +282,27 @@ OUTLINE.math = {
   note: "المحتوى من كتاب الوزارة الرسمي وليس كتابًا أزهريًا. مقرر امتحان الأزهر قد لا يغطي كل فصول كتاب الوزارة، فراجع معهدها. الفهرس منقول من صفحة محتويات الكتاب (ص iv).",
   units: [
     { title:"الوحدة الأولى: الأعداد والعمليات عليها", page:2, lessons:[
-      { title:"1-1 قوى القوى", page:2 },
-      { title:"1-2 المعادلات الأسية", page:7 }
+      { title:"1-1 قوى القوى", page:2, studyRank:7, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"1-2 المعادلات الأسية", page:7, studyRank:8, examEvidence:{ questions:0, papers:0, years:"" } }
     ]},
     { title:"الوحدة الثانية: الجبر", page:14, lessons:[
-      { title:"2-1 الدالة التربيعية", page:14 },
-      { title:"2-2 مجموعة الأصفار الحقيقية لدوال كثيرات الحدود", page:22 },
-      { title:"2-3 دوال الكسور الجبرية النسبية", page:27 },
-      { title:"2-4 المجال المشترك وتساوي دوال الكسور الجبرية النسبية", page:33 },
-      { title:"2-5 العمليات على الكسور الجبرية النسبية", page:38 }
+      { title:"2-1 الدالة التربيعية", page:14, studyRank:2, examEvidence:{ questions:6, papers:5, years:"2018-2019 / 2025-2026" } },
+      { title:"2-2 مجموعة الأصفار الحقيقية لدوال كثيرات الحدود", page:22, studyRank:4, examEvidence:{ questions:4, papers:3, years:"2018-2019" } },
+      { title:"2-3 دوال الكسور الجبرية النسبية", page:27, studyRank:9, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"2-4 المجال المشترك وتساوي دوال الكسور الجبرية النسبية", page:33, studyRank:10, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"2-5 العمليات على الكسور الجبرية النسبية", page:38, studyRank:11, examEvidence:{ questions:0, papers:0, years:"" } }
     ]},
     { title:"الوحدة الثالثة: الهندسة", page:48, lessons:[
-      { title:"3-1 تشابه المضلعات", page:48 },
-      { title:"3-2 تشابه المثلثات", page:55 },
-      { title:"3-3 التمدد", page:62 },
-      { title:"3-4 النسب المثلثية للزاوية الحادة", page:68 },
-      { title:"3-5 النسب المثلثية لبعض الزوايا الخاصة", page:74 },
-      { title:"3-6 العلاقة بين ميلي المستقيمين المتوازيين والمتعامدين", page:80 },
-      { title:"3-7 معادلة الخط المستقيم", page:86 }
+      { title:"3-1 تشابه المضلعات", page:48, studyRank:12, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"3-2 تشابه المثلثات", page:55, studyRank:5, examEvidence:{ questions:1, papers:1, years:"2018-2019" } },
+      { title:"3-3 التمدد", page:62, studyRank:13, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"3-4 النسب المثلثية للزاوية الحادة", page:68, studyRank:6, examEvidence:{ questions:1, papers:1, years:"2018-2019" } },
+      { title:"3-5 النسب المثلثية لبعض الزوايا الخاصة", page:74, studyRank:14, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"3-6 العلاقة بين ميلي المستقيمين المتوازيين والمتعامدين", page:80, studyRank:15, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"3-7 معادلة الخط المستقيم", page:86, studyRank:1, examEvidence:{ questions:11, papers:7, years:"2018-2019" } }
     ]},
     { title:"الوحدة الرابعة: الإحصاء", page:96, lessons:[
-      { title:"4-1 مقاييس التشتت", page:96 }
+      { title:"4-1 مقاييس التشتت", page:96, studyRank:3, examEvidence:{ questions:4, papers:4, years:"2018-2019 / 2025-2026" } }
     ]}
   ]
 };
@@ -315,26 +315,26 @@ OUTLINE.social = {
   note: "المحتوى من كتاب الوزارة الرسمي وليس كتابًا أزهريًا. مقرر امتحان الأزهر قد لا يغطي كل فصول كتاب الوزارة، فراجع معهدها. الفهرس منقول من صفحة المحتويات (ص ٥–٦ من الكتاب).",
   units: [
     { title:"الوحدة الأولى: الملاحم الطبيعية والحضارية لقارات العالم الجديد", page:10, lessons:[
-      { title:"الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد", page:10 },
-      { title:"الدرس الثاني: الحضارات القديمة في الأمريكيتين", page:20 },
-      { title:"الدرس الثالث: الكشوف الجغرافية لقارات العالم الجديد", page:26 },
+      { title:"الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد", page:10, studyRank:1, examEvidence:{ questions:13, papers:11, years:"2015-2016 / 2016-2017 / 2018-2019 / 2025-2026" } },
+      { title:"الدرس الثاني: الحضارات القديمة في الأمريكيتين", page:20, studyRank:7, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"الدرس الثالث: الكشوف الجغرافية لقارات العالم الجديد", page:26, studyRank:8, examEvidence:{ questions:0, papers:0, years:"" } },
       { title:"تقييم ختامي على الوحدة الأولى", page:34 }
     ]},
     { title:"الوحدة الثانية: مصر في عصر «محمد علي» وخلفائه", page:38, lessons:[
-      { title:"الدرس الأول: تولية «محمد علي» حكم مصر وتثبيت دعائم حكمه", page:38 },
-      { title:"الدرس الثاني: «محمد علي» وبناء الدولة الحديثة في مصر", page:44 },
-      { title:"الدرس الثالث: مصر في عصر خلفاء «محمد علي»", page:52 },
+      { title:"الدرس الأول: تولية «محمد علي» حكم مصر وتثبيت دعائم حكمه", page:38, studyRank:2, examEvidence:{ questions:5, papers:4, years:"2018-2019 / 2025-2026" } },
+      { title:"الدرس الثاني: «محمد علي» وبناء الدولة الحديثة في مصر", page:44, studyRank:9, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"الدرس الثالث: مصر في عصر خلفاء «محمد علي»", page:52, studyRank:6, examEvidence:{ questions:1, papers:1, years:"2018-2019" } },
       { title:"تقييم ختامي على الوحدة الثانية", page:60 }
     ]},
     { title:"الوحدة الثالثة: النُّظم البيئية في قارات العالم الجديد", page:64, lessons:[
-      { title:"الدرس الأول: نُظم الغابات والحشائش في قارات العالم الجديد", page:64 },
-      { title:"الدرس الثاني: النُّظم البيئية الصحراوية والمائية", page:72 },
-      { title:"الدرس الثالث: التغير المناخي وتأثيره على النُّظم البيئية", page:80 },
+      { title:"الدرس الأول: نُظم الغابات والحشائش في قارات العالم الجديد", page:64, studyRank:4, examEvidence:{ questions:3, papers:3, years:"2018-2019 / 2025-2026" } },
+      { title:"الدرس الثاني: النُّظم البيئية الصحراوية والمائية", page:72, studyRank:10, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"الدرس الثالث: التغير المناخي وتأثيره على النُّظم البيئية", page:80, studyRank:11, examEvidence:{ questions:0, papers:0, years:"" } },
       { title:"تقييم ختامي على الوحدة الثالثة", page:88 }
     ]},
     { title:"الوحدة الرابعة: الحركة الوطنية في مواجهة الاحتلال البريطاني", page:92, lessons:[
-      { title:"الدرس الأول: الثورة العرابية وبداية الاحتلال البريطاني لمصر", page:92 },
-      { title:"الدرس الثاني: كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)", page:100 },
+      { title:"الدرس الأول: الثورة العرابية وبداية الاحتلال البريطاني لمصر", page:92, studyRank:5, examEvidence:{ questions:3, papers:3, years:"2018-2019" } },
+      { title:"الدرس الثاني: كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)", page:100, studyRank:3, examEvidence:{ questions:4, papers:4, years:"2018-2019" } },
       { title:"تقييم ختامي على الوحدة الرابعة", page:106 },
       { title:"المراجعة العامة على الفصل الدراسي الأول", page:108 }
     ]}
@@ -362,44 +362,44 @@ OUTLINE.advanced = {
   note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
   units: [
       { title:"Human Brain", page:2, lessons:[
-        { title:"The Wonders of the Human Brain", page:2 },
-        { title:"Keep Your Brain Healthy", page:9 },
-        { title:"A Sound Mind in a Sound Body", page:16 }
+        { title:"The Wonders of the Human Brain", page:2, studyRank:10, examEvidence:{ questions:2, papers:2, years:"2025-2026" } },
+        { title:"Keep Your Brain Healthy", page:9, studyRank:6, examEvidence:{ questions:6, papers:5, years:"2025-2026" } },
+        { title:"A Sound Mind in a Sound Body", page:16, studyRank:8, examEvidence:{ questions:4, papers:4, years:"2025-2026" } }
       ]},
       { title:"The Holy Mosque", page:24, lessons:[
-        { title:"The Holy Mosque", page:24 },
-        { title:"Pilgrimage - Hajj", page:32 },
-        { title:"Al-Masjid an-Nabawi", page:40 }
+        { title:"The Holy Mosque", page:24, studyRank:15, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"Pilgrimage - Hajj", page:32, studyRank:16, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"Al-Masjid an-Nabawi", page:40, studyRank:17, examEvidence:{ questions:0, papers:0, years:"" } }
       ]},
       { title:"The Smart World Around You", page:48, lessons:[
-        { title:"Technology in our Daily Life", page:48 },
-        { title:"Modern Technology in Education", page:55 },
-        { title:"Modern Technology and Life Aspects", page:61 }
+        { title:"Technology in our Daily Life", page:48, studyRank:3, examEvidence:{ questions:8, papers:7, years:"2025-2026" } },
+        { title:"Modern Technology in Education", page:55, studyRank:4, examEvidence:{ questions:7, papers:6, years:"2025-2026" } },
+        { title:"Modern Technology and Life Aspects", page:61, studyRank:18, examEvidence:{ questions:0, papers:0, years:"" } }
       ]},
       { title:"Time Management", page:68, lessons:[
-        { title:"Time Management", page:68 },
-        { title:"Mastering Time Management", page:76 },
-        { title:"Time Management Significance", page:84 }
+        { title:"Time Management", page:68, studyRank:2, examEvidence:{ questions:15, papers:12, years:"2018-2019 / 2025-2026" } },
+        { title:"Mastering Time Management", page:76, studyRank:19, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"Time Management Significance", page:84, studyRank:20, examEvidence:{ questions:0, papers:0, years:"" } }
       ]},
       { title:"Study Smart not Hard", page:92, lessons:[
-        { title:"Understanding Your Learning Style", page:92 },
-        { title:"Smart Study Techniques", page:99 },
-        { title:"Effective Note-Taking", page:106 }
+        { title:"Understanding Your Learning Style", page:92, studyRank:9, examEvidence:{ questions:3, papers:3, years:"2018-2019 / 2025-2026" } },
+        { title:"Smart Study Techniques", page:99, studyRank:5, examEvidence:{ questions:11, papers:5, years:"2025-2026" } },
+        { title:"Effective Note-Taking", page:106, studyRank:11, examEvidence:{ questions:2, papers:2, years:"2025-2026" } }
       ]},
       { title:"Artificial Intelligence", page:114, lessons:[
-        { title:"Exploring AI Technologies", page:114 },
-        { title:"The Future of AI: Opportunities, Challenges", page:122 },
-        { title:"Unveiling AI Magic: Everyday Applications", page:130 }
+        { title:"Exploring AI Technologies", page:114, studyRank:21, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"The Future of AI: Opportunities, Challenges", page:122, studyRank:7, examEvidence:{ questions:0, papers:5, years:"5" } },
+        { title:"Unveiling AI Magic: Everyday Applications", page:130, studyRank:22, examEvidence:{ questions:0, papers:0, years:"" } }
       ]},
       { title:"Protecting our Environment", page:140, lessons:[
-        { title:"Tackling Plastic Waste", page:140 },
-        { title:"Recycling plastic for a greener future", page:148 },
-        { title:"The Impact of Plastic Pollution", page:159 }
+        { title:"Tackling Plastic Waste", page:140, studyRank:23, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"Recycling plastic for a greener future", page:148, studyRank:13, examEvidence:{ questions:1, papers:1, years:"2025-2026" } },
+        { title:"The Impact of Plastic Pollution", page:159, studyRank:24, examEvidence:{ questions:0, papers:0, years:"" } }
       ]},
       { title:"Integrity", page:168, lessons:[
-        { title:"Integrity in Islam: A path to Excellence", page:168 },
-        { title:"The Pillars of Integrity: Building Character", page:176 },
-        { title:"The Role of Personal Integrity in Life and Work", page:185 }
+        { title:"Integrity in Islam: A path to Excellence", page:168, studyRank:14, examEvidence:{ questions:1, papers:1, years:"2025-2026" } },
+        { title:"The Pillars of Integrity: Building Character", page:176, studyRank:12, examEvidence:{ questions:2, papers:2, years:"2018-2019 / 2025-2026" } },
+        { title:"The Role of Personal Integrity in Life and Work", page:185, studyRank:1, examEvidence:{ questions:25, papers:18, years:"2018-2019 / 2025-2026" } }
       ]}
   ]
 };
@@ -410,9 +410,9 @@ OUTLINE.quran = {
   note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
   units: [
       { title:"المنهج", page:21, lessons:[
-        { title:"تحفيظ: سورة المائدة من أول السورة إلى الآية ٢٦", page:21 },
-        { title:"تحفيظ: سورة المائدة من الآية ٢٧ إلى الآية ٥٠", page:21 },
-        { title:"تحفيظ: سورة المائدة من الآية ٥١ إلى الآية ٦٦", page:21 }
+        { title:"تحفيظ: سورة المائدة من أول السورة إلى الآية ٢٦", page:21, studyRank:1, examEvidence:{ questions:11, papers:5, years:"2018-2019 / 2025-2026" } },
+        { title:"تحفيظ: سورة المائدة من الآية ٢٧ إلى الآية ٥٠", page:21, studyRank:4, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"تحفيظ: سورة المائدة من الآية ٥١ إلى الآية ٦٦", page:21, studyRank:5, examEvidence:{ questions:0, papers:0, years:"" } }
       ]}
   ]
 };
@@ -422,10 +422,10 @@ OUTLINE.tajweed = {
   verified: false,
   note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
   units: [
-      { title:"المنهج", page:7, lessons:[
-        { title:"تجويد: باب الوقف والابتداء من أوله إلى نهايته", page:7 },
-        { title:"تجويد: باب المقطوع والموصول من أوله إلى نهايته (بنس و ما)", page:7 },
-        { title:"تجويد: من ثاني عشر (في ما) إلى واحد وعشرون (آلت وحين)", page:7 }
+      { title:"المنهج", page:102, lessons:[
+        { title:"تجويد: باب الوقف والابتداء من أوله إلى نهايته", page:102, note:"الصفحة المطبوعة في «بغية الطالبين» طبعة ١٤٤٦هـ (١٥٦ صفحة). الخطة تطلب طبعة ٢٠٢٥/٢٠٢٦ أو أحدث، والمنشور أقدم.", studyRank:3, examEvidence:{ questions:2, papers:2, years:"2018-2019" } },
+        { title:"تجويد: باب المقطوع والموصول من أوله إلى نهايته (بنس و ما)", page:109, note:"الصفحة المطبوعة ١٠٩ في «بغية الطالبين».", studyRank:6, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"تجويد: من ثاني عشر (في ما) إلى واحد وعشرون (آلت وحين)", page:109, note:"داخل باب المقطوع والموصول (ص ١٠٩ المطبوعة)؛ الصفحة الدقيقة للشاهد لم تُحدد بالعين.", studyRank:2, examEvidence:{ questions:3, papers:3, years:"2025-2026" } }
       ]}
   ]
 };

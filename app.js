@@ -3,6 +3,9 @@
   "use strict";
 
   var STORE_KEY = "azhar-teacher-v1";
+  /* أرقام عربية للعرض — app-screens.js عنده arD لكنه مش في نطاق الملف ده */
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); }); }
   var state = {
     route: "home",
     settings: { track: "model", madhhab: "shafii", oralQuran: "", oralArabic: "" },
@@ -506,10 +509,26 @@
         h += '<div class="unit" data-unit="' + i + '"><div class="unit-head"><strong>' + esc(u.title) + '</strong>' +
           '<span class="badge muted">' + (u.page ? "ص " + u.page : "—") + '</span></div><div class="unit-body">';
         if (u.note) h += '<p class="hint">' + esc(u.note) + '</p>';
-        (u.lessons || []).forEach(function (l, li) {
+        /* ترتيب الدراسة: الدروس اللي ليها studyRank الأول (من ملف ترتيب الدراسة)،
+           والباقي بترتيب الكتاب. المفتاح بيفضل رقم الدرس الأصلي عشان الجسم ما يتلخبطش. */
+        var ordered = (u.lessons || []).map(function (l, li) { return { l: l, li: li }; });
+        ordered.sort(function (a, b) {
+          var ra = typeof a.l.studyRank === "number" ? a.l.studyRank : null;
+          var rb = typeof b.l.studyRank === "number" ? b.l.studyRank : null;
+          if (ra === null && rb === null) return a.li - b.li;
+          if (ra === null) return 1;
+          if (rb === null) return -1;
+          return ra - rb;
+        });
+        ordered.forEach(function (pair) {
+          var l = pair.l, li = pair.li;
           var key = id + ':' + i + ':' + li;
           var has = !!LESSONS[key];
-          h += '<div class="lesson"><span>' + esc(l.title) + '</span><span class="pg">ص ' + l.page +
+          var ev = l.examEvidence;
+          var evLine = (ev && (ev.questions || ev.papers))
+            ? '<span class="badge muted" style="margin-inline-start:6px">ظهر في ' + arNum(ev.questions) + ' سؤال في ' + arNum(ev.papers) + ' ورقة</span>'
+            : '';
+          h += '<div class="lesson"><span>' + esc(l.title) + evLine + '</span><span class="pg">ص ' + l.page +
             (has ? ' · <button class="go" data-lesson="' + key + '">افتح</button>' : '') + '</span></div>';
         });
         h += '<div style="margin-top:12px"><button class="go" data-focus="' + id + '" data-unit-index="' + i + '">وضع التركيز</button></div>';
@@ -1156,6 +1175,18 @@
     if (!L) return;
     document.getElementById("focus-title").textContent = L.title;
     var body = '<h2>' + esc(L.title) + '</h2>';
+    /* سطر الدليل: الدرس ده ظهر في كام سؤال وكام ورقة امتحان حقيقية */
+    var evd = null;
+    try {
+      var pp = String(key).split(":"), oo = (window.OUTLINE || {})[pp[0]];
+      var uu = oo && oo.units && oo.units[Number(pp[1])];
+      var ll = uu && uu.lessons && uu.lessons[Number(pp[2])];
+      evd = ll && ll.examEvidence;
+    } catch (e) { evd = null; }
+    if (evd && (evd.questions || evd.papers)) {
+      body += '<p class="hint" style="margin:0 0 12px">ظهر في ' + arNum(evd.questions) + ' سؤال في ' + arNum(evd.papers) + ' ورقة' +
+        (evd.years ? ' — ' + esc(evd.years) : '') + '</p>';
+    }
     body += '<div class="card">';
     (L.summary || []).forEach(function (p) { body += '<p style="margin:0 0 14px">' + esc(p) + '</p>'; });
     body += '</div>';
