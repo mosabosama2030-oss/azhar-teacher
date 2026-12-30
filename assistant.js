@@ -284,6 +284,7 @@
       var rq = 0;
       Object.keys(d.tf).forEach(function (t) { if ((ix.df[t] || 0) <= Math.max(2, ix.n * 0.03) && uniq.indexOf(t) < 0) rq++; });
       if (rq) sc *= 1 / (1 + 0.03 * rq);
+      if (d.qtype === "essay" && uniq.length <= 5 && !/اشرح|اذكر|بين|عدد|وضح|علل|قارن/.test(normalize(q))) sc *= 0.6;
       if (d.kind === "lesson") sc *= 1.12;
       if (opts.preferSimple && d.simple) sc *= 1.4;
       if (opts.kind && d.kind !== opts.kind) sc *= 0.35;
