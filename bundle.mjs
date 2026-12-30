@@ -45,10 +45,14 @@ const fdir = join(root, "assets", "fonts");
 /* البنوك: كل ملفات data-bank-* تدخل البناء، مش قائمة مكتوبة بالإيد.
    البنوك القديمة (a/b/c) تعيد بناء الكائن بـObject.assign فلازم تتقدّم على غيرها،
    والباقي بيضيف على الموجود، فترتيبه بينه وبين نفسه أبجدي رقمي (m1 قبل m10). */
-const isBank = (f) => /^data-bank-[a-z0-9]+\.js$/.test(f);
+const isBank = (f) => /^data-bank-[a-z0-9-]+\.js$/.test(f);
 const bankKey = (f) => {
-  const m = /^data-bank-([a-z]+)(\d*)\.js$/.exec(f);
-  return [m[1], m[2] ? parseInt(m[2], 10) : 0];
+  /* أسماء البنوك الجديدة فيها شرطة (data-bank-english-expand.js) فالتقسيم هنا
+     بالاسم نفسه: الأساس = الاسم من غير الأرقام اللي في آخره. */
+  const m = /^data-bank-([a-z0-9-]+)\.js$/.exec(f);
+  const s = m ? m[1] : f;
+  const num = /(\d+)$/.exec(s);
+  return [s.replace(/\d+$/, ""), num ? parseInt(num[1], 10) : 0];
 };
 const bankFiles = readdirSync(root).filter(isBank);
 const assignStyle = (f) => read(f).includes("Object.assign(window.QUIZZES");
