@@ -20,9 +20,9 @@ window.SUBJECTS = [
   { id:"osoul2", name:"أصول الدين — التفسير والتوحيد", icon:"🕌", weight:6, status:"verified",
     examIds:["osoul2"],
     books:[{ title:"أصول الدين — الصف الثالث الإعدادي (كتاب الطالب)", url:"https://mtrl.azhar.gov.eg/education/books-2026/prep/%D8%A7%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A.pdf" }]},
-  { id:"science", name:"العلوم العامة والصحة", icon:"⚗", weight:6, weak:true, status:"pending", examIds:["science"], books:[] },
-  { id:"social", name:"الدراسات الاجتماعية", icon:"🗺", weight:5, status:"pending", examIds:["social"], books:[] },
-  { id:"math", name:"الرياضيات", icon:"∑", weight:7, weak:true, algebra:true, status:"pending", examIds:["math"], books:[] },
+  { id:"science", name:"العلوم العامة والصحة", icon:"⚗", weight:6, weak:true, status:"partial", examIds:["science"], books:[] },
+  { id:"social", name:"الدراسات الاجتماعية", icon:"🗺", weight:5, status:"partial", examIds:["social"], books:[] },
+  { id:"math", name:"الرياضيات", icon:"∑", weight:7, weak:true, algebra:true, status:"partial", examIds:["math"], books:[] },
   { id:"english", name:"اللغة الأجنبية (الإنجليزية)", icon:"A", weight:7, weak:true, status:"verified",
     examIds:["english"],
     books:[{ title:"خطة توزيع المنهج الرسمية (اللغة الإنجليزية)", url:"https://mtrl.azhar.gov.eg/education/" },
@@ -31,7 +31,7 @@ window.SUBJECTS = [
     examIds:["culture"],
     books:[{ title:"الثقافة الإسلامية — الصف الثالث الإعدادي", url:"https://mtrl.azhar.gov.eg/education/books-2025/prep/prep3/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9.pdf" }]},
   { id:"quran", name:"القرآن الكريم وتجويده", icon:"﷽", weight:6, weak:true, status:"pending", examIds:["quran"], books:[] },
-  { id:"computer", name:"الكمبيوتر وتكنولوجيا المعلومات", icon:"⌘", weight:3, status:"pending", examIds:["computer"], books:[] },
+  { id:"computer", name:"الكمبيوتر وتكنولوجيا المعلومات", icon:"⌘", weight:3, status:"partial", examIds:["computer"], books:[] },
   { id:"art", name:"التربية الفنية", icon:"🎨", weight:2, status:"pending", examIds:["art"], books:[] },
   { id:"advanced", name:"المستوى الرفيع", icon:"★", weight:5, weak:true, status:"pending", examIds:["advanced"], optional:true, books:[] }
 ];
