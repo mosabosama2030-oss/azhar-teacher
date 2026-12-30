@@ -1,0 +1,97 @@
+name: speech-probe
+
+# فحص يدوي (مش بيفتح لوحده): بيقيس قراءة السؤال والإجابة على ويندوز الحقيقي.
+# السبب إنه يدوي: بيحمّل صوت عربي (تحميل من مايكروسوفت) وبيشغّل إلكترون بصوت —
+# تقيل ومش محتاجينه مع كل push. بيتشغّل من Actions › speech-probe › Run workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: real Windows speech check
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build the offline file and unpack the assets
+        run: node bundle.mjs
+
+      - name: Which TTS voices does a clean English Windows have?
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $sapi = (New-Object System.Speech.Synthesis.SpeechSynthesizer).GetInstalledVoices() |
+            ForEach-Object { $_.VoiceInfo.Name + ' | ' + $_.VoiceInfo.Culture }
+          "SAPI5 voices before: $($sapi -join '; ')" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          Get-WindowsCapability -Online -Name 'Language.TextToSpeech*' |
+            Select-Object Name, State | Format-Table -AutoSize | Out-String |
+            Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Install the Arabic (Egypt) speech voice
+        shell: pwsh
+        run: |
+          $c = Get-WindowsCapability -Online -Name 'Language.TextToSpeech*' |
+            Where-Object { $_.Name -like '*ar-EG*' }
+          if (-not $c) { "no ar-EG speech capability found on this image" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append; exit 0 }
+          Add-WindowsCapability -Online -Name $c.Name
+          Add-Type -AssemblyName System.Speech
+          $after = (New-Object System.Speech.Synthesis.SpeechSynthesizer).GetInstalledVoices() |
+            ForEach-Object { $_.VoiceInfo.Name + ' | ' + $_.VoiceInfo.Culture }
+          "SAPI5 voices after: $($after -join '; ')" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          "OneCore voices:" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens' |
+            ForEach-Object { $_.PSChildName } | Out-String |
+            Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Speak the same text offline with the Windows engine, to WAV
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $ar = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -like 'ar*' } | Select-Object -First 1
+          if (-not $ar) { "no Arabic SAPI voice: cannot render a WAV" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append; exit 0 }
+          $s.SelectVoice($ar.VoiceInfo.Name)
+          $text = [char]0x0623 + [char]0x064A + ' ' + [char]0x0627 + [char]0x0644 + [char]0x0645 + [char]0x062C + [char]0x0645 + [char]0x0648 + [char]0x0639 + [char]0x0627 + [char]0x062A
+          foreach ($rate in 0,2,4,6) {
+            $s.Rate = $rate
+            $wav = Join-Path $env:RUNNER_TEMP "hoda-rate-$rate.wav"
+            $s.SetOutputToWaveFile($wav)
+            $s.Speak('أي المجموعات التالية كلها من أدوات النداء؟ يا أيا، هيا، ها، الهمزة.')
+            $s.SetOutputToNull()
+            $f = Get-Item $wav
+            "rate $rate -> $([math]::Round($f.Length/1024,1)) KB" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          }
+          Get-ChildItem $env:RUNNER_TEMP -Filter 'hoda-rate-*.wav' | Copy-Item -Destination . -Force
+
+      - name: Real app check in Electron (voices, seconds per question, a real click)
+        shell: pwsh
+        run: |
+          npx electron tools/speech-probe.cjs dist/AzharTeacher-offline.html 2>&1 |
+            Tee-Object -FilePath probe.log
+          Select-String -Path probe.log -Pattern 'PROBE_JSON' | ForEach-Object {
+            $_.Line -replace '^.*PROBE_JSON ', '' | Out-File -Encoding utf8 probe.json
+          }
+          if (Test-Path probe.json) {
+            Get-Content probe.json -Raw | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speech-probe
+          path: |
+            probe.log
+            probe.json
+            hoda-rate-*.wav
+            ${{ runner.temp }}/azhar-speech-probe/*.png
+          if-no-files-found: warn
