@@ -526,7 +526,7 @@
           var has = !!LESSONS[key];
           var ev = l.examEvidence;
           var evLine = (ev && (ev.questions || ev.papers))
-            ? '<span class="badge muted" style="margin-inline-start:6px">ظهر في ' + arNum(ev.questions) + ' سؤال في ' + arNum(ev.papers) + ' ورقة</span>'
+            ? '<span class="badge muted" style="margin-inline-start:6px">ظهر في ' + arNum(ev.questions) + ' سؤال' + (ev.papers ? (' في ' + arNum(ev.papers) + ' ورقة') : '')</span>'
             : '';
           h += '<div class="lesson"><span>' + esc(l.title) + evLine + '</span><span class="pg">ص ' + l.page +
             (has ? ' · <button class="go" data-lesson="' + key + '">افتح</button>' : '') + '</span></div>';
@@ -1186,7 +1186,7 @@
       evd = ll && ll.examEvidence;
     } catch (e) { evd = null; }
     if (evd && (evd.questions || evd.papers)) {
-      body += '<p class="hint" style="margin:0 0 12px">ظهر في ' + arNum(evd.questions) + ' سؤال في ' + arNum(evd.papers) + ' ورقة' +
+      body += '<p class="hint" style="margin:0 0 12px">ظهر في ' + arNum(evd.questions) + ' سؤال' + (evd.papers ? (' في ' + arNum(evd.papers) + ' ورقة') : '')' +
         (evd.years ? ' — ' + esc(evd.years) : '') + '</p>';
     }
     body += '<div class="card">';
