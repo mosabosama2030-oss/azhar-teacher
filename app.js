@@ -722,8 +722,17 @@
     state.session = {
       sid: sid, mode: mode, queue: queue, idx: 0, answers: [],
       startedAt: Date.now(), qStart: Date.now(), times: [],
+      sessionId: "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+      checkin: (state.settings && typeof state.settings.checkinToday === "number") ? state.settings.checkinToday : null,
       limitSec: mode === "mock" && mins ? mins * 60 : null
     };
+    state.progress.sessions = state.progress.sessions || [];
+    state.progress.sessions.push({
+      id: state.session.sessionId, subjectId: sid, mode: mode, start: new Date().toISOString(),
+      end: null, abandoned: false, questionsPlanned: queue.length, answered: 0, checkin: state.session.checkin
+    });
+    if (state.progress.sessions.length > 400) state.progress.sessions = state.progress.sessions.slice(-400);
+    save();
     state.route = "session";
     render();
   }
@@ -824,13 +833,109 @@
     bind();
   }
 
+  /* معرّف الدرس: من السؤال لو موجود، وإلا صفحة ثابتة داخل المادة (نفس المفتاح اللي بتبنيه فهارس التحليلات) */
+  function lessonIdOf(it) {
+    if (!it) return null;
+    if (it.lessonId) return it.lessonId;
+    var pg = (it.page || "").replace(/\s+/g, "");
+    return it.subjectId + ":p:" + (pg || "عام");
+  }
+
+  /* متوسط زمن الدرس من تاريخها — أساس النجوم النسبية */
+  function lessonMedianMs(subjectId, lessonId) {
+    var arr = [];
+    (state.log || []).forEach(function (r) {
+      if (r.subjectId !== subjectId || r.lessonId !== lessonId || !r.ms) return;
+      arr.push(r.ms);
+    });
+    if (arr.length < 5) return null;
+    arr.sort(function (a, b) { return a - b; });
+    var m = Math.floor(arr.length / 2);
+    return arr.length % 2 ? arr[m] : Math.round((arr[m - 1] + arr[m]) / 2);
+  }
+
+  /* ٣ سريع وصح · ٢ صح بزمن عادي · ١ صح بطيء · ٠ غلط (ولا يُعرض له نجم) */
+  function starsFor(correct, ms, median) {
+    if (!correct) return 0;
+    if (!median) return 2;
+    if (ms <= median * 0.6) return 3;
+    if (ms >= median * 1.8) return 1;
+    return 2;
+  }
+
   function recordAttempt(rec) {
     rec.at = new Date().toISOString();
+    if (rec.ms == null && rec.secs != null) rec.ms = Math.round(rec.secs * 1000);
+    if (rec.ms == null) rec.ms = 0;
+    rec.lessonId = rec.lessonId || lessonIdOf(questionByCode(rec.code));
+    var ss = state.session;
+    if (ss) {
+      if (!rec.sessionId) rec.sessionId = ss.sessionId;
+      if (rec.checkin == null) rec.checkin = ss.checkin;
+    }
+    if (rec.attemptNo == null) {
+      var n = 0;
+      (state.log || []).forEach(function (r) { if (r.code === rec.code) n++; });
+      rec.attemptNo = n + 1;
+    }
+    if (rec.afterExplanation == null) rec.afterExplanation = rec.attemptNo > 1;
+    rec.stars = starsFor(!!rec.correct, rec.ms, lessonMedianMs(rec.subjectId, rec.lessonId));
     state.log = state.log || [];
     state.log.push(rec);
     if (state.log.length > 5000) state.log = state.log.slice(-5000);
+    /* تجميع يومي للنجوم عشان تقرير الأسبوع يقدر يورّي الفرق */
+    var day = rec.at.slice(0, 10);
+    var st = state.progress.stars = state.progress.stars || {};
+    var d = st[day] = st[day] || { n: 0, stars: 0, bySubject: {} };
+    d.n++; d.stars += rec.stars;
+    var bs = d.bySubject[rec.subjectId] = d.bySubject[rec.subjectId] || { n: 0, stars: 0 };
+    bs.n++; bs.stars += rec.stars;
+    /* عدّاد محاولات السؤال (لتقدير صعوبته من تاريخها) */
+    var qs = state.progress.qstats = state.progress.qstats || {};
+    var q = qs[rec.code] = qs[rec.code] || { n: 0, ok: 0, msSum: 0 };
+    q.n++; if (rec.correct) q.ok++; q.msSum += rec.ms;
+    if (ss) {
+      var sess = (state.progress.sessions || []).filter(function (x) { return x.id === ss.sessionId; })[0];
+      if (sess) { sess.answered = (sess.answered || 0) + 1; }
+    }
     save();
   }
+
+  /* إغلاق الجلسة: اكتمال أو انسحاب */
+  function closeSession(abandoned) {
+    var ss = state.session; if (!ss) return;
+    var sess = (state.progress.sessions || []).filter(function (x) { return x.id === ss.sessionId; })[0];
+    if (sess) { sess.end = new Date().toISOString(); sess.abandoned = !!abandoned; }
+    save();
+  }
+
+  /* فهرس الدروس لكل مادة: الدروس الحقيقية + صفحات البنك، بنفس المفاتيح اللي في السجل */
+  function lessonIndex() {
+    var out = {};
+    function push(sid, id, title) {
+      out[sid] = out[sid] || [];
+      for (var i = 0; i < out[sid].length; i++) if (out[sid][i].id === id) return;
+      out[sid].push({ id: id, title: title || id });
+    }
+    Object.keys(window.LESSONS || {}).forEach(function (k) {
+      var sid = k.split(":")[0];
+      push(sid, k, (window.LESSONS[k] || {}).title);
+    });
+    Object.keys(QUIZZES || {}).forEach(function (sid) {
+      (QUIZZES[sid].questions || []).forEach(function (q) {
+        push(sid, lessonIdOf(Object.assign({ subjectId: sid }, q)), q.page ? ("صفحة " + q.page) : "عام");
+      });
+    });
+    return out;
+  }
+
+  window.AZHAR_LOG = {
+    answers: function () { return state.log || []; },
+    sessions: function () { return state.progress.sessions || []; },
+    lessonIndex: lessonIndex,
+    stars: function () { return state.progress.stars || {}; },
+    qstats: function () { return state.progress.qstats || {}; }
+  };
 
   function logStats() {
     var bySub = {}, total = 0, right = 0;
@@ -1208,6 +1313,11 @@
 
   function render() {
     if (window.__qc) { clearInterval(window.__qc); window.__qc = null; }
+    /* لو خرجت من الجلسة قبل ما تخلص، تتسجل منسحبة */
+    if (state.session && state.route !== "session" && !state.session.done) {
+      try { closeSession(true); } catch (e) {}
+      state.session = null;
+    }
     try { if (location.hash.slice(1) !== state.route) history.replaceState(null, "", "#" + state.route); } catch (e) {}
     if (state.route.indexOf("subject:") === 0) return viewSubject(state.route.split(":")[1]);
     if (state.route.indexOf("quiz:") === 0) return viewQuiz(state.route.split(":")[1]);
