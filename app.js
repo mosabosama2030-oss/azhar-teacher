@@ -791,12 +791,12 @@
     view.style.justifyContent = "flex-start";
     header(ss.navRoute || "quizzes", ss.title || ((ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid)));
     if (ss.done) return viewSessionSummary();
+    var P = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) ? window.AZHAR_PRESSURE.adapt() : null;
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
       ' · ' + (ss.mode === "mock" ? 'وضع الامتحان: بدون تصحيح قبل التسليم' : (ss.mode === "essay" ? 'وضع المقالي: كتابة ثم تقييم بالنموذج' : 'وضع التدريب: التصحيح بعد كل سؤال')) +
       (ss.limitSec && (!P || P.showTimer) ? ' · زمن الورقة ' + Math.round(ss.limitSec / 60) + ' دقيقة' : '') + '</div>' +
       (P && !P.showTimer ? '' : '<div id="qclock" class="clock"></div>') + '</div>';
     var answered = ss.answers.length > ss.idx;
-    var P = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) ? window.AZHAR_PRESSURE.adapt() : null;
     var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0 && !ss.noCheckin && ss.mode !== "essay")
       ? window.AZHAR_PRESSURE.checkinCard() : "";
     if (ciCard) h += ciCard;
@@ -884,6 +884,17 @@
     view.innerHTML = h;
     bind();
     startQuizClock({ startedAt: ss.startedAt, qStart: ss.qStart }, ss.limitSec ? ss.limitSec / 60 : paperMinutes(ss.sid), total);
+  }
+
+  /* الخطوة للين السؤال اللي بعده في الجلسة. واحدة للكل، عشان الزر ما يفضلش ميت
+     في شاشة ويشتغل في تانية. */
+  function sessionNext() {
+    var ss = state.session;
+    if (!ss || ss.done) return;
+    ss.idx++;
+    ss.qStart = Date.now();
+    if (ss.idx >= ss.queue.length) ss.done = true;
+    render();
   }
 
   function viewSessionSummary() {
@@ -1386,6 +1397,16 @@
     if (b) {
       e.preventDefault();
       startSession(b.getAttribute("data-start"), b.getAttribute("data-mode"));
+      return;
+    }
+    /* زر «السؤال التالي» في الجلسة (data-snext): كان مربوطًا في app-ext.js جوّه شاشة
+       السجل بس، فكان الزر في شاشة الجلسة نفسها بلا مستمع وما بيعملش حاجة. الربط هنا
+       بيغطي كل شاشة فيها الزر: التدريب، الامتحان التجريبي، ليلة الامتحان، مراجعة نهائية،
+       لمّ المنهج، وتدريب المقالي. */
+    var nx = t.closest("[data-snext]");
+    if (nx) {
+      e.preventDefault();
+      sessionNext();
       return;
     }
     var o = t.closest("[data-sopt]");
