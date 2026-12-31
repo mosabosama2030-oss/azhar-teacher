@@ -364,52 +364,32 @@ OUTLINE.art = {
 
 OUTLINE.advanced = {
   termScope: "term1",
-  verified: false,
-  note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
+  book: "ENGLISH for Al-Azhar — Practice Book, Units 5-8 (G09_PB_5-8-2025), Preparatory Three",
+  verified: true,
+  note: "الفهرس من صفحة المحتويات في كتاب التدريبات الرسمي نفسه: الوحدات ٥–٨، كل وحدة ثلاثة دروس، وأرقام الصفحات مطبوعة في الكتاب ومقروءة بالعين. أسئلة المادة تُكتب من نصوص هذه الصفحات.",
   units: [
-      { title:"Human Brain", page:2, lessons:[
-        { title:"The Wonders of the Human Brain", page:2, studyRank:10, examEvidence:{ questions:2, papers:2, years:"2025-2026" } },
-        { title:"Keep Your Brain Healthy", page:9, studyRank:6, examEvidence:{ questions:6, papers:5, years:"2025-2026" } },
-        { title:"A Sound Mind in a Sound Body", page:16, studyRank:8, examEvidence:{ questions:4, papers:4, years:"2025-2026" } }
-      ]},
-      { title:"The Holy Mosque", page:24, lessons:[
-        { title:"The Holy Mosque", page:24, studyRank:15, examEvidence:{ questions:0, papers:0, years:"" } },
-        { title:"Pilgrimage - Hajj", page:32, studyRank:16, examEvidence:{ questions:0, papers:0, years:"" } },
-        { title:"Al-Masjid an-Nabawi", page:40, studyRank:17, examEvidence:{ questions:0, papers:0, years:"" } }
-      ]},
-      { title:"The Smart World Around You", page:48, lessons:[
-        { title:"Technology in our Daily Life", page:48, studyRank:3, examEvidence:{ questions:8, papers:7, years:"2025-2026" } },
-        { title:"Modern Technology in Education", page:55, studyRank:4, examEvidence:{ questions:7, papers:6, years:"2025-2026" } },
-        { title:"Modern Technology and Life Aspects", page:61, studyRank:18, examEvidence:{ questions:0, papers:0, years:"" } }
-      ]},
-      { title:"Time Management", page:68, lessons:[
-        { title:"Time Management", page:68, studyRank:2, examEvidence:{ questions:15, papers:12, years:"2018-2019 / 2025-2026" } },
-        { title:"Mastering Time Management", page:76, studyRank:19, examEvidence:{ questions:0, papers:0, years:"" } },
-        { title:"Time Management Significance", page:84, studyRank:20, examEvidence:{ questions:0, papers:0, years:"" } }
-      ]},
-      { title:"Study Smart not Hard", page:92, lessons:[
-        { title:"Understanding Your Learning Style", page:92, studyRank:9, examEvidence:{ questions:3, papers:3, years:"2018-2019 / 2025-2026" } },
-        { title:"Smart Study Techniques", page:99, studyRank:5, examEvidence:{ questions:11, papers:5, years:"2025-2026" } },
-        { title:"Effective Note-Taking", page:106, studyRank:11, examEvidence:{ questions:2, papers:2, years:"2025-2026" } }
-      ]},
-      { title:"Artificial Intelligence", page:114, lessons:[
-        { title:"Exploring AI Technologies", page:114, studyRank:21, examEvidence:{ questions:0, papers:0, years:"" } },
-        { title:"The Future of AI: Opportunities, Challenges", page:122, studyRank:7, examEvidence:{ questions:0, papers:5, years:"5" } },
-        { title:"Unveiling AI Magic: Everyday Applications", page:130, studyRank:22, examEvidence:{ questions:0, papers:0, years:"" } }
-      ]},
-      { title:"Protecting our Environment", page:140, lessons:[
-        { title:"Tackling Plastic Waste", page:140, studyRank:23, examEvidence:{ questions:0, papers:0, years:"" } },
-        { title:"Recycling plastic for a greener future", page:148, studyRank:13, examEvidence:{ questions:1, papers:1, years:"2025-2026" } },
-        { title:"The Impact of Plastic Pollution", page:159, studyRank:24, examEvidence:{ questions:0, papers:0, years:"" } }
-      ]},
-      { title:"Integrity", page:168, lessons:[
-        { title:"Integrity in Islam: A path to Excellence", page:168, studyRank:14, examEvidence:{ questions:1, papers:1, years:"2025-2026" } },
-        { title:"The Pillars of Integrity: Building Character", page:176, studyRank:12, examEvidence:{ questions:2, papers:2, years:"2018-2019 / 2025-2026" } },
-        { title:"The Role of Personal Integrity in Life and Work", page:185, studyRank:1, examEvidence:{ questions:25, papers:18, years:"2018-2019 / 2025-2026" } }
-      ]}
+    { title:"Study Smart not Hard", page:84, lessons:[
+      { title:"Understanding Your Learning Style", page:84, studyRank:9, examEvidence:{ questions:3, papers:3, years:"2018-2019 / 2025-2026" } },
+      { title:"Smart Study Techniques", page:89, studyRank:5, examEvidence:{ questions:11, papers:5, years:"2025-2026" } },
+      { title:"Effective Note-Taking", page:93, studyRank:11, examEvidence:{ questions:2, papers:2, years:"2025-2026" } }
+    ]},
+    { title:"Artificial Intelligence", page:101, lessons:[
+      { title:"Exploring AI Technologies", page:101, studyRank:21, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"The Future of AI: Opportunities, Challenges", page:106, studyRank:7, examEvidence:{ questions:0, papers:5, years:"5" } },
+      { title:"Unveiling AI Magic: Everyday Applications", page:112, studyRank:22, examEvidence:{ questions:0, papers:0, years:"" } }
+    ]},
+    { title:"Protecting our Environment", page:120, lessons:[
+      { title:"Tackling Plastic Waste", page:120, studyRank:23, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"Recycling plastic for a greener future", page:124, studyRank:13, examEvidence:{ questions:1, papers:1, years:"2025-2026" } },
+      { title:"The Impact of Plastic Pollution", page:128, studyRank:24, examEvidence:{ questions:0, papers:0, years:"" } }
+    ]},
+    { title:"Integrity", page:135, lessons:[
+      { title:"Integrity in Islam: A path to Excellence", page:135, studyRank:14, examEvidence:{ questions:1, papers:1, years:"2025-2026" } },
+      { title:"The Pillars of Integrity: Building Character", page:139, studyRank:12, examEvidence:{ questions:2, papers:2, years:"2018-2019 / 2025-2026" } },
+      { title:"The Role of Personal Integrity in Life and Work", page:143, studyRank:1, examEvidence:{ questions:25, papers:18, years:"2018-2019 / 2025-2026" } }
+    ]}
   ]
 };
-
 OUTLINE.quran = {
   termScope: "term1",
   verified: false,
