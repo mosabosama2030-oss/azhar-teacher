@@ -1348,7 +1348,7 @@
     } else if (u && u.note) body += '<p class="muted">' + esc(u.note) + '</p>';
     body += '<p class="muted" style="margin-top:26px;font-size:14px">اقرأ الدرس من الكتاب الرسمي، وعلّم الجلسة لما تخلص. Esc للخروج.</p>';
     document.getElementById("focus-body").innerHTML = body;
-    extraLabs.forEach(function (lid) {
+    if (false) extraLabs.forEach(function (lid) { /* neutralised: placed in the wrong function */
       var ln = document.querySelector('#focus-body [data-science-lab="' + lid + '"]');
       var lab = window.AzharScience && window.AzharScience.labs && window.AzharScience.labs[lid];
       if (ln && lab && lab.mount) { try { lab.mount(ln); } catch (e) {} }
@@ -1541,6 +1541,11 @@
     document.getElementById("focus-body").innerHTML = body;
     try {
       var wid2 = (page && page.widget) || ("widget-" + String(key).replace(/:/g, "-"));
+      extraLabs.forEach(function (lid) {
+        var ln = document.querySelector('#focus-body [data-science-lab="' + lid + '"]');
+        var lab = window.AzharScience && window.AzharScience.labs && window.AzharScience.labs[lid];
+        if (ln && lab && lab.mount) { try { lab.mount(ln); } catch (e) {} }
+      });
       var wn2 = document.querySelector('#focus-body [data-science-widget="' + wid2 + '"]');
       extraWidgets.forEach(function (wid) {
         var en = document.querySelector('#focus-body [data-science-widget="' + wid + '"]');
