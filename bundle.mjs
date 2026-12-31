@@ -175,7 +175,7 @@ if (!Object.keys(figureData).length) {
       if (existsSync(gsrc)) {
         mkdirSync(gdst, { recursive: true });
         for (const f of readdirSync(gsrc)) {
-          if (!/\\.(css|js|json|svg|png|jpg)$/i.test(f)) continue;
+          if (!/\.(css|js|json|svg|png|jpg)$/i.test(f)) continue;
           writeFileSync(join(gdst, f), readFileSync(join(gsrc, f)));
         }
         console.log("graphics copied to dist/assets/graphics");
