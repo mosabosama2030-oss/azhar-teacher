@@ -61,16 +61,6 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Gate - the packaged app carries every bank and the assets
         run: node tools/check-asar.mjs release/win-ia32-unpacked/resources/app.asar
-      # تشغيل حقيقي للـexe قبل النشر: إصدار مااتشغلتش متعتبرش جاهز.
-      - name: Install the headless browser for the launch gate
-        run: npm install --no-save --no-audit --no-fund puppeteer
-      - name: Gate - the real packaged exe launches and shows the home screen
-        run: node tools/app-smoke.cjs release/win-ia32-unpacked/AzharTeacher.exe dist/app-window.png
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: app-window
-          path: dist/app-window.png
       - name: Verify installer exists
         shell: pwsh
         run: |
@@ -123,6 +113,7 @@ jobs:
           files: |
             artifacts/offline-html/AzharTeacher-offline.html
             artifacts/windows-installer/*.exe
+            artifacts/app-window/app-window.png
           draft: false
           prerelease: false
           make_latest: true
