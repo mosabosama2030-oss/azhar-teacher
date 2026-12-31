@@ -189,6 +189,19 @@ if (!Object.keys(figureData).length) {
         }
         console.log("photos copied to dist/assets/photos");
       }
+      /* صوت الأنيميشن: assets/audio/<layer>/*.mp3 — بيتنسخ زي الصور بالظبط. */
+      const asrc = join(root, "assets", "audio"), adst = join(root, "dist", "assets", "audio");
+      if (existsSync(asrc)) {
+        for (const sub of readdirSync(asrc, { withFileTypes: true })) {
+          if (!sub.isDirectory()) continue;
+          mkdirSync(join(adst, sub.name), { recursive: true });
+          for (const f of readdirSync(join(asrc, sub.name))) {
+            if (!/\.(mp3|wav|ogg|m4a)$/i.test(f)) continue;
+            writeFileSync(join(adst, sub.name, f), readFileSync(join(asrc, sub.name, f)));
+          }
+        }
+        console.log("audio copied to dist/assets/audio");
+      }
       const sciSrc = join(root, "assets", "graphics-science.js");
       if (existsSync(sciSrc)) {
         writeFileSync(join(root, "dist", "assets", "graphics-science.js"), readFileSync(sciSrc));
