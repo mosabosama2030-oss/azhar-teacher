@@ -63,13 +63,23 @@ function readState(root) {
   try {
     if (!fs.existsSync(p.state)) return null;
     return JSON.parse(fs.readFileSync(p.state, "utf8"));
-  } catch (e) { return null; }
+  } catch (e) {
+    /* الملف الأساسي اتلف (قفل مفاجئ أو نسخة جديدة وقعت وسط الكتابة): نرجع للنسخة الاحتياطية
+       بدل ما نبدأ من صفر ونضيّع تقدم الطالبة. */
+    try {
+      if (fs.existsSync(p.state + ".bak")) return JSON.parse(fs.readFileSync(p.state + ".bak", "utf8"));
+    } catch (e2) {}
+    return null;
+  }
 }
 
 function writeState(root, obj) {
   var p = ensureTree(root);
   var tmp = p.state + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(obj, null, 2), "utf8");
+  /* نسخة احتياطية من آخر حالة سليمة قبل الاستبدال، عشان الترقية أو أي عطل في الكتابة
+     ما يضيّعش تقدم الطالبة. */
+  try { if (fs.existsSync(p.state)) fs.copyFileSync(p.state, p.state + ".bak"); } catch (e) {}
   fs.renameSync(tmp, p.state);
   return p.state;
 }
