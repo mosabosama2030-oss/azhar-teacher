@@ -36,6 +36,9 @@
     var Q = window.QUIZZES || {}, quiz = Q[quizId];
     var item = quiz && (quiz.questions || [])[idx];
     if (!item) return null;
+    /* كود مثبّت صريح على السؤال: يُفضَّل على الهاش المحسوب من النص، فأي تصحيح
+       نصي بعد كده ما يضيّعش تقدّم الطالبة على السؤال. */
+    if (item.stableCode) return item.stableCode;
     return codeFor(quiz.subjectId || quizId, item.q);
   };
 
