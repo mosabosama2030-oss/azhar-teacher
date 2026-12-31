@@ -808,6 +808,63 @@
 
     ctx.globalAlpha = 1;
     ctx.restore();
+
+    if (S.fs) this.drawCaption(ctx, W, H);
+  };
+
+  /* كابشن محروق جوه المشهد — بيظهر في وضع ملء الشاشة فقط (الشرح لازم يتقري) */
+  Atom.prototype.capText = function () {
+    var S = this.S;
+    if (S.sel) {
+      var sn = SHELL[S.sel.s];
+      var ord = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس'][S.sel.s] || '';
+      return 'الإلكترون ده في مدار ' + sn + ' — ' + ord + ' مدار من الداخل، وفيه ' + plEl(S.sel.n) + '.';
+    }
+    var i;
+    for (i = 0; i < NARR.length; i++) if (NARR[i].id === S.capId) return NARR[i].text;
+    return '';
+  };
+
+  Atom.prototype.drawCaption = function (ctx, W, H) {
+    var txt = this.capText();
+    if (!txt) return;
+    var fs = Math.max(14, Math.min(17, W * 0.041));
+    ctx.save();
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 ' + fs.toFixed(1) + 'px "Segoe UI", Tahoma, system-ui, sans-serif';
+    var maxW = W - 44, words = txt.split(' '), lines = [], cur = '', i, test;
+    for (i = 0; i < words.length; i++) {
+      test = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+      else cur = test;
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > 3) lines = lines.slice(0, 3);
+    var lh = fs * 1.5;
+    var barH = lines.length * lh + 22;
+    var barY = H - barH - 14;
+    ctx.globalAlpha = 0.82;
+    ctx.fillStyle = 'rgba(4,26,21,0.9)';
+    var r = 14, x0 = 12, w0 = W - 24;
+    ctx.beginPath();
+    ctx.moveTo(x0 + r, barY);
+    ctx.lineTo(x0 + w0 - r, barY);
+    ctx.quadraticCurveTo(x0 + w0, barY, x0 + w0, barY + r);
+    ctx.lineTo(x0 + w0, barY + barH - r);
+    ctx.quadraticCurveTo(x0 + w0, barY + barH, x0 + w0 - r, barY + barH);
+    ctx.lineTo(x0 + r, barY + barH);
+    ctx.quadraticCurveTo(x0, barY + barH, x0, barY + barH - r);
+    ctx.lineTo(x0, barY + r);
+    ctx.quadraticCurveTo(x0, barY, x0 + r, barY);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#f7f4ec';
+    for (i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], W / 2, barY + 11 + lh * (i + 0.5));
+    }
+    ctx.restore();
   };
 
   /* ------------------------------ الكلام ------------------------------ */
