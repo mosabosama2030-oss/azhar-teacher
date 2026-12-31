@@ -55,10 +55,12 @@
     var h = document.createElement('h3');
     h.style.cssText = 'margin:0 0 6px;font-size:17px;color:#efdca6';
     h.textContent = TITLES[id] || 'أنيميشن';
+    h.setAttribute('data-fs-hide', '1');
     var n = document.createElement('p');
     n.className = 'hint';
     n.style.cssText = 'margin:0 0 10px;line-height:1.8';
     n.textContent = NOTES[id] || '';
+    n.setAttribute('data-fs-hide', '1');
     var host = document.createElement('div');
     host.className = 'azh-anim-host';
     host.setAttribute('data-science-lab', id);
