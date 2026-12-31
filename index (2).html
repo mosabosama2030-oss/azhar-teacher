@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معلمة الأزهر — الصف الثالث الإعدادي</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-1.css">
+<link rel="stylesheet" href="theme-2.css">
+<link rel="stylesheet" href="theme-3.css">
+<link rel="stylesheet" href="theme-4.css">
+<link rel="stylesheet" href="art.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44"><path d="M32 4l4.2 10.5L47 12l-5 9.6L51 30l-11 2.4L36 43h-8l-4-10.6L13 30l9-8.4L17 12l10.8 2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="52" r="4" fill="currentColor"/></svg>
+      </div>
+      <div class="brand-text">
+        <strong>معلمة الأزهر</strong>
+        <span>الصف الثالث الإعدادي · ترم أول</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button data-route="home" class="nav-item is-active"><span class="ic">◆</span> الرئيسية</button>
+      <button data-route="schedule" class="nav-item"><span class="ic">▤</span> جدول الامتحانات</button>
+      <button data-route="plan" class="nav-item"><span class="ic">◷</span> خطة المراجعة</button>
+      <button data-route="subjects" class="nav-item"><span class="ic">❖</span> المواد</button>
+      <button data-route="tests" class="nav-item"><span class="ic">✎</span> الاختبارات</button>
+      <button data-route="quizzes" class="nav-item"><span class="ic">▦</span> بنك الأسئلة</button>
+      <button data-route="review" class="nav-item"><span class="ic">⟳</span> مراجعة النهاردة<span class="nav-count" id="review-nav-count" hidden></span></button>
+      <button data-ext-route="papers" class="nav-item"><span class="ic">▥</span> نماذج الامتحانات</button>
+      <button data-ext-route="coverage" class="nav-item"><span class="ic">▨</span> تغطية المنهج</button>
+      <button data-route="predict" class="nav-item"><span class="ic">◈</span> المتوقع</button>
+      <button data-route="videos" class="nav-item"><span class="ic">▷</span> خلاصة الفيديوهات</button>
+      <button data-route="external" class="nav-item"><span class="ic">▤</span> مراجعات الكتب الخارجية</button>
+      <button data-route="log" class="nav-item"><span class="ic">☰</span> السجل</button>
+      <button data-route="export" class="nav-item"><span class="ic">⤓</span> التصدير والملفات</button>
+      <button data-route="assistant" class="nav-item"><span class="ic">✦</span> المساعد</button>
+      <button data-route="progress" class="nav-item"><span class="ic">▮</span> التقدم</button>
+      <button data-route="weekreport" class="nav-item"><span class="ic">▤</span> تقريري</button>
+      <button data-route="settings" class="nav-item"><span class="ic">⚙</span> الإعدادات</button>
+      <button data-route="how" class="nav-item"><span class="ic">؟</span> كيف يعمل</button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="chip" id="side-countdown">—</div>
+      <button class="ghost-btn" id="settings-btn">إعدادات</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="page-title">الرئيسية</div>
+      <div class="topbar-actions">
+        <span class="pill" id="track-pill">—</span>
+        <button class="icon-btn" id="focus-btn" title="وضع التركيز">⛶</button>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<div class="focus-overlay" id="focus-overlay" hidden>
+  <div class="focus-bar">
+    <span id="focus-title">وضع التركيز</span>
+    <div>
+      <span class="focus-timer" id="focus-timer">00:00</span>
+      <button class="icon-btn light" id="focus-exit" title="خروج">✕</button>
+    </div>
+  </div>
+  <div class="focus-body" id="focus-body"></div>
+</div>
+
+<div class="modal" id="settings-modal" hidden>
+  <div class="modal-card">
+    <h3>الإعدادات</h3>
+    <label class="field">
+      <span>المعهد</span>
+      <select id="set-track">
+        <option value="regular">معهد عادي</option>
+        <option value="model">نموذجي / خاص</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>مذهب الفقه المقرر</span>
+      <select id="set-madhhab">
+        <option value="hanafi">حنفي</option>
+        <option value="shafii">شافعي</option>
+        <option value="maliki">مالكي</option>
+      </select>
+    </label>
+    <p class="hint">الاختيار بيغيّر كتاب الفقه الظاهر في المواد، وبيضيف امتحان المستوى الرفيع لو المعهد نموذجي.</p>
+    <div class="modal-actions">
+      <button class="primary-btn" id="settings-save">حفظ</button>
+      <button class="ghost-btn" id="settings-cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="data-config.js"></script>
+<script src="art.js"></script>
+<script src="data-themes.js"></script>
+<script src="speech.js"></script>
+<script src="data-timetable.js"></script>
+<script src="data-subjects.js"></script>
+<script src="data-content.js"></script>
+<script src="data-lessons.js"></script>
+<script src="data-lessons-fiqh.js"></script>
+<script src="data-lessons-fiqh-b1.js"></script>
+<script src="data-lessons-fiqh-b2.js"></script>
+<script src="data-lessons-fiqh-b3.js"></script>
+<script src="data-lessons-fiqh-b4.js"></script>
+<!-- banks:start -->
+<script src="data-bank-a.js"></script>
+<script src="data-bank-a2.js"></script>
+<script src="data-bank-a3.js"></script>
+<script src="data-bank-b.js"></script>
+<script src="data-bank-c.js"></script>
+<script src="data-bank-c2.js"></script>
+<script src="data-bank-rw.js"></script>
+<script src="data-bank-advanced-unit1.js"></script>
+<script src="data-bank-arabic1-expand.js"></script>
+<script src="data-bank-arabic2-expand.js"></script>
+<script src="data-bank-art-official.js"></script>
+<script src="data-bank-computer-official.js"></script>
+<script src="data-bank-culture-official.js"></script>
+<script src="data-bank-d.js"></script>
+<script src="data-bank-e.js"></script>
+<script src="data-bank-english-expand.js"></script>
+<script src="data-bank-english-official.js"></script>
+<script src="data-bank-english-uncovered.js"></script>
+<script src="data-bank-f.js"></script>
+<script src="data-bank-fiqh-gaps.js"></script>
+<script src="data-bank-fiqhexpand.js"></script>
+<script src="data-bank-g.js"></script>
+<script src="data-bank-h.js"></script>
+<script src="data-bank-i.js"></script>
+<script src="data-bank-j.js"></script>
+<script src="data-bank-k.js"></script>
+<script src="data-bank-l.js"></script>
+<script src="data-bank-m.js"></script>
+<script src="data-bank-m1.js"></script>
+<script src="data-bank-m2.js"></script>
+<script src="data-bank-m3.js"></script>
+<script src="data-bank-m4.js"></script>
+<script src="data-bank-m5.js"></script>
+<script src="data-bank-m6.js"></script>
+<script src="data-bank-m7.js"></script>
+<script src="data-bank-m8.js"></script>
+<script src="data-bank-math-expand.js"></script>
+<script src="data-bank-mutalaa-official.js"></script>
+<script src="data-bank-n.js"></script>
+<script src="data-bank-nahw-official.js"></script>
+<script src="data-bank-o.js"></script>
+<script src="data-bank-o2.js"></script>
+<script src="data-bank-o3.js"></script>
+<script src="data-bank-o4.js"></script>
+<script src="data-bank-o5.js"></script>
+<script src="data-bank-o6.js"></script>
+<script src="data-bank-o7.js"></script>
+<script src="data-bank-o8.js"></script>
+<script src="data-bank-os1.js"></script>
+<script src="data-bank-os2.js"></script>
+<script src="data-bank-p.js"></script>
+<script src="data-bank-p2.js"></script>
+<script src="data-bank-p3.js"></script>
+<script src="data-bank-p4.js"></script>
+<script src="data-bank-p5.js"></script>
+<script src="data-bank-p6.js"></script>
+<script src="data-bank-p7.js"></script>
+<script src="data-bank-p8.js"></script>
+<script src="data-bank-q.js"></script>
+<script src="data-bank-q2.js"></script>
+<script src="data-bank-q3.js"></script>
+<script src="data-bank-q4.js"></script>
+<script src="data-bank-q5.js"></script>
+<script src="data-bank-q6.js"></script>
+<script src="data-bank-q7.js"></script>
+<script src="data-bank-q8.js"></script>
+<script src="data-bank-q9.js"></script>
+<script src="data-bank-q10.js"></script>
+<script src="data-bank-r.js"></script>
+<script src="data-bank-r2.js"></script>
+<script src="data-bank-r3.js"></script>
+<script src="data-bank-r4.js"></script>
+<script src="data-bank-r5.js"></script>
+<script src="data-bank-r6.js"></script>
+<script src="data-bank-r7.js"></script>
+<script src="data-bank-r8.js"></script>
+<script src="data-bank-r9.js"></script>
+<script src="data-bank-r10.js"></script>
+<script src="data-bank-r11.js"></script>
+<script src="data-bank-r12.js"></script>
+<script src="data-bank-s.js"></script>
+<script src="data-bank-s2.js"></script>
+<script src="data-bank-s3.js"></script>
+<script src="data-bank-s4.js"></script>
+<script src="data-bank-s5.js"></script>
+<script src="data-bank-s6.js"></script>
+<script src="data-bank-s7.js"></script>
+<script src="data-bank-s8.js"></script>
+<script src="data-bank-s9.js"></script>
+<script src="data-bank-s10.js"></script>
+<script src="data-bank-s11.js"></script>
+<script src="data-bank-s12.js"></script>
+<script src="data-bank-s13.js"></script>
+<script src="data-bank-s14.js"></script>
+<script src="data-bank-sci.js"></script>
+<script src="data-bank-soc.js"></script>
+<script src="data-bank-t.js"></script>
+<script src="data-bank-t2.js"></script>
+<script src="data-bank-t3.js"></script>
+<script src="data-bank-t4.js"></script>
+<script src="data-bank-t5.js"></script>
+<script src="data-bank-t6.js"></script>
+<script src="data-bank-t7.js"></script>
+<script src="data-bank-u.js"></script>
+<script src="data-bank-u2.js"></script>
+<script src="data-bank-u3.js"></script>
+<script src="data-bank-u4.js"></script>
+<script src="data-bank-u5.js"></script>
+<script src="data-bank-v.js"></script>
+<script src="data-bank-v2.js"></script>
+<script src="data-bank-v3.js"></script>
+<script src="data-bank-v4.js"></script>
+<script src="data-bank-v5.js"></script>
+<script src="data-bank-v6.js"></script>
+<script src="data-bank-v7.js"></script>
+<script src="data-bank-v8.js"></script>
+<script src="data-bank-v9.js"></script>
+<script src="data-bank-v10.js"></script>
+<script src="data-bank-w.js"></script>
+<script src="data-bank-w2.js"></script>
+<script src="data-bank-z.js"></script>
+<script src="data-bank-z2.js"></script>
+<script src="data-bank-z3.js"></script>
+<script src="data-bank-z4.js"></script>
+<script src="data-bank-z5.js"></script>
+<!-- banks:end -->
+<script src="data-normalize.js"></script>
+<script src="data-stable-ids.js"></script>
+<script src="data-model-papers.js"></script>
+<script src="data-past-papers.js"></script>
+<script src="app-screens.js"></script>
+<script src="data-videos.js"></script>
+<script src="data-external.js"></script>
+<script src="data-items.js"></script>
+<script src="data-simple.js"></script>
+<script src="assistant.js"></script>
+<script src="data-analytics.js"></script>
+<script src="data-planner.js"></script>
+<script src="data-exam-evidence.js"></script>
+<script src="app.js"></script>
+<script src="review.js"></script>
+<script src="app-ext.js"></script>
+<script src="mock-exam.js"></script>
+<script src="advisor.js"></script>
+<script src="pressure.js"></script>
+<script src="report.js"></script>
+<script src="app-export.js"></script>
+<script src="search.js"></script>
+<script src="tests-sections.js"></script>
+</body>
+</html>
