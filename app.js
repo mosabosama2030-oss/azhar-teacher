@@ -1348,6 +1348,11 @@
     } else if (u && u.note) body += '<p class="muted">' + esc(u.note) + '</p>';
     body += '<p class="muted" style="margin-top:26px;font-size:14px">اقرأ الدرس من الكتاب الرسمي، وعلّم الجلسة لما تخلص. Esc للخروج.</p>';
     document.getElementById("focus-body").innerHTML = body;
+    extraLabs.forEach(function (lid) {
+      var ln = document.querySelector('#focus-body [data-science-lab="' + lid + '"]');
+      var lab = window.AzharScience && window.AzharScience.labs && window.AzharScience.labs[lid];
+      if (ln && lab && lab.mount) { try { lab.mount(ln); } catch (e) {} }
+    });
     try {
       var wnode = document.querySelector('#focus-body [data-science-widget="' + widgetId + '"]');
       if (wnode && window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[widgetId]) {
@@ -1506,6 +1511,19 @@
       body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">جرّب بنفسك</h3>';
       if (hasWidget) body += '<div data-science-widget="' + esc(widgetId) + '"></div>';
       extraWidgets.forEach(function (wid) { body += '<div data-science-widget="' + esc(wid) + '"></div>'; });
+
+    /* المعامل (lab-*.js): كل معمل بيركّب نفسه لو لقى عنصره في الصفحة، فبنحط له
+       عنصر هنا وننادي mount بعده — من غير كده الملف بيتحمّل وما بيظهرش أبدًا. */
+    var extraLabs = ({
+      "science:0:1": ["lab-matter", "lab-decomposition"],
+      "science:1:0": ["lab-electricity"],
+      "science:2:0": ["lab-genetics"],
+      "science:3:0": ["lab-geology"]
+    })[key] || [];
+    if (extraLabs.length) {
+      body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">معمل الدرس</h3>';
+      extraLabs.forEach(function (lid) { body += '<div data-science-lab="' + esc(lid) + '"></div>'; });
+    }
     }
 
     /* أمثلة من الحياة الواقعية للدرس (window.EXAMPLES) — بلوك بسيط تحت التفاصيل */
