@@ -7,7 +7,8 @@
     header = A.header, bind = A.bind, mmss = A.mmss, minutes = A.minutes, paperMinutes = A.paperMinutes,
     exportLog = A.exportLog, save = A.save, engCfg = A.engCfg, activeExams = A.activeExams,
     srcAllowed = A.srcAllowed, srcTypeOf = A.srcTypeOf,
-    logStats = A.logStats, recordAttempt = A.recordAttempt, startSession = A.startSession, buildPlan = A.buildPlan;
+    logStats = A.logStats, recordAttempt = A.recordAttempt, startSession = A.startSession, buildPlan = A.buildPlan,
+    render = A.render;
 
   /* ---------- طبقة التوقع: قائمة مستقلة عن بنك التدريب ---------- */
   var PRED_TIER = {
@@ -196,14 +197,8 @@
         render();
       });
     });
-    Array.prototype.forEach.call(view.querySelectorAll("[data-snext]"), function (b) {
-      b.addEventListener("click", function () {
-        var ss = state.session; if (!ss) return;
-        ss.idx++; ss.qStart = Date.now();
-        if (ss.idx >= ss.queue.length) { ss.done = true; }
-        render();
-      });
-    });
+    /* [data-snext] بقى له مستمع واحد في app.js (الربط العام) — الربط هنا كان
+       ميت أصلًا لأن شاشة السجل ما فيهاش الزر ده، ولو فضل كان هيزوّد خطوتين مع كل ضغطة. */
     Array.prototype.forEach.call(view.querySelectorAll("[data-again]"), function (b) {
       b.addEventListener("click", function () { startSession(b.getAttribute("data-again"), b.getAttribute("data-mode")); });
     });
