@@ -1275,7 +1275,8 @@
     header("settings", "الإعدادات");
     var spec = settingsSpec(), groups = {}, order = [];
     spec.forEach(function (e) { if (!groups[e.g]) { groups[e.g] = []; order.push(e.g); } groups[e.g].push(e); });
-    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل إعداد هنا يقرأه المحرك فعليًا؛ لا يوجد مفتاح بلا أثر. القيم تُحفظ على الجهاز.</p></div>';
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل إعداد هنا يقرأه المحرك فعليًا؛ لا يوجد مفتاح بلا أثر. القيم تُحفظ على الجهاز.</p>' +
+      '<div style="margin-top:10px"><button class="ghost-btn dark" data-route-go="credits">الحقوق والإسناد (صور العناصر)</button></div></div>';
     order.forEach(function (g) {
       h += '<h2 class="section">' + esc(g) + '</h2><div class="card">';
       if (g === "المصادر") {
@@ -1804,6 +1805,36 @@
     bind();
   }
 
+  /* ---------- صفحة الحقوق والإسناد ----------
+     صور العناصر من ويكيميديا كومنز بتراخيص CC BY / CC BY-SA / FAL / ملكية عامة،
+     والتراخيص دي بتطلب ذكر المصور والترخيص ولينك المصدر جوه التطبيق. */
+  function viewCredits() {
+    header("credits", "الحقوق والإسناد");
+    var EP = window.ELEMENT_PHOTOS || {};
+    var els = EP.elements || {};
+    var h = '<button class="ghost-btn dark" data-route-go="settings" style="margin-bottom:16px">← رجوع للإعدادات</button>';
+    h += '<div class="card tight" style="margin-bottom:14px"><p class="hint" style="margin:0">صور العناصر من ' +
+      esc((EP.meta && EP.meta.source) || 'Wikimedia Commons') + '، والترخيص والمصدر مكتوبين مع كل صورة.</p></div>';
+    var keys = Object.keys(els);
+    if (!keys.length) {
+      h += '<div class="card empty"><div class="big">©</div><div>مفيش صور عناصر محمّلة.</div></div>';
+      view.innerHTML = h; bind(); return;
+    }
+    h += '<div class="card">';
+    keys.forEach(function (k) {
+      var e = els[k] || {};
+      h += '<div style="margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.06)">' +
+        '<strong>' + esc(e.ar || k) + ' (' + esc(e.sym || k) + ')</strong>' +
+        '<div class="hint" style="margin:4px 0 0">المصور: ' + esc(e.author || '—') + ' · الترخيص: ' +
+        (e.licenceUrl ? '<a href="' + esc(e.licenceUrl) + '" target="_blank" rel="noopener">' + esc(e.licence || '') + '</a>' : esc(e.licence || '—')) + '</div>' +
+        (e.source ? '<div class="hint" style="margin:2px 0 0"><a href="' + esc(e.source) + '" target="_blank" rel="noopener">المصدر على ويكيميديا</a></div>' : '') +
+        '</div>';
+    });
+    h += '</div>';
+    view.innerHTML = h;
+    bind();
+  }
+
   function bind() {
     Array.prototype.forEach.call(view.querySelectorAll("[data-subject]"), function (el) {
       el.addEventListener("click", function (ev) {
@@ -2006,6 +2037,7 @@
     if (state.route === "quizzes") return viewQuizzes();
     if (state.route === "errors") return viewErrors();
     if (state.route === "analytics") return viewAnalytics();
+    if (state.route === "credits") return viewCredits();
     if (state.route === "review" || state.route.indexOf("review:") === 0) return window.AZHAR_REVIEW ? window.AZHAR_REVIEW.show() : viewHome();
     if (state.route === "external") return ext("viewExternal");
     if (state.route === "videos") return ext("viewVideos");
