@@ -342,6 +342,7 @@
     this.syncButtons();
 
     /* ملء الشاشة وتغيّر المقاس */
+    root.setAttribute('data-fs-cap-inside', '1');
     root.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
     window.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
     window.addEventListener('azhar:resize', function (ev) {
@@ -389,9 +390,17 @@
   Atom.prototype.resize = function () {
     var S = this.S, box = this.root;
     if (S.fs && S.fs.w > 40 && S.fs.h > 40) {
-      this.applySize(Math.round(S.fs.w), Math.round(S.fs.h), 1.5);
+      var rt = box.getBoundingClientRect();
+      var ct = this.cv.getBoundingClientRect();
+      var inner = Math.max(0, ct.top - rt.top);
+      var avail = Math.round(S.fs.h - Math.max(0, rt.top) - inner - 10);
+      if (avail < 260) avail = Math.round(S.fs.h * 0.6);
+      if (avail > S.fs.h) avail = S.fs.h;
+      this.applySize(Math.round(S.fs.w), avail, 1.5);
+      if (this.capEl) this.capEl.style.display = 'none';
       return;
     }
+    if (this.capEl) this.capEl.style.display = '';
     var w = Math.min(box.clientWidth || 320, 360);
     if (w < 40) w = 320;
     var size = Math.min(w, 340);
@@ -845,8 +854,8 @@
     var lh = fs * 1.5;
     var barH = lines.length * lh + 22;
     var barY = H - barH - 14;
-    ctx.globalAlpha = 0.82;
-    ctx.fillStyle = 'rgba(4,26,21,0.9)';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(6,32,26,0.96)';
     var r = 14, x0 = 12, w0 = W - 24;
     ctx.beginPath();
     ctx.moveTo(x0 + r, barY);
