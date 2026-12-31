@@ -1,0 +1,37 @@
+name: attach-window
+
+# يرفع صورة النافذة على صفحة إصدار موجود بالفعل، من غير ما يعيد البناء.
+# السبب: الصورة بتتولد جوه الـrun، والـartifacts محتاجة توثيق عشان تتحمّل.
+# الصورة على صفحة الإصدار بتبقى رابط عام، وده اللي بيتبعت للمستخدم مع كل إصدار.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'وسم الإصدار الموجود (vX.Y.Z)'
+        required: true
+      run_id:
+        description: 'رقم الـrun اللي فيه artifact اسمه app-window'
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-window
+          path: shot
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload the screenshot to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          ls -l shot
+          gh release upload "${{ inputs.tag }}" shot/app-window.png --clobber --repo "${{ github.repository }}"
+          gh release view "${{ inputs.tag }}" --repo "${{ github.repository }}" --json assets --jq '.assets[] | .name + " " + (.size|tostring)'
