@@ -862,7 +862,7 @@
       type: 0, rx: 0, step: 0,
       playing: false, reduce: !!(mq && mq.matches),
       visible: true, stepStart: 0,
-      narr: null, audio: null, audioBase: '', audioExt: 'mp3', beat: null,
+      narr: null, audio: null, audioBase: 'assets/audio/science/', audioExt: 'mp3', beat: null,
       cur: { heat: 0, glow: 0, tint: 0, ppt: 0, bubbles: 0 },
       target: { heat: 0, glow: 0, tint: 0, ppt: 0, bubbles: 0 },
       pos: {}, to: {},
