@@ -49,35 +49,38 @@ function fail(msg, extra) {
      أي page في أول ثانية، وده اللي وقّع الفحص الأول (كان التطبيق شغال ومفتوح). */
   const puppeteer = require("puppeteer");
   const http = require("node:http");
-  const listTargets = () =>
+  const getJson = (path) =>
     new Promise((resolve) => {
-      const req = http.get({ host: "127.0.0.1", port: PORT, path: "/json/list", timeout: 2000 }, (res) => {
+      const req = http.get({ host: "127.0.0.1", port: PORT, path, timeout: 2000 }, (res) => {
         let body = "";
         res.on("data", (d) => (body += d));
         res.on("end", () => {
-          try { resolve(JSON.parse(body)); } catch (e) { resolve([]); }
+          try { resolve(JSON.parse(body)); } catch (e) { resolve(null); }
         });
       });
-      req.on("error", () => resolve([]));
-      req.on("timeout", () => { req.destroy(); resolve([]); });
+      req.on("error", () => resolve(null));
+      req.on("timeout", () => { req.destroy(); resolve(null); });
     });
 
   let browser = null;
   let page = null;
   let seen = [];
   for (let i = 0; i < 40; i++) {
-    const list = await listTargets();
-    seen = (list || []).map((t) => t.type + " " + t.url);
-    const entry = (list || []).find((t) => t.type === "page" && /index\.html/.test(t.url || ""))
-      || (list || []).find((t) => t.type === "page");
-    if (entry && entry.webSocketDebuggerUrl) {
+    const list = (await getJson("/json/list")) || [];
+    seen = list.map((t) => t.type + " " + t.url);
+    /* الاتصال لازم يكون على endpoint المتصفح نفسه (/json/version)، مش على endpoint
+       صفحة — الاتصال بصفحة بيرجع متصفح من غير أي page. */
+    const version = await getJson("/json/version");
+    const ws = version && version.webSocketDebuggerUrl;
+    if (ws) {
       try {
-        browser = await puppeteer.connect({ browserWSEndpoint: entry.webSocketDebuggerUrl, defaultViewport: null });
-        const pages = await browser.pages();
+        browser = await puppeteer.connect({ browserWSEndpoint: ws, defaultViewport: null });
+        let pages = await browser.pages();
         page = pages.find((p) => /index\.html/.test(p.url())) || pages[0] || null;
         if (!page) {
-          const t = await browser.targets();
-          const pt = t.find((x) => x.type() === "page" && /index\.html/.test(x.url() || "")) || t.find((x) => x.type() === "page");
+          const targets = await browser.targets();
+          const pt = targets.find((x) => x.type() === "page" && /index\.html/.test(x.url() || ""))
+            || targets.find((x) => x.type() === "page");
           if (pt) page = await pt.page();
         }
         if (page) break;
