@@ -29,6 +29,8 @@
     '.' + ON + '>*{flex:0 1 auto;min-width:0}',
     '.' + ON + ' svg,' + '.' + ON + ' canvas,' + '.' + ON + ' .fig-wrap{width:100%!important;max-width:100%!important;height:auto!important;max-height:calc(100dvh - 12px)!important}',
     'html.' + LOCK + ',html.' + LOCK + ' body{overflow:hidden!important}',
+    /* الطبقة اللي بترسم كابشنها جوه الكانفس بنفسها: كابشنها الـHTML بيتخفي. */
+    '[data-fs-cap-inside] .an-atom-cap,[data-fs-cap-inside] [class$="-cap"]{display:none!important}',
     '@media (prefers-reduced-motion: reduce){.' + ON + ' *{animation:none!important;transition:none!important}}',
     '@supports not (height:100dvh){.' + ON + '{height:100vh!important;max-height:100vh!important}}'
   ].join('');
@@ -83,16 +85,23 @@
   function fit(el) {
     var pad = 12;
     var availW = (el.clientWidth || window.innerWidth) - pad;
-    var availH = (el.clientHeight || window.innerHeight) - pad;
+    var capH = el.__fsCapH || 0;
+    var availH = (el.clientHeight || window.innerHeight) - pad - capH;
     var v = visual(el);
     if (!v) return null;
-    /* مخرج يدوي: أي عنصر عليه data-fs-noscale مابنلمسوش. */
-    if (el.querySelector('[data-fs-noscale="1"]')) { clearTransform(v); return { skipped: 'opt-out' }; }
+    /* مخرج يدوي: أي عنصر عليه data-fs-noscale مابنكبّرش بالـtransform، بس بنقصّه
+       على المساحة المتاحة لو طالع بره الشادر. */
+    if (el.querySelector('[data-fs-noscale="1"]')) {
+      clearTransform(v);
+      var c0 = clampScene(el, v, availH, availW);
+      return { skipped: 'opt-out', clamped: c0 };
+    }
     /* لو الطبقة أعادت رسم الكانفس بنفسها على المقاس الكامل، التكبير بيبقى ضرر
        (تكبير فوق رسم معمول صح). بنقارن الأبعاد الخلفية باللي كانت قبل الحدث. */
     if (v.tagName === 'CANVAS' && el.__fsBacking0 && backingOf(el) !== el.__fsBacking0) {
       clearTransform(v);
-      return { skipped: 'layer-redraw' };
+      var c1 = clampScene(el, v, availH, availW);
+      return { skipped: 'layer-redraw', clamped: c1 };
     }
     v.style.removeProperty('transform');
     var r = v.getBoundingClientRect();
@@ -124,6 +133,98 @@
     return block || x.children.length === 0;
   }
 
+  /* الكابشن في الملء: أي عنصر كلاسه فيه توكن بينتهي بـ-cap (.an-atom-cap،
+     .an-bond-cap، .an-rx-cap، .an-redox-cap) بيتثبّت تحت الشاشة بعرضها وبنص أبيض
+     على خلفية غامقة، بدل ما يتشال مع بلوكات الكلام. القاعدة عامة على أي طبقة،
+     دلوقتي وبعدين، من غير ما نلمس كود أي طبقة. الطبقة اللي بترسم كابشنها جوه
+     الكانفس بتعلّم نفسها data-fs-cap-inside فكابشنها الـHTML بيتخفي بدل ما يتثبّت. */
+  var CAPSTYLE = { position: 'fixed', left: '0', right: '0', bottom: '0', top: 'auto',
+                   width: '100%', 'z-index': '7', background: 'rgba(10,22,18,.82)', color: '#fff',
+                   padding: '10px 14px', margin: '0', 'border-radius': '0', 'text-align': 'center',
+                   'max-width': 'none', transform: 'none', 'box-sizing': 'border-box',
+                   'font-size': '14px', 'line-height': '1.5' };
+
+  function capEls(el) {
+    var out = [], all = el.querySelectorAll('[class]');
+    for (var i = 0; i < all.length; i++) {
+      var toks = String(all[i].className || '').split(/\s+/), hit = false;
+      for (var t = 0; t < toks.length; t++) if (/-cap$/.test(toks[t])) hit = true;
+      if (hit) out.push(all[i]);
+    }
+    return out;
+  }
+
+  function pinCaps(el) {
+    var list = capEls(el), capH = 0, inside = !!el.closest('[data-fs-cap-inside]');
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      isolated.push([c, c.style.getPropertyValue('display'), c.style.getPropertyPriority('display')]);
+      if (inside) { c.style.setProperty('display', 'none', 'important'); continue; }
+      c.__fsFix = [];
+      for (var k in CAPSTYLE) {
+        c.__fsFix.push([k, c.style.getPropertyValue(k), c.style.getPropertyPriority(k)]);
+        c.style.setProperty(k, CAPSTYLE[k], 'important');
+      }
+      c.style.setProperty('display', 'block', 'important');
+      capH = Math.max(capH, c.offsetHeight || 0);
+    }
+    el.__fsCapH = capH;
+    el.__fsCapList = list;
+    /* الشريط ثابت فوق المحتوى، فلازم نسيب مساحة تحته وإلا بيغطي آخر سطر في الطبقة. */
+    if (capH && !inside) {
+      el.__fsPadOld = [el.style.getPropertyValue('padding-bottom'), el.style.getPropertyPriority('padding-bottom')];
+      el.style.setProperty('padding-bottom', (capH + 10) + 'px', 'important');
+    }
+    return capH;
+  }
+
+  /* حاوية المشهد في الملء مالهاش تطلع بره الشادر: بنقصّها على المساحة المتاحة
+     (بعد ما الكابشن ياخد مساحته). بنحفظ القيم القديمة ونرجّعها عند الخروج. */
+  function clampScene(el, v, availH, availW) {
+    var box = v.parentElement, save = el.__fsSceneSave;
+    if (box && box !== el && !save) {
+      save = el.__fsSceneSave = [box];
+      var pr = ['max-height', 'overflow', 'height'];
+      box.__fsFix = [];
+      for (var i = 0; i < pr.length; i++) box.__fsFix.push([pr[i], box.style.getPropertyValue(pr[i]), box.style.getPropertyPriority(pr[i])]);
+      box.style.setProperty('overflow', 'hidden', 'important');
+    }
+    if (save) save[0].style.setProperty('max-height', availH + 'px', 'important');
+    var r = v.getBoundingClientRect();
+    /* المساحة الفعلية للمشهد بتبدأ من مكانه هو: العنوان والشرائح اللي فوقه بياخدوا
+       جزء من الشادر، فلو قِسنا على ارتفاع الحاوية بس المشهد بيطلع تحت الشاشة. */
+    var room = Math.min(availH, (window.innerHeight || el.clientHeight) - r.top - 12 - (el.__fsCapH || 0));
+    if (room < 120) room = availH;
+    if (r.height > room + 1 && r.width > 0) {
+      availH = room;
+      var ratio = r.width / r.height;
+      v.style.setProperty('height', availH + 'px', 'important');
+      v.style.setProperty('width', Math.min(Math.round(availH * ratio), availW) + 'px', 'important');
+      v.style.setProperty('max-height', availH + 'px', 'important');
+      return Math.round(availH);
+    }
+    return null;
+  }
+
+  /* بعض الطبقات بتعيد بناء كابشنها بعد ما نثبّته، فبيرجع جوه الأب اللي عنده
+     transform وبيقع في نص الشادر. بنعيد تثبيته في كل قياس. */
+  function repin(el) {
+    var list = el.__fsCapList || [];
+    if (!list.length || el.closest('[data-fs-cap-inside]')) return;
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (!c || !c.parentNode) continue;
+      var r = c.getBoundingClientRect();
+      if (window.innerHeight - r.bottom <= 6 && Math.abs(r.height - c.offsetHeight) < 2) continue;
+      if (c.parentNode !== document.body) {
+        if (!c.__fsHome) c.__fsHome = [c.parentNode, c.nextSibling];
+        document.body.appendChild(c);
+      }
+      for (var k in CAPSTYLE) c.style.setProperty(k, CAPSTYLE[k], 'important');
+      c.style.setProperty('display', 'block', 'important');
+    }
+  }
+
   function isolate(el, on) {
     var i;
     for (i = 0; i < isolated.length; i++) {
@@ -139,7 +240,20 @@
       }
     }
     isolated = [];
-    if (!on) return;
+    /* الكابشن اللي اتنقل لـbody بيرجع مكانه بالظبط جوه الطبقة. */
+    if (!on) {
+      var cl = el.__fsCapList || [];
+      for (i = 0; i < cl.length; i++) {
+        var cc = cl[i];
+        if (cc && cc.__fsHome) {
+          var hm = cc.__fsHome;
+          if (hm[1] && hm[1].parentNode === hm[0]) hm[0].insertBefore(cc, hm[1]);
+          else hm[0].appendChild(cc);
+          cc.__fsHome = null;
+        }
+      }
+      return;
+    }
     var v = visual(el);
     if (!v) return;
     var keep = [];
@@ -163,6 +277,10 @@
       /* العنصر ده عنده transform بيوسّطه (-نص العرض/الارتفاع) فبيطلع فوق الشاشة. */
       f.style.setProperty('transform', 'none', 'important');
     }
+    /* الكابشن بيتثبّت تحت الشاشة (أو بيتخفي لو الطبقة بترسمه جوه الكانفس). */
+    var capList = capEls(el);
+    pinCaps(el);
+    for (i = 0; i < capList.length; i++) keep.push(capList[i]);
     /* عناصر الطالب إنها تختفي في الملء (عنوان الكارت وتلميحه): بتختفي بالكامل. */
     var hid = [];
     var own = el.querySelectorAll('[data-fs-hide]');
@@ -234,6 +352,7 @@
     setTimeout(function () { if (current === el) fire(el, true); }, 30);
     setTimeout(function () { if (current === el) fit(el); }, 80);
     setTimeout(function () { if (current === el) fit(el); }, 400);
+    setTimeout(function () { if (current === el) fit(el); }, 900);
   }
 
   function exit() {
@@ -253,6 +372,20 @@
     var b = el.querySelector('.' + BTN);
     if (b) b.setAttribute('aria-pressed', 'false');
     isolate(el, false);
+    if (el.__fsSceneSave) {
+      var sb = el.__fsSceneSave[0];
+      if (sb && sb.__fsFix) for (var q = 0; q < sb.__fsFix.length; q++) {
+        var kq = sb.__fsFix[q];
+        if (kq[1]) sb.style.setProperty(kq[0], kq[1], kq[2] || ''); else sb.style.removeProperty(kq[0]);
+      }
+      sb.__fsFix = null; el.__fsSceneSave = null;
+    }
+    if (el.__fsPadOld) {
+      if (el.__fsPadOld[0]) el.style.setProperty('padding-bottom', el.__fsPadOld[0], el.__fsPadOld[1] || '');
+      else el.style.removeProperty('padding-bottom');
+      el.__fsPadOld = null;
+    }
+    el.__fsCapH = 0;
     var vs = el.querySelectorAll('canvas,svg');
     for (var j = 0; j < vs.length; j++) {
       vs[j].style.removeProperty('transform');
