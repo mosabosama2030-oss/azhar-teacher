@@ -294,7 +294,7 @@
 
     /* شريط الأقسام */
     '.azl-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;',
-    'background:rgba(247,244,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);',
+    'background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 6px 12px -10px rgba(12,58,45,.45);',
     'scrollbar-width:thin;}',
     '.azl-nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--em2);',
     'font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap;}',
@@ -304,7 +304,7 @@
     '.azl-nav button.on .n{color:var(--gold2);}',
 
     /* الأقسام */
-    '.azl-sec{padding:26px 26px 4px;scroll-margin-top:58px;}',
+    '.azl-sec{padding:26px 26px 4px;scroll-margin-top:80px;}',
     '.azl-sec+.azl-sec{border-top:1px dashed var(--line);margin-top:18px;}',
     '.azl-h{display:flex;align-items:center;gap:10px;margin:0 0 4px;}',
     '.azl-h .k{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;',
