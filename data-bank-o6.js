@@ -53,7 +53,7 @@
     },
     {
       q: "An opinion is defined in the book as:",
-      options: ["a statement that can be proven", "a neutral, objective sentence", "a sentence that can be proven true", "a statement of belief that may or may not be supported by facts"],
+      options: ["a statement that can be proven true or false easily always", "a neutral, objective sentence in the paragraph only always", "a sentence that can be proven true by facts easily always", "a statement of belief that may or may not be supported by facts"],
       answer: 3,
       page: "ص ١١٧",
       explain: "الكتاب: «Opinion: A statement of belief that may or may not be supported by facts but cannot be proven.»"
@@ -74,7 +74,7 @@
     },
     {
       q: "Machine learning is:",
-      options: ["a machine that teaches students", "a program that fixes computers", "a way for computers to get better by learning from examples", "a method that recognises patterns"],
+      options: ["a machine that teaches students in the classroom too", "a program that fixes computers and their problems too", "a way for computers to get better by learning from examples", "a method that recognises patterns in the data only too"],
       answer: 2,
       page: "ص ١١٥",
       explain: "الكتاب: تعريف machine learning: «A way for … to get better by learning from examples.»"
@@ -144,7 +144,7 @@
     },
     {
       q: "In app reviews, “User Interface (UI)” means:",
-      options: ["how easy it is to navigate and use", "the speed of the app", "the price of the app", "the look of the app"],
+      options: ["how easy it is to navigate and use", "the speed of the app on your phone", "the price of the app in the store", "the look of the app and its colours"],
       answer: 0,
       page: "ص ١٢٠",
       explain: "الكتاب: «User Interface (UI): How easy it is to navigate and use.»"
