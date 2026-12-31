@@ -61,6 +61,24 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Gate - the packaged app carries every bank and the assets
         run: node tools/check-asar.mjs release/win-ia32-unpacked/resources/app.asar
+      - name: Install the headless browser for the interactive gates
+        run: npm install --no-save --no-audit --no-fund puppeteer
+      # بوابة «السؤال التالي»: الزر كان ميت في كل جلسات التدريب والامتحان
+      # (المستمع الوحيد كان في app-ext.js جوّه ربط شاشة السجل اللي ما فيهاش الزر).
+      - name: Gate - the next-question button moves the session forward
+        run: node tools/session-next-pass.mjs dist/AzharTeacher-offline.html
+      - name: Extract the packaged app for the interactive gate
+        run: npx --yes @electron/asar extract release/win-ia32-unpacked/resources/app.asar verify-out
+      - name: Gate - the packaged app opens, navigates and scores answers
+        run: node tools/verify-installer.mjs --dir verify-out
+      # تشغيل حقيقي للـexe قبل النشر: إصدار مااتشغلتش متعتبرش جاهز.
+      - name: Gate - the real packaged exe launches and shows the home screen
+        run: node tools/app-smoke.cjs release/win-ia32-unpacked/AzharTeacher.exe dist/app-window.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-window
+          path: dist/app-window.png
       - name: Verify installer exists
         shell: pwsh
         run: |
