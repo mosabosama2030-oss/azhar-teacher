@@ -46,6 +46,28 @@ if (missing.length) {
   for (const f of missing.slice(0, 20)) console.error("  - " + f);
   failed = true;
 }
+/* كل require نسبي في ملفات العملية الرئيسية لازم يكون جوه الحزمة نفسها.
+   السبب: 1.1.5 طلعت للمستخدم وكرشت أول ما فتحت بـ"Cannot find module './export/store.js'"
+   — main.js كان بيطلبه وexport/ مكانش في قائمة build.files أصلًا، والبوابات القديمة
+   كانت بتفتح index.html في متصفح ومش بتشغّل العملية الرئيسية خالص. */
+const mainFiles = ["main.js", "preload.js"].filter((f) => existsSync(join(root, f)));
+const missingRequires = [];
+for (const f of mainFiles) {
+  const src = readFileSync(join(root, f), "utf8");
+  const re = /require\(\s*["'](\.[^"']+)["']\s*\)/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const rel = m[1].replace(/^\.\//, "");
+    const candidates = [rel, rel + ".js", rel + "/index.js"];
+    if (!candidates.some((c) => paths.includes("/" + c))) missingRequires.push(f + " -> " + m[1]);
+  }
+}
+console.log("relative requires in the main process:", mainFiles.length ? "checked " + mainFiles.join(", ") : "no main.js/preload.js");
+if (missingRequires.length) {
+  console.error("\nFAIL: " + missingRequires.length + " required file(s) are not inside the packaged app:");
+  for (const r of missingRequires.slice(0, 20)) console.error("  - " + r);
+  failed = true;
+}
 if (!fonts.length) { console.error("\nFAIL: no fonts in the packaged app (assets/fonts empty)"); failed = true; }
 if (!voice.length) { console.error("\nFAIL: no voice clips in the packaged app (assets/voice empty)"); failed = true; }
 if (failed) process.exit(1);
