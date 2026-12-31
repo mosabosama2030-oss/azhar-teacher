@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Unpack lesson figures
-        run: mkdir -p assets && for z in figures-*.zip; do unzip -oq "$z" -d assets; done && ls assets/figures | head
+        run: mkdir -p assets && for z in figures-*.zip; do unzip -oq "$z" -d assets; done && if [ -f elements.zip ]; then unzip -oq elements.zip -d assets; fi && ls assets/figures | head && ls assets/elements | head -3
       - name: Bundle single-file HTML
         run: node bundle.mjs
       - name: Gate - every bank file is loaded
@@ -68,7 +68,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Unpack lesson figures
         shell: bash
-        run: mkdir -p assets && for z in figures-*.zip; do unzip -oq "$z" -d assets; done && ls assets/figures | head
+        run: mkdir -p assets && for z in figures-*.zip; do unzip -oq "$z" -d assets; done && if [ -f elements.zip ]; then unzip -oq elements.zip -d assets; fi && ls assets/figures | head && ls assets/elements | head -3
       - name: Unpack assets and sync bank list
         run: node bundle.mjs
       - name: Gate - every bank file is loaded
