@@ -1510,164 +1510,8 @@ window.LESSONS = {
   ]
  },
  "advanced:0:0": {
-  "title": "The Wonders of the Human Brain",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الأول من وحدة «دماغ الإنسان» يعرّف الطالب بمفردات جديدة عن الدماغ ووظائفه، ويقرأ نصًا لتحديد الفكرة الرئيسة وصياغتها في عنوان فرعي، ثم يبدأ حوارًا في موضوعات عامة مع متحدثين غير معتادين. ويطبّق قواعد كميات الأسماء غير المعدودة ووحدات قياسها، ويستخدم متلازمات الصفة والاسم."
-  ],
-  "keyPoints": [
-   "تطبيق معاني المفردات الجديدة في سياقها.",
-   "قراءة نص لتحديد الفكرة الرئيسة وصياغتها عنوانًا فرعيًا.",
-   "بدء حوار في موضوعات عامة مع متحدثين جدد.",
-   "استخدام كميات الأسماء غير المعدودة ووحدات قياسها.",
-   "استخدام متلازمات الصفة والاسم لإثراء اللغة."
-  ]
- },
- "advanced:0:1": {
-  "title": "Keep Your Brain Healthy",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثاني ينتقل إلى العناية بالدماغ: مفردات جديدة، وقراءة شعرية لفهم اللغة المجازية، وحوار في موضوعات عامة. ويطبّق كميات الأسماء وأنواعها غير المعدودة، ويكتب تدوينة يومية بأنواع جمل متنوعة وتفاصيل (من، ماذا، أين)."
-  ],
-  "keyPoints": [
-   "فهم اللغة المجازية في نص شعري.",
-   "كتابة تدوينة يومية بأنواع جمل متنوعة وتفاصيل كاملة.",
-   "تطبيق كميات الأسماء غير المعدودة.",
-   "ممارسة الحوار في موضوعات عامة."
-  ]
- },
- "advanced:0:2": {
-  "title": "A Sound Mind in a Sound Body",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثالث يربط صحة العقل بصحة البدن: استماع لتفاصيل محددة في نص منطوق، وتحرير التدوينة لتحسين الصوت والتنظيم واختيار الكلمات. وينتهي بمشروع عن آية قرآنية تتحدث عن الدماغ، فيربط المادة بالقرآن."
-  ],
-  "keyPoints": [
-   "الاستماع لتفاصيل محددة في نص منطوق ممتد.",
-   "تحرير التدوينة لتحسين الأسلوب والتنظيم.",
-   "اختيار الكلمة الصحيحة في السياق الصحيح.",
-   "تنفيذ مشروع عن آية قرآنية تتحدث عن الدماغ."
-  ]
- },
- "advanced:1:0": {
-  "title": "The Holy Mosque",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "أول دروس وحدة «المسجد الحرام»: نص يشرح مكانة المسجد الحرام في الإسلام وتفاصيله، مع بناء جمل بالمتلازمات اللفظية وجدول معجمي. ويطبّق المبني للمجهول المستمر، ويناقش أهمية المسجد الحرام والحج."
-  ],
-  "keyPoints": [
-   "فهم مكانة المسجد الحرام وتفاصيله في الإسلام.",
-   "بناء جمل بالمتلازمات اللفظية باستخدام المعجم الإلكتروني.",
-   "تطبيق صيغ المبني للمجهول المستمر.",
-   "مناقشة أهمية المسجد الحرام والحج.",
-   "كتابة تقرير منظم عن زيارة مكان ذي مكانة دينية."
-  ]
- },
- "advanced:1:1": {
-  "title": "Pilgrimage - Hajj",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثاني عن الحج: مفردات ومناسك، ومناقشة أهميته في الإسلام، وتطبيق الأفعال السببية في الكتابة والتحدث. ويقارن بين المساجد الكبرى تاريخيًا وروحيًا."
-  ],
-  "keyPoints": [
-   "تعريف مفردات الحج ومناسكه.",
-   "شرح أهمية الحج ومناسكه في الإسلام.",
-   "تطبيق الأفعال السببية في الكتابة والتحدث.",
-   "المقارنة بين المساجد الكبرى ومكانتها."
-  ]
- },
- "advanced:1:2": {
-  "title": "Al-Masjid an-Nabawi",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثالث عن المسجد النبوي: مفردات وتفاصيل عن المسجد ومكانته، وتدريب على الاستماع الموجّه، ثم تحدث يقارن بين المسجدين. ويستخدم صيغ المقارنة."
-  ],
-  "keyPoints": [
-   "فهم مفردات المسجد النبوي ومكانته للمسلمين.",
-   "تنمية مهارات الاستماع عبر تدريبات موجّهة.",
-   "التحدث ومشاركة الأفكار في مقارنة بين المسجدين.",
-   "تطبيق صيغ المقارنة."
-  ]
- },
- "advanced:2:0": {
-  "title": "Technology in our Daily Life",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "أول دروس وحدة «العالم الذكي من حولك»: مفردات التقنية في الحياة اليومية، وقراءة لتحديد الفكرة الرئيسة والتفاصيل الداعمة، وتطبيق صيغ المقارنة. مع تدريب على نطق الأصوات الثلاثية (Triphthongs)."
-  ],
-  "keyPoints": [
-   "تطبيق مفردات التقنية في سياقها.",
-   "قراءة لتحديد الفكرة الرئيسة والتفاصيل الداعمة.",
-   "استخدام صيغ المقارنة.",
-   "نطق الأصوات الثلاثية نطقًا صحيحًا."
-  ]
- },
- "advanced:2:1": {
-  "title": "Modern Technology in Education",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثاني عن التقنية في التعليم: قراءة لتحليل كيف يستخدم الكاتب اللغة الإقناعية، وتطبيق صيغ المقارنة، وتدريب على عرض المساعدة والرد عليها في الحوار."
-  ],
-  "keyPoints": [
-   "تحليل استخدام الكاتب للغة الإقناعية.",
-   "تطبيق صيغ المقارنة بدقة.",
-   "عرض المساعدة والرد عليها بأدب.",
-   "استخدام المفردات في السياق الصحيح."
-  ]
- },
- "advanced:2:2": {
-  "title": "Modern Technology and Life Aspects",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثالث يوسّع النظر إلى التقنية في جوانب الحياة: استماع ونطق الأصوات الثلاثية، وتحرير فقرة لعلامات الترقيم واختيار الكلمات. وينتهي بمشروع عن آية قرآنية في شأن التقنية."
-  ],
-  "keyPoints": [
-   "الاستماع ونطق الأصوات الثلاثية.",
-   "تحرير فقرة للترقيم واختيار الكلمات الدقيق.",
-   "تنفيذ مشروع عن آية قرآنية تتناول أهمية التقنية."
-  ]
- },
- "advanced:3:0": {
-  "title": "Time Management",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "أول دروس وحدة «إدارة الوقت»: مفردات جديدة، وقراءة لتحديد تفاصيل حجة في نص إقناعي، وتدريب على تقديم عرض صفي. ويطبّق المضارع التام للتعبير عن خبرات الحياة."
-  ],
-  "keyPoints": [
-   "تحديد تفاصيل الحجة في نص إقناعي.",
-   "التدريب على تقديم عرض صفي.",
-   "تطبيق المضارع التام في خبرات الحياة.",
-   "تطبيق المفردات الجديدة."
-  ]
- },
- "advanced:3:1": {
-  "title": "Mastering Time Management",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثاني عن إتقان إدارة الوقت: التمييز بين المعلومات ذات الصلة وغير ذات الصلة، واختيار الأفعال القوية وبناء عبارات فعلية تصف الخبرات والمهارات، مع المضارع التام وعلاماته الزمنية."
-  ],
-  "keyPoints": [
-   "التمييز بين المعلومات ذات الصلة وغير ذات الصلة.",
-   "اختيار الأفعال القوية وبناء عبارات فعلية.",
-   "استخدام المضارع التام مع علاماته الزمنية.",
-   "التدريب على العرض الصفي."
-  ]
- },
- "advanced:3:2": {
-  "title": "Time Management Significance",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
-  "summary": [
-   "الدرس الثالث عن أهمية إدارة الوقت: استماع لتحديد النقاط الرئيسة في حديث ممتد، وتوسيع العبارات الفعلية بجمل وصل. وينتهي بمشروع عن آية قرآنية في شأن الوقت."
-  ],
-  "keyPoints": [
-   "تحديد النقاط الرئيسة في حديث ممتد.",
-   "توسيع العبارات الفعلية بجمل الوصل.",
-   "تنفيذ مشروع عن آية قرآنية تتناول أهمية الوقت."
-  ]
- },
- "advanced:4:0": {
   "title": "Understanding Your Learning Style",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 84 المطبوعة",
   "summary": [
    "أول دروس وحدة «ادرس بذكاء لا بجهد»: التعرف على أسلوب التعلم، وقراءة لتحديد الفكرة الرئيسة واستخدامها في تنظيم الملاحظات، مع تدريب على نبرة السؤال في مقابلة قصيرة والضمائر الانعكاسية."
   ],
@@ -1677,9 +1521,9 @@ window.LESSONS = {
    "تطبيق الضمائر الانعكاسية والأسماء المجردة."
   ]
  },
- "advanced:4:1": {
+ "advanced:0:1": {
   "title": "Smart Study Techniques",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 89 المطبوعة",
   "summary": [
    "الدرس الثاني عن تقنيات الدراسة الذكية: تحليل بنية نص غير روائي للاستفادة منه في الملاحظات، وكتابة فقرة تصف تشابه عنصرين، مع الضمائر الانعكاسية والأسماء المجردة."
   ],
@@ -1689,9 +1533,9 @@ window.LESSONS = {
    "تطبيق الضمائر الانعكاسية والأسماء المجردة."
   ]
  },
- "advanced:4:2": {
+ "advanced:0:2": {
   "title": "Effective Note-Taking",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 93 المطبوعة",
   "summary": [
    "الدرس الثالث عن تدوين الملاحظات الفعّال: استماع بنبرة السؤال، وكتابة فقرة ثانية تصف اختلاف عنصرين، ثم مشروع عن آية قرآنية في شأن العلم."
   ],
@@ -1701,9 +1545,9 @@ window.LESSONS = {
    "تنفيذ مشروع عن آية قرآنية تتناول أهمية العلم."
   ]
  },
- "advanced:5:0": {
+ "advanced:1:0": {
   "title": "Exploring AI Technologies",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 101 المطبوعة",
   "summary": [
    "أول دروس وحدة «الذكاء الاصطناعي»: مفردات جديدة، والتمييز بين الحقائق والآراء في نص، وبناء أسئلة متابعة في مقابلة. ويطبّق جمل الحال (Adverb clause of manner) ويكمل خريطة ذهنية لتقييم تطبيق."
   ],
@@ -1714,9 +1558,9 @@ window.LESSONS = {
    "إكمال خريطة ذهنية لتقييم تطبيق."
   ]
  },
- "advanced:5:1": {
+ "advanced:1:1": {
   "title": "The Future of AI: Opportunities, Challenges",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 106 المطبوعة",
   "summary": [
    "الدرس الثاني عن مستقبل الذكاء الاصطناعي: رصد التناقضات في حجة الكاتب، وأسئلة المتابعة في المقابلة، وتطبيق جمل الحال المقابلة (Contrast)، وتوسيع العبارات من الخريطة الذهنية إلى فقرة."
   ],
@@ -1726,9 +1570,9 @@ window.LESSONS = {
    "توسيع العبارات من الخريطة الذهنية إلى فقرة."
   ]
  },
- "advanced:5:2": {
+ "advanced:1:2": {
   "title": "Unveiling AI Magic: Everyday Applications",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 112 المطبوعة",
   "summary": [
    "الدرس الثالث عن تطبيقات الذكاء الاصطناعي اليومية: قراءة نقدية لحجة الكاتب، وأسئلة متابعة في المقابلة، وجمل الحال المقابلة، وبناء فقرة من الخريطة الذهنية."
   ],
@@ -1738,9 +1582,9 @@ window.LESSONS = {
    "بناء فقرة من الخريطة الذهنية."
   ]
  },
- "advanced:6:0": {
+ "advanced:2:0": {
   "title": "Tackling Plastic Waste",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 120 المطبوعة",
   "summary": [
    "أول دروس وحدة «حماية بيئتنا»: مفردات البيئة، وقراءة لتحديد اللغة الإقناعية، وتطبيق صيغ المصدر (Infinitive وGerund)، وكتابة خاتمة لمقال حجاجي."
   ],
@@ -1750,9 +1594,9 @@ window.LESSONS = {
    "كتابة خاتمة لمقال حجاجي."
   ]
  },
- "advanced:6:1": {
+ "advanced:2:1": {
   "title": "Recycling plastic for a greener future",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 124 المطبوعة",
   "summary": [
    "الدرس الثاني عن إعادة تدوير البلاستيك: قراءة لتفسير النص وإصدار حكم على المعلومات، وتطبيق صيغ المصدر، وكتابة فقرة جسم بحجج وأدلة بين علامات تنصيص."
   ],
@@ -1762,9 +1606,9 @@ window.LESSONS = {
    "كتابة فقرة جسم بأدلة مقتبسة."
   ]
  },
- "advanced:6:2": {
+ "advanced:2:2": {
   "title": "The Impact of Plastic Pollution",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 128 المطبوعة",
   "summary": [
    "الدرس الثالث عن أثر التلوث البلاستيكي: استماع للمعنى الضمني، وحوار عن التلوث، وكتابة خاتمة تعيد صياغة الأطروحة، ومشروع عن آية قرآنية في شأن البيئة."
   ],
@@ -1775,9 +1619,9 @@ window.LESSONS = {
    "تنفيذ مشروع عن آية قرآنية تتناول البيئة."
   ]
  },
- "advanced:7:0": {
+ "advanced:3:0": {
   "title": "Integrity in Islam: A path to Excellence",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 135 المطبوعة",
   "summary": [
    "أول دروس وحدة «الأمانة والاستقامة»: مفردات الأمانة، وتحديد موقف الكاتب، والتمييز بين التعبيرات الرسمية وغير الرسمية، وتطبيق ضمائر الوصل والإشارة، وتنظيم تفاصيل في رسم بياني."
   ],
@@ -1788,9 +1632,9 @@ window.LESSONS = {
    "تنظيم التفاصيل في رسم بياني."
   ]
  },
- "advanced:7:1": {
+ "advanced:3:1": {
   "title": "The Pillars of Integrity: Building Character",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 139 المطبوعة",
   "summary": [
    "الدرس الثاني عن دعائم الاستقامة: التأمل في تحديات الاعتقاد ووجهة النظر، والتمييز بين الرسمي وغير الرسمي، وكتابة بريد إلكتروني رسمي بأجزائه الخمسة."
   ],
@@ -1800,9 +1644,9 @@ window.LESSONS = {
    "كتابة بريد إلكتروني رسمي بأجزائه الخمسة."
   ]
  },
- "advanced:7:2": {
+ "advanced:3:2": {
   "title": "The Role of Personal Integrity in Life and Work",
-  "source": "A-LEVEL ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student Book — First Draft Edition 2025-2026",
+  "source": "«ENGLISH for Al-Azhar — Practice Book، Units 5-8، قطاع المعاهد الأزهرية» — ص 143 المطبوعة",
   "summary": [
    "الدرس الثالث عن دور الاستقامة الشخصية في الحياة والعمل: استماع لتفاصيل حديث، ومراجعة بريد الزميل وتحسينه، ومشروع عن آية قرآنية في شأن الاستقامة."
   ],

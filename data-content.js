@@ -375,7 +375,7 @@ OUTLINE.advanced = {
     ]},
     { title:"Artificial Intelligence", page:101, lessons:[
       { title:"Exploring AI Technologies", page:101, studyRank:21, examEvidence:{ questions:0, papers:0, years:"" } },
-      { title:"The Future of AI: Opportunities, Challenges", page:106, studyRank:7, examEvidence:{ questions:0, papers:5, years:"5" } },
+      { title:"The Future of AI: Opportunities, Challenges", page:106, studyRank:7, examEvidence:{ questions:0, papers:0, years:"" } },
       { title:"Unveiling AI Magic: Everyday Applications", page:112, studyRank:22, examEvidence:{ questions:0, papers:0, years:"" } }
     ]},
     { title:"Protecting our Environment", page:120, lessons:[
