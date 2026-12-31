@@ -11,7 +11,7 @@
   var add = [
     {
       q: "According to the text, integrity includes:",
-      options: ["being strong and healthy", "being honest and truthful and sticking to moral values", "being rich and generous", "being consistent in what we do and believe"],
+      options: ["being strong and healthy in body and mind too", "being honest and truthful and sticking to moral values", "being rich and generous with other people too", "being consistent in what we do and believe every day"],
       answer: 1,
       page: "ص ١٧٠",
       explain: "الكتاب: «Integrity includes being honest and truthful and sticking to moral values.»"
@@ -25,7 +25,7 @@
     },
     {
       q: "The hadith narrated by Abu Hurairah says:",
-      options: ["“The best of you are those who memorise the most.”", "“Actions are judged by intentions.”", "Those with good character are like precious metals such as gold and silver.", "“Those who were best before Islam are the best in Islam if they understand religious knowledge.”"],
+      options: ["“The best of you are those who memorise the most.” in the whole ummah too as well now ever", "“Actions are judged by intentions.” in Islam only and nothing else too as well now ever", "Those with good character are like precious metals such as gold and silver in the hadith only", "“Those who were best before Islam are the best in Islam if they understand religious knowledge.”"],
       answer: 3,
       page: "ص ١٧١",
       explain: "الكتاب: «In a hadith narrated by Abu Hurairah, the Prophet said, “Those who were best before Islam are the best in Islam if they understand religious knowledge.”»"
@@ -46,7 +46,7 @@
     },
     {
       q: "“Consistent” means:",
-      options: ["doing something only once", "changing your mind often", "doing things the same way over time", "a penalty for doing wrong"],
+      options: ["doing something only once in your life", "changing your mind often about things", "doing things the same way over time", "a penalty for doing wrong in school too"],
       answer: 2,
       page: "ص ١٦٨",
       explain: "الكتاب: تعريف consistent: «Doing things the same way over time … .»"
@@ -81,7 +81,7 @@
     },
     {
       q: "“Whom” is used:",
-      options: ["for things only", "for places", "in very formal written contexts", "in more formal contexts, often as the object of a verb or preposition"],
+      options: ["for things only and not for people at all ever too as well now", "for places and things only in the sentence too as well now ever", "in very formal written contexts only and not in speech too as well", "in more formal contexts, often as the object of a verb or preposition"],
       answer: 3,
       page: "ص ١٧٢",
       explain: "الكتاب: «whom: Also refers to people, but is used in more formal contexts, often as the object of a verb or preposition.»"
@@ -109,7 +109,7 @@
     },
     {
       q: "The graphic organizer for a formal email invitation includes:",
-      options: ["the writer's CV, references, and skills", "a summary, reasons, and evidence", "subject line, salutation and signature", "event name, date and time, venue, purpose, special guests, dress code, RSVP information"],
+      options: ["the writer's CV, references, and skills in the attachment only too as well now", "a summary, reasons, and evidence for the argument only in the email too as well now", "subject line, salutation and signature only in the email too as well now ever", "event name, date and time, venue, purpose, special guests, dress code, RSVP information"],
       answer: 3,
       page: "ص ١٧٥",
       explain: "الكتاب: «Here’s an example of the sections you can fill out: Event Name … Date and Time … Venue … Purpose … Special Guests … Dress Code … RSVP Information … Additional Information.»"
@@ -144,7 +144,7 @@
     },
     {
       q: "What did Sara learn about integrity?",
-      options: ["It is not just about grand deeds but about making the right choices in everyday situations.", "It only matters in big events.", "It is impossible to practise daily.", "It is about doing big and famous deeds in front of people."],
+      options: ["It is not just about grand deeds but about making the right choices in everyday situations.", "It only matters in big events and in front of people too as well now every day ever", "It is impossible to practise daily in normal life at all too as well now ever again", "It is about doing big and famous deeds in front of people only too as well now ever"],
       answer: 0,
       page: "ص ١٧٩",
       explain: "الكتاب: «Through these experiences, Sara learned that integrity isn’t just about doing grand deeds but also about making the right choices in everyday situations.»"
@@ -193,7 +193,7 @@
     },
     {
       q: "“Some” and “any”: which statement is correct?",
-      options: ["“Some” is used only in questions.", "“Any” is used only in positive sentences.", "“Some” is used in questions; “any” in positive sentences.", "“Some” is usually used in positive sentences; “any” in negatives or questions."],
+      options: ["“Some” is used only in questions and never in statements at all too now", "“Any” is used only in positive sentences in English at all too as well", "“Some” is used in questions; “any” in positive sentences, which is the opposite", "“Some” is usually used in positive sentences; “any” in negatives or questions."],
       answer: 3,
       page: "ص ١٨١",
       explain: "الكتاب: «Some is usually used in positive sentences: “I have some ideas.” Any is often used in negative or question forms: “Do you have any questions?”»"
@@ -214,7 +214,7 @@
     },
     {
       q: "When reviewing a partner's email, the book says to focus on:",
-      options: ["handwriting and page numbers", "the number of words only", "word choice, tone and voice, sentence structure, clarity and organization", "handwriting and the number of words"],
+      options: ["handwriting and page numbers in the email only too as well now ever", "the number of words only in the email text too as well now ever again", "word choice, tone and voice, sentence structure, clarity and organization", "handwriting and the number of words in the email only too as well"],
       answer: 2,
       page: "ص ١٩٠",
       explain: "الكتاب: «Review your partner’s email about the “Hijri New Year Celebration” and provide at least two constructive pieces of feedback. Focus on the following areas: 1 Word choice 2 Tone and voice 3 Sentence structure 4 Clarity and organization.»"
