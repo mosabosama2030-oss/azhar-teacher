@@ -932,10 +932,17 @@
   }
 
   /* معرّف الدرس: من السؤال لو موجود، وإلا صفحة ثابتة داخل المادة (نفس المفتاح اللي بتبنيه فهارس التحليلات) */
+  /* أرقام الصفحات بتتكتب عربي في بعض البنوك وإنجليزي في غيرها، فبنوحّدها قبل أي مقارنة
+     عشان السؤال يتربط بدرسه مهما كانت صيغة الصفحة. */
+  function asciiDigits(v) {
+    return String(v == null ? "" : v).replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); });
+  }
+  function normLessonId(id) { return id == null ? id : asciiDigits(String(id)); }
+
   function lessonIdOf(it) {
     if (!it) return null;
-    if (it.lessonId) return it.lessonId;
-    var pg = (it.page || "").replace(/\s+/g, "");
+    if (it.lessonId) return normLessonId(it.lessonId);
+    var pg = asciiDigits(it.page).replace(/\s+/g, "");
     return it.subjectId + ":p:" + (pg || "عام");
   }
 
@@ -943,7 +950,7 @@
   function lessonMedianMs(subjectId, lessonId) {
     var arr = [];
     (state.log || []).forEach(function (r) {
-      if (r.subjectId !== subjectId || r.lessonId !== lessonId || !r.ms) return;
+      if (r.subjectId !== subjectId || normLessonId(r.lessonId) !== normLessonId(lessonId) || !r.ms) return;
       arr.push(r.ms);
     });
     if (arr.length < 5) return null;
@@ -1023,7 +1030,7 @@
     });
     Object.keys(QUIZZES || {}).forEach(function (sid) {
       (QUIZZES[sid].questions || []).forEach(function (q) {
-        push(sid, lessonIdOf(Object.assign({ subjectId: sid }, q)), q.page ? ("صفحة " + q.page) : "عام");
+        push(sid, lessonIdOf(Object.assign({ subjectId: sid }, q)), q.page ? ("صفحة " + asciiDigits(q.page)) : "عام");
       });
     });
     return out;

@@ -1,9 +1,25 @@
 /* مخزن الأسئلة — كود ثابت لكل سؤال يبقى صالحًا بعد أي تحديث.
    الكود: <معرف الاختبار>:q<رقم السؤال>  مثال: fiqh:q3
    كل سؤال يحمل مصدره (اسم الكتاب أو الملزمة + الصفحة) ونوعه وصيغته. */
+
+/* أرقام عربية/فارسية → إنجليزية. بعض البنوك بتكتب الصفحة «ص ٣٤٥» وبعضها «ص 345»،
+   ولو سيبناها زي ما هي مقارنة الصفحات وربط السؤال بدرسه بيفشل. التحويل هنا مرة واحدة
+   عند بناء المخزن، فأي حد بيقرأ item.page بعد كده بيلاقي أرقام إنجليزية. */
+window.asciiDigits = function (v) {
+  return String(v == null ? "" : v)
+    .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+    .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); });
+};
+
 window.ITEMS = (function () {
   var out = {};
   var Q = window.QUIZZES || {};
+  /* الصفحة تفضل رقم لو كانت رقم، وتتحوّل لنص إنجليزي لو كانت نص عربي */
+  function pageOf(item) {
+    var p = item.page;
+    if (p == null || p === "") return "";
+    return typeof p === "string" ? window.asciiDigits(p) : p;
+  }
   Object.keys(Q).forEach(function (qid) {
     var quiz = Q[qid];
     (quiz.questions || []).forEach(function (item, i) {
@@ -22,7 +38,7 @@ window.ITEMS = (function () {
         model: item.model || null,
         rubric: item.rubric || null,
         explain: item.explain || "",
-        page: item.page || "",
+        page: pageOf(item),
         source: item.source || quiz.source || ""
       };
     });
@@ -44,7 +60,7 @@ window.ITEMS = (function () {
         model: item.model || null,
         rubric: item.rubric || null,
         explain: item.explain || "",
-        page: item.page || "",
+        page: pageOf(item),
         source: item.source || quiz.source || ""
       };
     });

@@ -385,7 +385,7 @@
     h += '</div>';
     var seenRef = {};
     var refs = (r.refs || []).filter(function (d) {
-      var k = (d.key || d.title || "") + "|" + (d.page || "");
+      var k = (d.key || d.title || "") + "|" + String(d.page || "").replace(/[٠-٩]/g, function (c) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); });
       if (seenRef[k]) return false;
       seenRef[k] = 1;
       if (r.doc && (d.key === r.doc.key) && (d.title === r.doc.title)) return false;
