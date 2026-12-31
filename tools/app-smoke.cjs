@@ -44,23 +44,55 @@ function fail(msg, extra) {
   }
   console.log("PASS  the packaged app is still running after 20s");
 
-  /* ٢. النافذة بتفتح فعلًا وبتعرض الشاشة الرئيسية */
+  /* ٢. النافذة بتفتح فعلًا وبتعرض الشاشة الرئيسية.
+     بنسأل /json/list بنفسنا: على ويندوز الاتصال بـbrowserURL بيرجع متصفح من غير
+     أي page في أول ثانية، وده اللي وقّع الفحص الأول (كان التطبيق شغال ومفتوح). */
   const puppeteer = require("puppeteer");
-  let browser = null;
-  for (let i = 0; i < 20; i++) {
-    try {
-      browser = await puppeteer.connect({ browserURL: "http://127.0.0.1:" + PORT, defaultViewport: null });
-      break;
-    } catch (e) {
-      await new Promise((r) => setTimeout(r, 500));
-    }
-  }
-  if (!browser) fail("could not attach to the running app on port " + PORT, out);
+  const http = require("node:http");
+  const listTargets = () =>
+    new Promise((resolve) => {
+      const req = http.get({ host: "127.0.0.1", port: PORT, path: "/json/list", timeout: 2000 }, (res) => {
+        let body = "";
+        res.on("data", (d) => (body += d));
+        res.on("end", () => {
+          try { resolve(JSON.parse(body)); } catch (e) { resolve([]); }
+        });
+      });
+      req.on("error", () => resolve([]));
+      req.on("timeout", () => { req.destroy(); resolve([]); });
+    });
 
-  const pages = await browser.pages();
-  const page = pages.find((p) => /index\.html|file:/.test(p.url())) || pages[0];
-  if (!page) fail("the app opened no window", out);
-  await page.waitForFunction(() => document.body && document.body.innerText.trim().length > 20, { timeout: 20000 })
+  let browser = null;
+  let page = null;
+  let seen = [];
+  for (let i = 0; i < 40; i++) {
+    const list = await listTargets();
+    seen = (list || []).map((t) => t.type + " " + t.url);
+    const entry = (list || []).find((t) => t.type === "page" && /index\.html/.test(t.url || ""))
+      || (list || []).find((t) => t.type === "page");
+    if (entry && entry.webSocketDebuggerUrl) {
+      try {
+        browser = await puppeteer.connect({ browserWSEndpoint: entry.webSocketDebuggerUrl, defaultViewport: null });
+        const pages = await browser.pages();
+        page = pages.find((p) => /index\.html/.test(p.url())) || pages[0] || null;
+        if (!page) {
+          const t = await browser.targets();
+          const pt = t.find((x) => x.type() === "page" && /index\.html/.test(x.url() || "")) || t.find((x) => x.type() === "page");
+          if (pt) page = await pt.page();
+        }
+        if (page) break;
+        await browser.disconnect();
+        browser = null;
+      } catch (e) {
+        browser = null;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  if (!browser || !page) fail("the app opened no window (targets seen: " + JSON.stringify(seen).slice(0, 600) + ")", out);
+  console.log("attached to: " + page.url());
+
+  await page.waitForFunction(() => document.body && document.body.innerText.trim().length > 20, { timeout: 25000 })
     .catch(() => fail("the window never rendered any text", out));
 
   const info = await page.evaluate(() => ({
