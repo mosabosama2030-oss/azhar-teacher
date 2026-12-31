@@ -11,10 +11,11 @@
   'use strict';
   var ON = 'azh-fs-on', LOCK = 'azh-fs-lock';
   var BTN = 'azh-fs-btn', CLOSE = 'azh-fs-close';
+  var SEL = '[data-science-lab],[data-science-anim],[data-bond-anim],.fig-wrap';
   var current = null, savedScroll = 0, saved = [];
 
   var CSS = [
-    '[data-science-lab],.fig-wrap{position:relative}',
+    '[data-science-lab],[data-science-anim],[data-bond-anim],.fig-wrap{position:relative}',
     '.' + BTN + '{position:absolute;top:6px;left:6px;z-index:5;width:32px;height:32px;border-radius:9px;',
     'border:1px solid rgba(18,33,27,.18);background:rgba(255,255,255,.92);color:#12211b;font:700 15px/1 Tahoma,Arial;',
     'display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}',
@@ -174,7 +175,7 @@
     if (!el || el.querySelector('.' + BTN)) return;
     /* الهدف الجوّه هدف تاني (شكل جوه كارت لاب) مبياخدش زراره الخاص:
        زرار واحد للكارت الأب، وإلا بيبقى فيه زرارين فوق بعض. */
-    if (el.parentElement && el.parentElement.closest('[data-science-lab],.fig-wrap')) return;
+    if (el.parentElement && el.parentElement.closest(SEL)) return;
     var b = document.createElement('button');
     b.className = BTN;
     b.type = 'button';
@@ -194,7 +195,7 @@
 
   function scan() {
     css();
-    var els = document.querySelectorAll('[data-science-lab],.fig-wrap');
+    var els = document.querySelectorAll(SEL);
     for (var i = 0; i < els.length; i++) addButton(els[i]);
   }
 
