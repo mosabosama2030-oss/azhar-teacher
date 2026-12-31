@@ -67,6 +67,7 @@ jobs:
       - name: Gate - the real packaged exe launches and shows the home screen
         run: node tools/app-smoke.cjs release/win-ia32-unpacked/AzharTeacher.exe dist/app-window.png
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: app-window
           path: dist/app-window.png
