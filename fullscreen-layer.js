@@ -23,7 +23,7 @@
     '.' + CLOSE + '{position:fixed;top:10px;left:10px;z-index:10001;width:40px;height:40px;border-radius:12px;',
     'border:1px solid rgba(18,33,27,.2);background:#fff;color:#12211b;font:700 20px/1 Tahoma,Arial;',
     'display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}',
-    '.' + ON + '{position:fixed!important;inset:0!important;z-index:10000!important;margin:0!important;',
+    '.' + ON + '{position:fixed!important;inset:0!important;z-index:10000!important;margin:0!important;justify-content:flex-start;',
     'width:100vw!important;height:100dvh!important;max-height:100dvh!important;padding:6px!important;',
     'background:#fff;overflow:auto;display:flex;align-items:center;justify-content:center;border:0!important;border-radius:0!important}',
     '.' + ON + '>*{flex:0 1 auto;min-width:0}',
@@ -109,6 +109,14 @@
     for (i = 0; i < isolated.length; i++) {
       if (isolated[i][1]) isolated[i][0].style.setProperty('display', isolated[i][1], isolated[i][2] || '');
       else isolated[i][0].style.removeProperty('display');
+      var f = isolated[i][0];
+      if (f.__fsFix) {
+        for (var q = 0; q < f.__fsFix.length; q++) {
+          var k = f.__fsFix[q];
+          if (k[1]) f.style.setProperty(k[0], k[1], k[2] || ''); else f.style.removeProperty(k[0]);
+        }
+        f.__fsFix = null;
+      }
     }
     isolated = [];
     if (!on) return;
@@ -117,6 +125,22 @@
     var keep = [];
     var n = v;
     while (n && n !== el) { keep.push(n); n = n.parentElement; }
+    /* الأزرار العايمة (position:fixed) جوه اللاب كانت بتقع فوق صف القوائم.
+       بنحوّلها لزرار عايم في الركن تحت يمين، وبنرجّعها زي ما كانت عند الخروج. */
+    var fx = el.querySelectorAll('*');
+    for (i = 0; i < fx.length; i++) {
+      if (getComputedStyle(fx[i]).position !== 'fixed') continue;
+      var f = fx[i];
+      isolated.push([f, f.style.getPropertyValue('display'), f.style.getPropertyPriority('display')]);
+      f.__fsFix = ['top', 'left', 'right', 'bottom', 'z-index'].map(function (k) {
+        return [k, f.style.getPropertyValue(k), f.style.getPropertyPriority(k)];
+      });
+      f.style.setProperty('top', 'auto', 'important');
+      f.style.setProperty('left', 'auto', 'important');
+      f.style.setProperty('right', '12px', 'important');
+      f.style.setProperty('bottom', '14px', 'important');
+      f.style.setProperty('z-index', '6', 'important');
+    }
     var all = el.querySelectorAll('*');
     for (i = 0; i < all.length; i++) {
       var x = all[i];
@@ -138,9 +162,9 @@
        فأي كلاس عادي بيخسر قدامها. بنحفظ القيم القديمة ونرجّعها عند الخروج. */
     saved = [];
     var STY = { position: 'fixed', inset: '0', zindex: '10000', margin: '0', width: '100vw',
-                height: '100dvh', maxheight: '100dvh', padding: '6px', background: '#fff',
+                height: '100dvh', maxheight: '100dvh', padding: '52px 6px 6px', background: '#fff',
                 overflow: 'auto', display: 'flex', flexdirection: 'column', alignitems: 'stretch',
-                justifycontent: 'center',
+                justifycontent: 'safe center',
                 border: '0', borderradius: '0' };
     var MAP = { zindex: 'z-index', maxheight: 'max-height', flexdirection: 'flex-direction',
                 alignitems: 'align-items', justifycontent: 'justify-content', borderradius: 'border-radius' };
