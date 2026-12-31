@@ -585,6 +585,9 @@
     var s = String(it.source || "").trim(), p = String(it.page || "").trim();
     if (!p) return s;
     if (s.indexOf(p) >= 0) return s;
+    /* بنك التحفيظ مرجعه رقم آية مش صفحة: لو المصدر بيذكر نفس الآية، مش نكرّرها */
+    var m = /^آية\s+(\S+)/.exec(p);
+    if (m && s.indexOf("الآية " + m[1]) >= 0) return s;
     return s ? s + " — " + p : p;
   }
 
@@ -784,7 +787,8 @@
     var it = ITEMS[ss.queue[ss.idx]];
     if (!it) { ss.idx = 0; it = ITEMS[ss.queue[0]]; }
     var total = ss.queue.length;
-    view.style.justifyContent = (ss.navRoute === "tests" || ss.mode === "essay") ? "flex-start" : "";
+    /* أي جلسة سؤال تبدأ تحت الهيدر على طول — بدون تمركز رأسي يسيّب فراغ فوق */
+    view.style.justifyContent = "flex-start";
     header(ss.navRoute || "quizzes", ss.title || ((ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid)));
     if (ss.done) return viewSessionSummary();
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
