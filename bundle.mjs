@@ -159,6 +159,15 @@ if (!Object.keys(figureData).length) {
         }
         console.log("elements copied to dist/assets/elements");
       }
+      const fsrc = join(root, "assets", "fonts"), fdst = join(root, "dist", "assets", "fonts");
+      if (existsSync(fsrc)) {
+        mkdirSync(fdst, { recursive: true });
+        for (const f of readdirSync(fsrc)) {
+          if (!/\.(woff2?|ttf|txt)$/i.test(f)) continue;
+          writeFileSync(join(fdst, f), readFileSync(join(fsrc, f)));
+        }
+        console.log("fonts copied to dist/assets/fonts");
+      }
     }
   } catch (e) { console.log("figures copy skipped: " + e.message); }
 }
