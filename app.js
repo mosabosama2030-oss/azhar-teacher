@@ -1287,6 +1287,29 @@
       L.keyPoints.forEach(function (k) { body += '<li>' + esc(k) + '</li>'; });
       body += '</ul>';
     }
+    /* بلوك «تفاصيل الدرس» المطوي: بيرسم حقل details اللي جاي من ملفات الدروس.
+       بعض الملفات بتحط details كلمة نص، وبعضها كائن {h: عنوان، t: نص}. */
+    if (L.details && L.details.length) {
+      body += '<details class="lesson-details" style="margin:22px 0 0;background:rgba(255,255,255,.04);border:1px solid rgba(239,220,166,.25);border-radius:14px;padding:0 16px">' +
+        '<summary style="cursor:pointer;padding:14px 0;font-size:16px;color:#efdca6;font-weight:600">تفاصيل الدرس</summary>' +
+        '<div style="padding:0 0 16px">';
+      L.details.forEach(function (d) {
+        if (d === null || d === undefined) return;
+        if (typeof d === 'string') {
+          body += '<p style="margin:0 0 12px;line-height:1.95">' + esc(d) + '</p>';
+          return;
+        }
+        if (d.h) body += '<h4 style="margin:16px 0 8px;font-size:15px;color:#efdca6">' + esc(d.h) + '</h4>';
+        var txt = d.t || d.text || d.body || d.content || '';
+        if (txt) body += '<p style="margin:0 0 12px;line-height:1.95">' + esc(txt) + '</p>';
+        if (d.points && d.points.length) {
+          body += '<ul style="line-height:1.95;margin:0 0 12px;padding-inline-start:22px">';
+          d.points.forEach(function (pt) { body += '<li>' + esc(pt) + '</li>'; });
+          body += '</ul>';
+        }
+      });
+      body += '</div></details>';
+    }
     if (L.source || L.pages) body += '<p class="muted" style="margin-top:26px;font-size:13px">المصدر: ' + esc(L.source || "") + (L.pages ? ' — ' + esc(L.pages) : '') + '</p>';
     document.getElementById("focus-body").innerHTML = body;
     document.getElementById("focus-overlay").hidden = false;
