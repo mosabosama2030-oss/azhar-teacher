@@ -86,6 +86,47 @@
     return { k: k, w: Math.round(r.width), h: Math.round(r.height) };
   }
 
+  /* الملء بيعرض المشهد بس: بنخفي "بلوكات الكلام" (عنوان/شرح/كابشن/معادلة مكتوبة)
+     ونسيب المشهد وعدّاداته وأي زر أو قائمة. القاعدة: نخفي أي عنصر جوه الكارت
+     مالوش كانفس/زر/قائمة جواه ونصه ١٥ حرف أو أكتر. مابنلمسش كود أي طبقة. */
+  var isolated = [];
+  function prose(x) {
+    /* بنخفي النصوص بس: فقرات وعناوين وكابشن، أو عنصر مافيهوش أي عنصر ابن
+       ونصه كلام حقيقي. مابنخفيش أي حاوية فيها مشهد أو زر أو قائمة أو عدّاد. */
+    if (/^(BUTTON|A|INPUT|SELECT|OPTION|TEXTAREA)$/.test(x.tagName)) return false;
+    if (x.querySelector && x.querySelector('canvas,svg,button,input,select,textarea,[role=button]')) return false;
+    if (/count|cnum|cbox|score|readout|meter|gauge|badge/i.test(String(x.className || '') + ' ' + (x.id || ''))) return false;
+    var t = (x.textContent || '').trim();
+    if (t.length < 12) return false;
+    var letters = (t.match(/[\u0600-\u06FFA-Za-z]/g) || []).length;
+    if (letters < 8) return false;
+    var block = /^(P|H1|H2|H3|H4|H5|H6|FIGCAPTION|LI|BLOCKQUOTE|LABEL)$/.test(x.tagName);
+    return block || x.children.length === 0;
+  }
+
+  function isolate(el, on) {
+    var i;
+    for (i = 0; i < isolated.length; i++) {
+      if (isolated[i][1]) isolated[i][0].style.setProperty('display', isolated[i][1], isolated[i][2] || '');
+      else isolated[i][0].style.removeProperty('display');
+    }
+    isolated = [];
+    if (!on) return;
+    var v = visual(el);
+    if (!v) return;
+    var keep = [];
+    var n = v;
+    while (n && n !== el) { keep.push(n); n = n.parentElement; }
+    var all = el.querySelectorAll('*');
+    for (i = 0; i < all.length; i++) {
+      var x = all[i];
+      if (keep.indexOf(x) > -1) continue;
+      if (!prose(x)) continue;
+      isolated.push([x, x.style.getPropertyValue('display'), x.style.getPropertyPriority('display')]);
+      x.style.setProperty('display', 'none', 'important');
+    }
+  }
+
   function enter(el) {
     if (current === el) return;
     if (current) exit();
@@ -128,6 +169,7 @@
     if (b) b.setAttribute('aria-pressed', 'true');
     fire(el, true);
     /* بعد ما الطبقة تعيد رسم نفسها على الحدث، بنكبّر المشهد لو لسه صغير. */
+    isolate(el, true);
     setTimeout(function () { if (current === el) fit(el); }, 80);
     setTimeout(function () { if (current === el) fit(el); }, 400);
   }
@@ -148,6 +190,7 @@
     if (close) close.style.display = 'none';
     var b = el.querySelector('.' + BTN);
     if (b) b.setAttribute('aria-pressed', 'false');
+    isolate(el, false);
     var vs = el.querySelectorAll('canvas,svg');
     for (var j = 0; j < vs.length; j++) {
       vs[j].style.removeProperty('transform');
