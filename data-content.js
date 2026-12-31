@@ -318,26 +318,26 @@ OUTLINE.social = {
   note: "المحتوى من كتاب الوزارة الرسمي وليس كتابًا أزهريًا. مقرر امتحان الأزهر قد لا يغطي كل فصول كتاب الوزارة، فراجع معهدها. الفهرس منقول من صفحة المحتويات (ص ٥–٦ من الكتاب).",
   units: [
     { title:"الوحدة الأولى: الملاحم الطبيعية والحضارية لقارات العالم الجديد", page:10, lessons:[
-      { title:"الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد", page:10, studyRank:1, examEvidence:{ questions:13, papers:11, years:"2015-2016 / 2016-2017 / 2018-2019 / 2025-2026" } },
-      { title:"الدرس الثاني: الحضارات القديمة في الأمريكيتين", page:20, studyRank:7, examEvidence:{ questions:0, papers:0, years:"" } },
-      { title:"الدرس الثالث: الكشوف الجغرافية لقارات العالم الجديد", page:26, studyRank:8, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد", page:10, studyRank:6, examEvidence:{ questions: 18, papers: 7, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثاني: الحضارات القديمة في الأمريكيتين", page:20, studyRank:5, examEvidence:{ questions: 20, papers: 7, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثالث: الكشوف الجغرافية لقارات العالم الجديد", page:26, studyRank:8, examEvidence:{ questions: 17, papers: 7, years:"نماذج امتحانات 2026/2027" } },
       { title:"تقييم ختامي على الوحدة الأولى", page:34 }
     ]},
     { title:"الوحدة الثانية: مصر في عصر «محمد علي» وخلفائه", page:38, lessons:[
-      { title:"الدرس الأول: تولية «محمد علي» حكم مصر وتثبيت دعائم حكمه", page:38, studyRank:2, examEvidence:{ questions:5, papers:4, years:"2018-2019 / 2025-2026" } },
-      { title:"الدرس الثاني: «محمد علي» وبناء الدولة الحديثة في مصر", page:44, studyRank:9, examEvidence:{ questions:0, papers:0, years:"" } },
-      { title:"الدرس الثالث: مصر في عصر خلفاء «محمد علي»", page:52, studyRank:6, examEvidence:{ questions:1, papers:1, years:"2018-2019" } },
+      { title:"الدرس الأول: تولية «محمد علي» حكم مصر وتثبيت دعائم حكمه", page:38, studyRank:10, examEvidence:{ questions: 21, papers: 8, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثاني: «محمد علي» وبناء الدولة الحديثة في مصر", page:44, studyRank:9, examEvidence:{ questions: 23, papers: 7, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثالث: مصر في عصر خلفاء «محمد علي»", page:52, studyRank:3, examEvidence:{ questions: 33, papers: 7, years:"نماذج امتحانات 2026/2027" } },
       { title:"تقييم ختامي على الوحدة الثانية", page:60 }
     ]},
     { title:"الوحدة الثالثة: النُّظم البيئية في قارات العالم الجديد", page:64, lessons:[
-      { title:"الدرس الأول: نُظم الغابات والحشائش في قارات العالم الجديد", page:64, studyRank:4, examEvidence:{ questions:3, papers:3, years:"2018-2019 / 2025-2026" } },
-      { title:"الدرس الثاني: النُّظم البيئية الصحراوية والمائية", page:72, studyRank:10, examEvidence:{ questions:0, papers:0, years:"" } },
-      { title:"الدرس الثالث: التغير المناخي وتأثيره على النُّظم البيئية", page:80, studyRank:11, examEvidence:{ questions:0, papers:0, years:"" } },
+      { title:"الدرس الأول: نُظم الغابات والحشائش في قارات العالم الجديد", page:64, studyRank:4, examEvidence:{ questions: 34, papers: 7, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثاني: النُّظم البيئية الصحراوية والمائية", page:72, studyRank:1, examEvidence:{ questions: 41, papers: 10, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثالث: التغير المناخي وتأثيره على النُّظم البيئية", page:80, studyRank:11, examEvidence:{ questions: 18, papers: 4, years:"نماذج امتحانات 2026/2027" } },
       { title:"تقييم ختامي على الوحدة الثالثة", page:88 }
     ]},
     { title:"الوحدة الرابعة: الحركة الوطنية في مواجهة الاحتلال البريطاني", page:92, lessons:[
-      { title:"الدرس الأول: الثورة العرابية وبداية الاحتلال البريطاني لمصر", page:92, studyRank:5, examEvidence:{ questions:3, papers:3, years:"2018-2019" } },
-      { title:"الدرس الثاني: كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)", page:100, studyRank:3, examEvidence:{ questions:4, papers:4, years:"2018-2019" } },
+      { title:"الدرس الأول: الثورة العرابية وبداية الاحتلال البريطاني لمصر", page:92, studyRank:2, examEvidence:{ questions: 12, papers: 4, years:"نماذج امتحانات 2026/2027" } },
+      { title:"الدرس الثاني: كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)", page:100, studyRank:7, examEvidence:{ questions: 9, papers: 4, years:"نماذج امتحانات 2026/2027" } },
       { title:"تقييم ختامي على الوحدة الرابعة", page:106 },
       { title:"المراجعة العامة على الفصل الدراسي الأول", page:108 }
     ]}
