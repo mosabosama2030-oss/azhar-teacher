@@ -139,7 +139,7 @@ window.OUTLINE = {
         { title:"فصل في أحكام البغاة", page:58 },
         { title:"فصل في حكم تارك الصلاة", page:61 }
       ,
-        { title:"الجنايات وأنواع القتل — العمد والخطأ وشبه العمد" }
+        { title:"الجنايات وأنواع القتل — العمد والخطأ وشبه العمد", page:28 }
       ]},
       { title:"أحكام الصيد والذبائح والضحايا والأطعمة والعقيقة", page:65, lessons:[
         { title:"كتاب أحكام الصيد والذبائح والضحايا والأطعمة", page:66 },
@@ -396,9 +396,9 @@ OUTLINE.quran = {
   note: "فهرس من مستند رسمي منشور على بوابة قطاع المعاهد الأزهرية.",
   units: [
       { title:"المنهج", page:21, lessons:[
-        { title:"تحفيظ: سورة المائدة من أول السورة إلى الآية ٢٦", page:21, studyRank:1, examEvidence:{ questions:11, papers:5, years:"2018-2019 / 2025-2026" } },
-        { title:"تحفيظ: سورة المائدة من الآية ٢٧ إلى الآية ٥٠", page:21, studyRank:4, examEvidence:{ questions:0, papers:0, years:"" } },
-        { title:"تحفيظ: سورة المائدة من الآية ٥١ إلى الآية ٦٦", page:21, studyRank:5, examEvidence:{ questions:0, papers:0, years:"" } }
+        { title:"تحفيظ: سورة المائدة من أول السورة إلى الآية ٢٦", page:21, surah:"المائدة", verseFrom:1, verseTo:26, studyRank:1, examEvidence:{ questions:11, papers:5, years:"2018-2019 / 2025-2026" } },
+        { title:"تحفيظ: سورة المائدة من الآية ٢٧ إلى الآية ٥٠", page:21, surah:"المائدة", verseFrom:27, verseTo:50, studyRank:4, examEvidence:{ questions:0, papers:0, years:"" } },
+        { title:"تحفيظ: سورة المائدة من الآية ٥١ إلى الآية ٦٦", page:21, surah:"المائدة", verseFrom:51, verseTo:66, studyRank:5, examEvidence:{ questions:0, papers:0, years:"" } }
       ]}
   ]
 };

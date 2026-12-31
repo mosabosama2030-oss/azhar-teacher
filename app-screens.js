@@ -531,7 +531,12 @@
       if (it.subjectId === sid && !it.dup) items.push(it);
     });
     var pageCount = {}, noPage = 0;
+    var direct = {};
     items.forEach(function (it) {
+      if (it.lessonId) direct[it.lessonId] = (direct[it.lessonId] || 0) + 1;
+    });
+    items.forEach(function (it) {
+      if (it.lessonId && direct[it.lessonId]) return; /* مربوط بدرسه صراحةً (زي دروس القرآن) */
       var ps = pagesOf(it.page);
       if (!ps.length) { noPage++; return; }
       ps.forEach(function (p) { pageCount[p] = (pageCount[p] || 0) + 1; });
@@ -543,7 +548,19 @@
     var lessons = [];
     if (o) (o.units || []).forEach(function (u, ui) {
       (u.lessons || []).forEach(function (l, li) {
-        lessons.push({ ui: ui, unit: u.title, title: l.title, page: (typeof l.page === "number" ? l.page : null), n: 0 });
+        lessons.push({ key: sid + ":" + ui + ":" + li, ui: ui, unit: u.title, title: l.title, page: (typeof l.page === "number" ? l.page : null), n: 0 });
+      });
+    });
+    var byKey = {};
+    lessons.forEach(function (l) { byKey[l.key] = l; });
+    Object.keys(direct).forEach(function (k) {
+      if (byKey[k]) { byKey[k].n += direct[k]; return; }
+      /* معرّف درس مش موجود في الفهرس: السؤال يترجع لعدّ الصفحات بدل ما يختفي */
+      items.forEach(function (it) {
+        if (it.lessonId !== k) return;
+        var ps = pagesOf(it.page);
+        if (!ps.length) { noPage++; return; }
+        ps.forEach(function (p) { pageCount[p] = (pageCount[p] || 0) + 1; });
       });
     });
     var numeric = lessons.filter(function (l) { return l.page != null; }).sort(function (a, b) { return a.page - b.page; });

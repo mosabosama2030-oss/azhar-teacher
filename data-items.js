@@ -39,6 +39,8 @@ window.ITEMS = (function () {
         rubric: item.rubric || null,
         explain: item.explain || "",
         page: pageOf(item),
+        lessonId: item.lessonId || null,
+        verse: item.verse || null,
         source: item.source || quiz.source || ""
       };
     });
@@ -61,6 +63,8 @@ window.ITEMS = (function () {
         rubric: item.rubric || null,
         explain: item.explain || "",
         page: pageOf(item),
+        lessonId: item.lessonId || null,
+        verse: item.verse || null,
         source: item.source || quiz.source || ""
       };
     });
