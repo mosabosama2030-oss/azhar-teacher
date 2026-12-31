@@ -79,6 +79,19 @@
   function weekdayOf(s) { return AR_DAYS[parseDay(s).getDay()]; }
   function fmtDate(s) { var d = parseDay(s); return d.getDate() + " " + AR_MONTHS[d.getMonth()]; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  /* نص إنجليزي جوه صفحة عربية: بياخد اتجاه LTR لو حروفه اللاتينية أكتر من العربية،
+     وإلا النقطة والأقواس بتطلع في المكان الغلط (".worship on Earth" بدل "worship on Earth."). */
+  function isLatin(t) {
+    var s2 = String(t == null ? "" : t);
+    var lat = (s2.match(/[A-Za-z]/g) || []).length;
+    var ar = (s2.match(/[\u0600-\u06FF]/g) || []).length;
+    return lat > ar;
+  }
+  function escDir(t, cls) {
+    var s2 = esc(t);
+    return isLatin(t) ? '<span dir="ltr" class="' + (cls || '') + '" style="display:block;text-align:left">' + s2 + '</span>' : s2;
+  }
   /* زر قراءة بصوت: الشكل هنا، والنطق نفسه في speech.js. لو الملف مش محمّل، الزر ما يظهرش. */
   function spk(kind, text, label) {
     if (!window.AZHAR_SPEECH || typeof window.AZHAR_SPEECH.btn !== "function") return "";
@@ -628,8 +641,9 @@
     var ids = all.filter(function (id) { return srcAllowed(QUIZZES[id].subjectId); });
     var wrongN = wrongCodes().length;
     var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل سؤال إجابته من نص الكتاب الرسمي بصفحته. النتيجة بتتحفظ على الجهاز.</p>' +
-      '<div style="margin-top:10px"><button class="primary-btn" data-route-go="errors">صفحة الأخطاء' +
-      (wrongN ? ' (' + arNum(wrongN) + ')' : '') + '</button></div></div>';
+      '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button class="primary-btn" data-route-go="errors">صفحة الأخطاء' +
+      (wrongN ? ' (' + arNum(wrongN) + ')' : '') + '</button>' +
+      '<button class="ghost-btn dark" data-route-go="analytics">التحليلات والتقارير</button></div></div>';
     if (all.length && ids.length < all.length) {
       h += '<div class="card tight" style="margin-bottom:16px;background:#fdf6e8"><span class="hint">' +
         'مخفي حسب إعدادات المصادر: ' + (all.length - ids.length) + ' بنك أسئلة من أصل ' + all.length + '. ' +
@@ -994,6 +1008,29 @@
     return it.subjectId + ":p:" + (pg || "عام");
   }
 
+  /* الدرس الحقيقي للسؤال: بنطابقه بصفحته على مدى صفحات الدروس في data-lessons.js،
+     فأي صفحة جوه مدى الدرس بترجع لنفس الدرس (ص٢٢ و ص٢٢–٢٣ ما يبقوش درسين). */
+  function lessonForQuestion(it) {
+    if (!it) return null;
+    if (it.lessonId) return normLessonId(it.lessonId);
+    var sid = it.subjectId;
+    var pg = parseInt(asciiDigits(it.page).replace(/[^0-9]/g, ""), 10);
+    if (pg && window.LESSONS) {
+      var best = null;
+      Object.keys(window.LESSONS).forEach(function (k) {
+        if (k.indexOf(sid + ":") !== 0) return;
+        var L = window.LESSONS[k] || {};
+        var nums = asciiDigits(L.pages || L.page || "").match(/[0-9]+/g);
+        if (!nums || !nums.length) return;
+        var lo = Math.min.apply(null, nums.map(Number)), hi = Math.max.apply(null, nums.map(Number));
+        if (pg >= lo && pg <= hi && (!best || (hi - lo) < best.span)) best = { k: k, span: hi - lo };
+      });
+      if (best) return best.k;
+    }
+    var pgs = asciiDigits(it.page).replace(/\s+/g, "");
+    return sid + ":p:" + (pgs || "عام");
+  }
+
   /* متوسط زمن الدرس من تاريخها — أساس النجوم النسبية */
   function lessonMedianMs(subjectId, lessonId) {
     var arr = [];
@@ -1020,7 +1057,7 @@
     rec.at = new Date().toISOString();
     if (rec.ms == null && rec.secs != null) rec.ms = Math.round(rec.secs * 1000);
     if (rec.ms == null) rec.ms = 0;
-    rec.lessonId = rec.lessonId || (typeof questionByCode === "function" ? lessonIdOf(questionByCode(rec.code)) : null);
+    rec.lessonId = rec.lessonId || (typeof questionByCode === "function" ? lessonForQuestion(questionByCode(rec.code)) : null);
     var ss = state.session;
     if (ss) {
       if (!rec.sessionId) rec.sessionId = ss.sessionId;
@@ -1310,6 +1347,12 @@
     } else if (u && u.note) body += '<p class="muted">' + esc(u.note) + '</p>';
     body += '<p class="muted" style="margin-top:26px;font-size:14px">اقرأ الدرس من الكتاب الرسمي، وعلّم الجلسة لما تخلص. Esc للخروج.</p>';
     document.getElementById("focus-body").innerHTML = body;
+    try {
+      var wnode = document.querySelector('#focus-body [data-science-widget="' + widgetId + '"]');
+      if (wnode && window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[widgetId]) {
+        window.AzharScience.widgets[widgetId].mount(wnode);
+      }
+    } catch (e) {}
     document.getElementById("focus-overlay").hidden = false;
     document.body.classList.add("focusing");
     focusStart = Date.now();
@@ -1324,7 +1367,7 @@
     var L = LESSONS[key];
     if (!L) return;
     document.getElementById("focus-title").textContent = L.title;
-    var body = '<h2>' + esc(L.title) + '</h2>';
+    var body = '<h2>' + (isLatin(L.title) ? '<span dir="ltr" style="display:block;text-align:left">' + esc(L.title) + '</span>' : esc(L.title)) + '</h2>';
     /* سطر الدليل: الدرس ده ظهر في كام سؤال وكام ورقة امتحان حقيقية */
     var evd = null;
     try {
@@ -1338,11 +1381,11 @@
         (evd.years ? ' — ' + esc(evd.years) : '') + '</p>';
     }
     body += '<div class="card">';
-    (L.summary || []).forEach(function (p) { body += '<p style="margin:0 0 14px">' + esc(p) + '</p>'; });
+    (L.summary || []).forEach(function (p) { body += '<p style="margin:0 0 14px">' + escDir(p) + '</p>'; });
     body += '</div>';
     if (L.keyPoints && L.keyPoints.length) {
       body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">خلاصة سريعة</h3><ul style="line-height:2;margin:0;padding-inline-start:22px">';
-      L.keyPoints.forEach(function (k) { body += '<li>' + esc(k) + '</li>'; });
+      L.keyPoints.forEach(function (k) { body += '<li>' + escDir(k) + '</li>'; });
       body += '</ul>';
     }
     /* بلوك «تفاصيل الدرس» المطوي: بيرسم حقل details اللي جاي من ملفات الدروس.
@@ -1368,8 +1411,118 @@
       });
       body += '</div></details>';
     }
+    /* أشكال الدرس: صورة من الكتاب + وصفها. في الملف الواحد الصورة بتيجي base64 من FIGURE_DATA. */
+    try {
+      var figs = figureList(key);
+      if (figs && figs.length) {
+        body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">أشكال الدرس</h3>';
+        figs.forEach(function (f) {
+          /* في وضع الملفات بنستخدم النسخة المضغوطة .jpg جنب الأصل، ولو مش موجودة نرجع للأصل */
+          var jpg = String(f.src).replace(/\.png$/i, ".jpg");
+          var src = (window.FIGURE_DATA && window.FIGURE_DATA[f.src]) || jpg;
+          var fallback = f.src;
+          /* كابشن واحد بس: لو الصورة نفسها فيها كابشن مطبوع، السطر اللي تحتها بيبقى قصير.
+             الإنجليزي: الكابشن الإنجليزي + سطر عربي أصغر. العلوم: سطر عربي واحد. */
+          var cap = String(f.caption || "").trim();
+          if (cap.length > 130) cap = cap.slice(0, 130).replace(/\s+\S*$/, "") + "…";
+          var pageTag = f.page ? ' <span style="opacity:.75">· ص ' + esc(asciiDigits(f.page)) + '</span>' : "";
+          body += '<figure style="margin:0 0 18px;padding:0">' +
+            '<img src="' + esc(src) + '" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(f.src) + '\';}else{this.style.display=\'none\'}" style="max-width:100%;border-radius:12px;display:block;background:#fff">' +
+            '<figcaption class="hint" style="margin-top:6px;line-height:1.8">' +
+            (isLatin(cap) ? '<span dir="ltr" style="display:block;text-align:left">' + esc(cap) + '</span>' : esc(cap)) +
+            (f.ar && isLatin(cap) ? '<div style="font-size:12px;opacity:.85;margin-top:4px">' + esc(f.ar) + pageTag + '</div>' : pageTag) +
+            '</figcaption></figure>';
+        });
+      }
+    } catch (e) {}
+
+    /* شرح مبسّط (window.EXPLAIN): أقسام مطوية، وبتظهر بس للدروس اللي عندها شرح. */
+    try {
+      var X = (window.EXPLAIN || {})[key];
+      if (X) {
+        var sect = function (title, inner) {
+          return '<details style="margin:14px 0 0;background:rgba(255,255,255,.04);border:1px solid rgba(239,220,166,.25);border-radius:14px;padding:0 16px">' +
+            '<summary style="cursor:pointer;padding:14px 0;font-size:16px;color:#efdca6;font-weight:600">' + title + '</summary>' +
+            '<div style="padding:0 0 14px">' + inner + '</div></details>';
+        };
+        if (X.easy && X.easy.length) {
+          var eh = '';
+          X.easy.forEach(function (p3) { eh += '<p style="margin:0 0 12px;line-height:1.95">' + esc(p3) + '</p>'; });
+          body += sect('شرح مبسّط (بالعامية)', eh);
+        }
+        if (X.chunks && X.chunks.length) {
+          var ch = '';
+          X.chunks.forEach(function (c) {
+            ch += '<h4 style="margin:14px 0 6px;font-size:15px;color:#efdca6">' + esc(c.title || '') + (c.page ? ' · ' + esc(c.page) : '') + '</h4>';
+            (c.explain || []).forEach(function (x) { ch += '<p style="margin:0 0 10px;line-height:1.95">' + esc(x) + '</p>'; });
+          });
+          body += sect('أفكار صغيرة', ch);
+        }
+        if (X.analogies && X.analogies.length) {
+          var an = '';
+          X.analogies.forEach(function (a) {
+            an += '<div style="margin:0 0 12px"><strong>' + esc(a.idea || '') + ':</strong> ' + esc(a.analogy || '') +
+              (a.limit ? '<div class="hint" style="margin-top:4px">حد التشبيه: ' + esc(a.limit) + '</div>' : '') + '</div>';
+          });
+          body += sect('تشبيهات', an);
+        }
+        if (X.whyWrong && X.whyWrong.length) {
+          var ww = '';
+          X.whyWrong.forEach(function (w) {
+            ww += '<div style="margin:0 0 12px"><strong>' + esc(w.q || '') + '</strong>' +
+              (w.wrong ? '<div class="hint" style="margin-top:4px">الاختيار الغلط: ' + esc(w.wrong) + '</div>' : '') +
+              (w.explain ? '<div style="margin-top:4px;line-height:1.9">' + esc(w.explain) + '</div>' : '') + '</div>';
+          });
+          body += sect('ليه إجابتك غلط', ww);
+        }
+        if (X.activity && X.activity.length) {
+          var ac = '';
+          X.activity.forEach(function (a) {
+            ac += '<div style="margin:0 0 12px"><strong>' + esc(a.title || '') + (a.page ? ' · ' + esc(a.page) : '') + '</strong>';
+            (a.steps || []).forEach(function (st) { ac += '<div style="margin-top:4px;line-height:1.9">• ' + esc(st) + '</div>'; });
+            ac += '</div>';
+          });
+          body += sect('نشاط من البيت', ac);
+        }
+        if (X.cards && X.cards.length) {
+          var cd = '';
+          X.cards.forEach(function (c) {
+            cd += '<div style="margin:0 0 10px"><strong>' + esc(c.term || '') + ':</strong> ' + esc(c.meaning || '') + '</div>';
+          });
+          body += sect('بطاقات مصطلحات', cd);
+        }
+      }
+    } catch (e) {}
+
+    /* ودجت المعمل التفاعلي للدرس (ملفات widget-*.js) — بيركّب نفسه جوه صفحة الدرس */
+    var widgetId = "widget-" + String(key).replace(/:/g, "-");
+    var hasWidget = false;
+    try { hasWidget = !!(window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[widgetId]); } catch (e) {}
+    if (hasWidget) {
+      body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">جرّب بنفسك</h3>' +
+        '<div data-science-widget="' + esc(widgetId) + '"></div>';
+    }
+
+    /* أمثلة من الحياة الواقعية للدرس (window.EXAMPLES) — بلوك بسيط تحت التفاصيل */
+    try {
+      var exs = (window.EXAMPLES || {})[key];
+      if (exs && exs.length) {
+        body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">من الحياة</h3>' +
+          '<div class="card" style="background:rgba(255,255,255,.04);border:1px solid rgba(239,220,166,.2)">' +
+          '<ul style="line-height:1.95;margin:0;padding-inline-start:22px">';
+        exs.forEach(function (x) { body += '<li style="margin:0 0 10px">' + escDir(x) + '</li>'; });
+        body += '</ul></div>';
+      }
+    } catch (e) {}
     if (L.source || L.pages) body += '<p class="muted" style="margin-top:26px;font-size:13px">المصدر: ' + esc(L.source || "") + (L.pages ? ' — ' + esc(L.pages) : '') + '</p>';
     document.getElementById("focus-body").innerHTML = body;
+    try {
+      var wid2 = "widget-" + String(key).replace(/:/g, "-");
+      var wn2 = document.querySelector('#focus-body [data-science-widget="' + wid2 + '"]');
+      if (wn2 && window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[wid2]) {
+        window.AzharScience.widgets[wid2].mount(wn2);
+      }
+    } catch (e) {}
     document.getElementById("focus-overlay").hidden = false;
     document.body.classList.add("focusing");
     focusStart = Date.now();
@@ -1436,6 +1589,13 @@
           (e.chosen != null && oi === e.chosen && oi !== it.answer ? ' <span class="badge muted">إجابتك</span>' : '') + '</div>';
       });
       if (it.explain) h += '<p class="hint" style="margin:10px 0 0">التفسير: ' + esc(it.explain) + '</p>';
+      try {
+        var why = null, EX = window.EXPLAIN || {};
+        Object.keys(EX).forEach(function (lk) {
+          ((EX[lk] || {}).whyWrong || []).forEach(function (w) { if (!why && w && (w.code === code)) why = w; });
+        });
+        if (why && why.explain) h += '<p class="hint" style="margin:6px 0 0">ليه إجابتك غلط: ' + esc(why.explain) + '</p>';
+      } catch (e) {}
       if (it.page) h += '<p class="muted" style="margin:6px 0 0;font-size:13px">صفحة ' + esc(asciiDigits(it.page)) + '</p>';
       h += '<div style="margin-top:12px"><button class="ghost-btn dark" data-err-retry="' + esc(code) + '">أعيدي حل السؤال</button></div></div>';
     });
@@ -1447,6 +1607,194 @@
         startErrorsSession(v === "__all" ? wrongCodes() : [v]);
       });
     });
+  }
+
+  /* ---------- صفحة التحليلات والتقارير ----------
+     كل رقم هنا محسوب من سجل الطالبة نفسه عبر الموديولات الخمسة
+     (performance / time / insights / advice / content) — مفيش رقم مكتوب بالإيد. */
+  function analyticsInput() {
+    var lessons = [];
+    Object.keys(window.LESSONS || {}).forEach(function (k) {
+      var L = window.LESSONS[k] || {}, p = String(k).split(":");
+      lessons.push({ subjectId: p[0], lessonId: k, title: L.title || k, pages: L.pages || "" });
+    });
+    var plan = { days: [] };
+    try {
+      var slots = (state.progress && state.progress.slots) || {};
+      Object.keys(slots).forEach(function (d) { if (slots[d]) plan.days.push({ date: d }); });
+    } catch (e) {}
+    return {
+      log: state.log || [], answers: state.log || [], items: window.ITEMS || {},
+      lessons: lessons, sessions: (state.progress && state.progress.sessions) || [],
+      plan: plan, tzOffsetMinutes: -new Date().getTimezoneOffset()
+    };
+  }
+
+  /* بعض الموديولات بتشاور على السؤال بالكود الثابت (q-<مادة>-<هاش>)؛ دي خريطة عكسية له */
+  var _stableIndex = null;
+  function itemByStable(code) {
+    if (!_stableIndex) {
+      _stableIndex = {};
+      try {
+        Object.keys(window.ITEMS || {}).forEach(function (k) {
+          try {
+            var it = window.ITEMS[k];
+            var s = (typeof window.stableCode === "function") ? window.stableCode(it) : null;
+            if (typeof s === "object" && s) s = s.stable || s.code || null;
+            if (s) _stableIndex[s] = it;
+            if (it && it.code) _stableIndex[it.code] = it;
+          } catch (e) {}
+        });
+      } catch (e) {}
+    }
+    return _stableIndex[code] || null;
+  }
+
+  /* أشكال الدرس: بعض الملفات بتحط المفاتيح مسطحة، وبعضها تحت اسم المادة (FIGURES["science"]["science:0:0"]) */
+  function figureList(key) {
+    var F = window.FIGURES || {};
+    if (Array.isArray(F[key])) return F[key];
+    var sub = String(key).split(":")[0];
+    if (F[sub] && Array.isArray(F[sub][key])) return F[sub][key];
+    return null;
+  }
+
+  function aRow(k, v) {
+    return '<div class="lesson"><span>' + esc(k) + '</span><span class="pg">' + esc(v) + '</span></div>';
+  }
+  function pct(x) { return (x == null || isNaN(x)) ? "—" : arNum(Math.round(x * 100)) + '٪'; }
+  function num(x) { return (x == null || isNaN(x)) ? "—" : arNum(Math.round(x * 10) / 10); }
+  function secs(x) { return (x == null || isNaN(x)) ? "—" : arNum(Math.round(x)) + ' ث'; }
+
+  function viewAnalytics() {
+    header("analytics", "التحليلات والتقارير");
+    var input = analyticsInput();
+    var perf = null, tm = null, ins = null, adv = null;
+    try { if (window.AzhariPerformance) perf = window.AzhariPerformance.build(input, {}); } catch (e) {}
+    try { if (window.AzhariTime) tm = window.AzhariTime.analyze(input, { tzOffsetMinutes: input.tzOffsetMinutes }); } catch (e) {}
+    try { if (window.AzhariInsights) ins = window.AzhariInsights.insights(input, {}); } catch (e) {}
+    try { if (window.AzhariAdvice) adv = window.AzhariAdvice.advise(input, {}); } catch (e) {}
+
+    var answers = (state.log || []).length;
+    var h = '<button class="ghost-btn dark" data-route-go="quizzes" style="margin-bottom:16px">← رجوع للاختبارات</button>';
+
+    if (!answers) {
+      h += '<div class="card empty"><div class="big">📊</div><div><strong>لسه محتاجة بيانات</strong></div>' +
+        '<p class="hint" style="margin:8px 0 0">صفحة التحليلات بتتحسب من سجل إجاباتك. اعملي أول تدريب أو امتحان، وبعدها هتلاقي هنا أداءك بالتفصيل.</p></div>';
+      view.innerHTML = h; bind(); return;
+    }
+
+    /* ===== أداء الطالبة ===== */
+    h += '<h2 class="section">أداء الطالبة</h2>';
+    if (perf && perf.totals) {
+      var t = perf.totals;
+      h += '<div class="card tight" style="margin-bottom:14px"><div class="hint" style="margin:0 0 8px">إجمالي السجل: ' +
+        arNum(t.answers || answers) + ' إجابة · نسبة الصح ' + pct(t.accuracy) +
+        (t.firstTryAccuracy != null ? ' · من أول محاولة ' + pct(t.firstTryAccuracy) : '') + '</div></div>';
+      if (Array.isArray(perf.subjects) && perf.subjects.length) {
+        var withData = perf.subjects.filter(function (x) { return (x.answered || 0) > 0; });
+        h += '<div class="card"><h3 style="margin:0 0 8px;font-size:16px">المواد</h3>';
+        if (!withData.length) h += '<p class="hint" style="margin:0">لسه محتاجة بيانات: مفيش مادة اتجاوب فيها.</p>';
+        withData.sort(function (x, y) { return (y.answered || 0) - (x.answered || 0); }).forEach(function (x) {
+          var dir = x.trend && x.trend.directionAr ? ' · ' + x.trend.directionAr : '';
+          h += aRow(shortName(x.subjectId) + ' · ' + arNum(x.answered || 0) + ' إجابة',
+            (x.accuracyShown === false || x.accuracy == null ? 'محتاجة بيانات أكتر' : pct(x.accuracy)) + dir);
+        });
+        h += '</div>';
+        if (perf.coverage && perf.coverage.overall) {
+          h += '<div class="card tight" style="margin-top:14px"><p class="hint" style="margin:0">تغطية المنهج: ' +
+            arNum(perf.coverage.overall.solvedQuestions || 0) + ' سؤال من ' + arNum(perf.coverage.overall.totalQuestions || 0) +
+            ' (' + pct(perf.coverage.overall.coverage) + ')</p></div>';
+        }
+      }
+      if (Array.isArray(perf.repeatedWrong) && perf.repeatedWrong.length) {
+        h += '<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:16px">أسئلة بتتكرر فيها الأخطاء</h3>';
+        perf.repeatedWrong.slice(0, 10).forEach(function (x) {
+          var it = window.ITEMS[x.code] || itemByStable(x.code) || {};
+          var label = x.text || it.text || x.code || '';
+          h += aRow(String(label).slice(0, 80), arNum(x.wrong || x.wrongCount || 0) + ' مرة');
+        });
+        h += '</div>';
+      }
+    } else {
+      h += '<div class="card tight"><p class="hint" style="margin:0">موديول الأداء مش محمّل.</p></div>';
+    }
+
+    /* ===== الزمن والعادات ===== */
+    if (tm) {
+      h += '<h2 class="section">الزمن والعادات</h2>';
+      if (tm.insufficient && tm.insufficient.time) {
+        h += '<div class="card tight"><p class="hint" style="margin:0">لسه محتاجة بيانات وقت: ' + esc(tm.insufficient.reason || 'الزمن المسجّل قليل') + '</p></div>';
+      } else {
+        var to = (tm.time || {}).overall || {};
+        h += '<div class="card"><h3 style="margin:0 0 8px;font-size:16px">زمن السؤال</h3>' +
+          aRow('متوسط الزمن', secs(to.meanSec)) +
+          aRow('الوسيط', secs(to.medianSec)) +
+          aRow('متوسط زمن الصح', secs(to.meanSecCorrect)) +
+          aRow('متوسط زمن الغلط', secs(to.meanSecWrong)) + '</div>';
+        if (tm.hours && (tm.hours.bestHour != null || tm.hours.best)) {
+          var bh = tm.hours.bestHour != null ? tm.hours.bestHour : (tm.hours.best || {}).hour;
+          var bd = tm.hours.bestDay != null ? tm.hours.bestDay : (tm.hours.best || {}).day;
+          if (bh != null) h += '<div class="card tight" style="margin-top:14px"><p class="hint" style="margin:0">أفضل ساعة عندك: <strong>' + arNum(bh) + ':00</strong>' + (bd != null ? ' · أفضل يوم: <strong>' + esc(String(bd)) + '</strong>' : '') + '</p></div>';
+        }
+      }
+    }
+
+    /* ===== الاكتشافات ===== */
+    var lines = [];
+    try { if (window.AzhariInsights && ins) lines = window.AzhariInsights.lines(ins) || []; } catch (e) {}
+    h += '<h2 class="section">الاكتشافات</h2>';
+    if (!lines.length) {
+      h += '<div class="card tight"><p class="hint" style="margin:0">' + esc((ins && ins.emptyReason && (ins.emptyReason.ar || ins.emptyReason.reason)) || 'لسه محتاجة بيانات أكتر عشان نطلع اكتشافات مسنودة بأرقام.') + '</p></div>';
+    } else {
+      h += '<div class="card"><ul style="line-height:1.95;margin:0;padding-inline-start:22px">';
+      lines.slice(0, 12).forEach(function (l) { h += '<li style="margin:0 0 8px">' + esc(l) + '</li>'; });
+      h += '</ul></div>';
+    }
+
+    /* ===== التقييم والتوصيات ===== */
+    if (adv && adv.evaluations) {
+      h += '<h2 class="section">التقييم والاستنتاج</h2><div class="card">';
+      var EV = [["overall", "تقييم شامل"], ["behavior", "السلوك والانتظام"], ["attention", "الانتباه والتركيز"], ["comprehension", "الاستيعاب"]];
+      EV.forEach(function (p2) {
+        var e = adv.evaluations[p2[0]];
+        if (!e) return;
+        h += '<div style="margin:0 0 12px"><strong>' + p2[1] + ':</strong> ' +
+          (e.available === false ? esc(e.reason || 'محتاج بيانات أكتر') : esc((e.word || '') + ' — ' + num(e.score) + '/5')) +
+          (e.reason ? '<div class="hint" style="margin:4px 0 0">' + esc(e.reason) + '</div>' : '') +
+          (e.raise ? '<div class="hint" style="margin:4px 0 0">إيه اللي يرفعه: ' + esc(e.raise) + '</div>' : '') + '</div>';
+      });
+      h += '</div>';
+      if (adv.plan && Array.isArray(adv.plan.items) && adv.plan.items.length) {
+        h += '<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:16px">خطة بكرة</h3>';
+        adv.plan.items.slice(0, 8).forEach(function (it) {
+          h += aRow(arNum(it.rank || 0) + '. ' + (it.name || it.subjectId || ''), esc(it.when || ''));
+        });
+        h += '</div>';
+      }
+    }
+
+    /* ===== جودة المحتوى (للمالك) ===== */
+    var CR = window.CONTENT_REPORT || null;
+    h += '<h2 class="section">جودة المحتوى</h2>';
+    if (!CR) {
+      h += '<div class="card tight"><p class="hint" style="margin:0">تقرير المحتوى مش محمّل.</p></div>';
+    } else {
+      var q = CR.questions || {};
+      h += '<div class="card tight"><p class="hint" style="margin:0 0 6px">تقرير مولّد مقدمًا (إصدار ' + esc(CR.version || '') + ') — ' +
+        arNum((CR.findings || []).length) + ' ملاحظة، ' + arNum((CR.limitations || []).length) + ' حد.</p></div>';
+      if (Array.isArray(CR.findings) && CR.findings.length) {
+        h += '<div class="card" style="margin-top:14px"><ul style="line-height:1.9;margin:0;padding-inline-start:22px">';
+        CR.findings.slice(0, 12).forEach(function (f) {
+          h += '<li style="margin:0 0 8px">' + esc(typeof f === 'string' ? f : (f.ar || f.text || f.title || JSON.stringify(f).slice(0, 140))) + '</li>';
+        });
+        h += '</ul></div>';
+      }
+    }
+
+    h += '<p class="hint" style="margin-top:18px">كل الأرقام فوق محسوبة من سجل إجاباتك على الجهاز. لو سجل قليل، الصفحة بتقول «محتاجة بيانات» بدل ما تطلّع رقم مش مسنود.</p>';
+    view.innerHTML = h;
+    bind();
   }
 
   function bind() {
@@ -1650,6 +1998,7 @@
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
     if (state.route === "errors") return viewErrors();
+    if (state.route === "analytics") return viewAnalytics();
     if (state.route === "review" || state.route.indexOf("review:") === 0) return window.AZHAR_REVIEW ? window.AZHAR_REVIEW.show() : viewHome();
     if (state.route === "external") return ext("viewExternal");
     if (state.route === "videos") return ext("viewVideos");

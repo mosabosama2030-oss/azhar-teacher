@@ -110,9 +110,52 @@ for (const [id, f] of Object.entries(vmap)) {
     voice[id] = "data:audio/mpeg;base64," + b.toString("base64");
   } catch (e) { /* ملف ناقص: يُترك للنسخة الخارجية */ }
 }
-html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n</body>");
+/* الأشكال: الصور بتتحول base64 جوه الملف الواحد. من غير كده الصور تطلع مكسورة في النسخة
+   الأوفلاين (ملف HTML واحد) لأن مسار assets/figures مش موجود جنبه. */
+let figureData = {};
+try {
+  if (process.env.FIGURES_INLINE !== "1") throw new Error("files mode: الصور بتتحمّل من assets، مش base64");
+  const seen = new Set();
+  for (const f of readdirSync(root).filter(n => /^data-figures-.*\.js$/.test(n))) {
+    const txt = readFileSync(join(root, f), "utf8");
+    const re = /src:\s*"([^"]+)"/g;
+    let m;
+    while ((m = re.exec(txt))) seen.add(m[1]);
+  }
+  for (const src of seen) {
+    const jpg = src.replace(/\.(png|jpe?g)$/i, ".jpg");
+    const pick = existsSync(join(root, jpg)) ? jpg : (existsSync(join(root, src)) ? src : null);
+    if (!pick) continue;
+    const mime = /\.png$/i.test(pick) ? "image/png" : (/\.svg$/i.test(pick) ? "image/svg+xml" : "image/jpeg");
+    figureData[src] = "data:" + mime + ";base64," + readFileSync(join(root, pick)).toString("base64");
+  }
+  console.log("figures inlined: " + Object.keys(figureData).length);
+} catch (e) { console.log("figures inline skipped: " + e.message); }
+/* وضع الملفات (الافتراضي): الصور تفضل ملفات في assets/figures، وبننسخها جنب الـHTML
+   في dist عشان النسخة الأوفلاين تحمّلها بالمسار من غير ما نحقن ميجابايتات base64. */
+if (!Object.keys(figureData).length) {
+  try {
+    const src = join(root, "assets", "figures");
+    const dst = join(root, "dist", "assets", "figures");
+    if (existsSync(src)) {
+      let copied = 0;
+      for (const sub of readdirSync(src, { withFileTypes: true })) {
+        if (!sub.isDirectory()) continue;
+        mkdirSync(join(dst, sub.name), { recursive: true });
+        for (const f of readdirSync(join(src, sub.name))) {
+          if (!/\.(jpg|svg)$/i.test(f)) continue;
+          writeFileSync(join(dst, sub.name, f), readFileSync(join(src, sub.name, f)));
+          copied++;
+        }
+      }
+      console.log("figures copied to dist/assets/figures: " + copied);
+    }
+  } catch (e) { console.log("figures copy skipped: " + e.message); }
+}
 
-const scripts = ["data-config.js", "art.js", "data-themes.js", "speech.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-lessons-english.js", "data-lessons-osoul2.js", "data-lessons-arabic2.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "data-past-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "data-exam-evidence.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js", "tests-sections.js"];
+html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n<script>window.FIGURE_DATA = " + JSON.stringify(figureData) + ";<\/script>\n</body>");
+
+const scripts = ["data-config.js", "art.js", "data-themes.js", "speech.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-lessons-english.js", "data-lessons-osoul2.js", "data-lessons-arabic2.js", "data-examples-science.js", "data-examples-math.js", "analytics-performance.js", "analytics-time.js", "analytics-insights.js", "analytics-advice.js", "analytics-content.js", "data-content-report.js", "data-figures-english.js", "data-figures-advanced.js", "data-figures-arabic1.js", "data-figures-arabic2.js", "data-examples-english.js", "data-examples-advanced.js", "data-examples-arabic1.js", "data-examples-arabic2.js", "data-explain-science.js", "data-figures-science.js", "data-figures-social.js", "data-figures-culture.js", "data-examples-social.js", "data-examples-culture.js", "lab-electricity.js", "lab-genetics.js", "lab-geology.js", "lab-matter.js", "widget-science-0-0.js", "widget-science-0-1.js", "widget-science-0-2.js", "widget-science-1-0.js", "widget-science-1-1.js", "widget-science-1-2.js", "widget-science-2-0.js", "widget-science-2-1.js", "widget-science-3-0.js", "widget-science-3-1.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "data-past-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "data-exam-evidence.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js", "tests-sections.js"];
 let inline = "";
 /* دروس الفقه الشافعي: تُضاف بعد data-lessons.js قبل بناء الحزمة */
 const fiqhLessonFiles = ["data-lessons-fiqh.js", "data-lessons-fiqh-b1.js", "data-lessons-fiqh-b2.js", "data-lessons-fiqh-b3.js", "data-lessons-fiqh-b4.js"];
@@ -121,7 +164,7 @@ scripts.splice(fiqhAt + 1, 0, ...fiqhLessonFiles.filter((f) => existsSync(join(r
 /* امتحان المحاكاة: ملف مستقل بياخد مساراته بنفسه، فبيتضاف آخر القائمة (بعد app-ext.js)
    بدل ما نعدّل سطر المصفوفة، عشان الفرع مايتعارضش مع أي سطر main بيغيّره. */
 if (existsSync(join(root, "mock-exam.js"))) scripts.push("mock-exam.js");
-for (const s of scripts) inline += "\n<script>\n" + read(s) + "\n</script>\n";
+for (const s of scripts) inline += "\n<script>\n" + read(s).replace(/<\/script/gi, "<\\/script") + "\n</script>\n";
 html = html.replace(/<script src="[^"]+"><\/script>\s*/g, "");
 html = html.replace("</body>", inline + "</body>");
 
