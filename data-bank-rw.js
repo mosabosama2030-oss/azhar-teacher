@@ -20,12 +20,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "What effect did the cholera outbreak have on Mary's life?",
-    "options": [
-     "It killed many people, including her parents, and left her an orphan",
-     "It made her family move to England together",
-     "It only killed the servants",
-     "It made an officer take her to England"
-    ],
+    "options": ["It killed many people, including her parents, and left her an orphan", "It made her family move to England together to live there", "It only killed the servants who worked in the house that year", "It made an officer take her to England to live with her uncle"],
     "answer": 0,
     "page": "ص ١١",
     "explain": "الضابط يخبرها بوباء الكوليرا وموت أمها، فتصبح بلا أب ولا أم ولا مربية."
@@ -104,12 +99,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "Why is Mary's smile at the end of Chapter 1 important?",
-    "options": [
-     "She experienced joy and curiosity for the first time",
-     "She found a new friend",
-     "She remembered her mother",
-     "She had found a friend of her own age"
-    ],
+    "options": ["She experienced joy and curiosity for the first time", "She found a new friend in the house at last", "She remembered her mother and her old home in India", "She had found a friend of her own age in the garden"],
     "answer": 0,
     "page": "ص ١٥",
     "explain": "«something long asleep—had begun to wake. And for the first time in her life, Mary Lennox smiled»."
@@ -152,12 +142,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "Who is Dickon?",
-    "options": [
-     "Martha's twelve-year-old brother who knows plants and animals",
-     "Mr. Craven's gardener",
-     "Mary's cousin",
-     "The driver of the carriage"
-    ],
+    "options": ["Martha's twelve-year-old brother who knows plants and animals", "Mr. Craven's old gardener who works in the garden every day", "Mary's cousin who lives in the big house on the moor all year", "The driver of the carriage who brought her to the house"],
     "answer": 0,
     "page": "ص ٢١",
     "explain": "Martha: «He's me brother… Twelve. But everyone says he's got a gift» مع النباتات والحيوانات."
@@ -200,12 +185,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "The quotation «She had never been taught to be anything else» (ص ١٧) suggests that:",
-    "options": [
-     "Children learn how to behave from the way they are raised",
-     "Children can never change",
-     "Mary was naturally cruel",
-     "Children who are raised badly never change"
-    ],
+    "options": ["Children learn how to behave from the way they are raised", "Children can never change the way they were raised at home", "Mary was naturally cruel to everyone around her at home", "Children who are raised badly never change at all in their lives"],
     "answer": 0,
     "page": "ص ١٧",
     "explain": "الاقتباس المعروض للمناقشة في نهاية الفصل، ومعناه أن سلوك الأطفال نتاج تربيتهم — وهو ما يمهّد لتغيّر ماري."
