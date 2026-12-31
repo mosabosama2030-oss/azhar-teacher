@@ -1461,6 +1461,18 @@
           X.chunks.forEach(function (c) {
             ch += '<h4 style="margin:14px 0 6px;font-size:15px;color:#efdca6">' + esc(c.title || '') + (c.page ? ' · ' + esc(c.page) : '') + '</h4>';
             (c.explain || []).forEach(function (x) { ch += '<p style="margin:0 0 10px;line-height:1.95">' + esc(x) + '</p>'; });
+            if (c.q) {
+              ch += '<div style="margin:8px 0 0;padding:10px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(239,220,166,.18);border-radius:10px">' +
+                '<div style="font-weight:600;margin-bottom:6px">' + escDir(c.q) + '</div>' +
+                '<ul style="margin:0;padding-inline-start:20px;line-height:1.9">';
+              (c.options || []).forEach(function (o, oi) {
+                var ok = (oi === c.answer);
+                ch += '<li style="margin:0 0 4px' + (ok ? ';color:#8ee6a8;font-weight:600' : '') + '">' + escDir(o) + (ok ? ' ✓' : '') + '</li>';
+              });
+              ch += '</ul>';
+              if (c.why) ch += '<div class="hint" style="margin-top:6px;line-height:1.9">ليه؟ ' + escDir(c.why) + '</div>';
+              ch += '</div>';
+            }
           });
           body += sect('أفكار صغيرة', ch);
         }
