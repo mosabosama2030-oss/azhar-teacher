@@ -18,14 +18,14 @@
     },
     {
       q: "The first tip in the blog post is to:",
-      options: ["buy a new phone", "study at night only", "write down all the tasks you need to complete", "set specific times for your work"],
+      options: ["buy a new phone for your study work every day", "study at night only and sleep in the morning", "write down all the tasks you need to complete", "set specific times for your work every day"],
       answer: 2,
       page: "ص ٧٠",
       explain: "الكتاب: «Make a List — Start by writing down all the tasks you need to complete.»"
     },
     {
       q: "Why does the writer say you should prioritize your tasks?",
-      options: ["So you can finish the easiest ones first", "So you can avoid the difficult tasks", "So you can have more free time", "So you can focus on the most urgent ones and not forget anything"],
+      options: ["So you can finish the easiest ones first in a short time", "So you can avoid the difficult tasks in your study work too", "So you can have more free time for your hobbies every day", "So you can focus on the most urgent ones and not forget anything"],
       answer: 3,
       page: "ص ٧٠",
       explain: "الكتاب: «Prioritize your tasks so you can focus on the most urgent ones. This way, you won't forget anything!»"
@@ -39,7 +39,7 @@
     },
     {
       q: "The blog post suggests breaking down big assignments because:",
-      options: ["teachers ask for smaller projects", "they can feel overwhelming, and smaller parts make them easier", "smaller parts take less time to grade", "setting a deadline for each part helps"],
+      options: ["teachers ask for smaller projects in every subject now", "they can feel overwhelming, and smaller parts make them easier", "smaller parts take less time to grade for the teachers", "setting a deadline for each part helps you finish on time"],
       answer: 1,
       page: "ص ٧١",
       explain: "الكتاب: «Sometimes, big assignments can feel overwhelming. To make them easier, break them down into smaller parts!»"
@@ -67,7 +67,7 @@
     },
     {
       q: "“Management” means:",
-      options: ["the last day to finish something", "controlling or organizing things, tasks, or people", "a plan of times and dates", "something that distracts you"],
+      options: ["the last day to finish something in your plan", "controlling or organizing things, tasks, or people", "a plan of times and dates for your tasks work", "something that distracts you from your work"],
       answer: 1,
       page: "ص ٦٨",
       explain: "الكتاب: تعريف management: «… or organizing things, tasks, or people.» وتدريب المفردات: «The ability to control and organize people or things.»"
@@ -144,7 +144,7 @@
     },
     {
       q: "The email suggests using a timer for:",
-      options: ["30 minutes, then taking a short break", "two hours without a break", "five minutes only", "two hours, then a break"],
+      options: ["30 minutes, then taking a short break", "two hours without a break at all", "five minutes only and then stop", "two hours, then a long break"],
       answer: 0,
       page: "ص ٧٨",
       explain: "الكتاب: «You can also use a timer! Set it for 30 minutes and focus on your task until the timer goes off. Then, take a short break to recharge.»"
@@ -228,7 +228,7 @@
     },
     {
       q: "In “I participated in a science fair which focused on clean energy solutions”, “which” refers to:",
-      options: ["a thing (the science fair)", "a person", "a time", "a place"],
+      options: ["a thing (the science fair)", "a person in the sentence", "a time in the sentence", "a place in the sentence"],
       answer: 0,
       page: "ص ٨٨",
       explain: "الكتاب: «Which/That: Used for things or ideas. “I participated in a science fair which focused on clean energy solutions.”»"
