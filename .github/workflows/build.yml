@@ -95,6 +95,10 @@ jobs:
       # موجودة، وده مش كفاية — 1.0.4 عدّى check-asar وهو ميت.
       - name: Gate - the packaged app opens, navigates and scores answers
         run: node tools/verify-installer.mjs --dir verify-out
+      # بوابة «السؤال التالي»: الزر كان ميت في كل جلسات التدريب والامتحان
+      # (كان مربوط في app-ext.js جوّه ربط شاشة السجل اللي ما فيهاش الزر).
+      - name: Gate - the next-question button moves the session forward
+        run: node tools/session-next-pass.mjs dist/AzharTeacher-offline.html
       # بوابة التشغيل الحقيقي: بتشغّل نفس الـexe اللي المستخدم بيوصله، وتتأكد إن العملية
       # عاشت والنافذة عرضت الشاشة الرئيسية، وتصوّرها. 1.1.5 كرشت عند الفتح بـ
       # "Cannot find module './export/store.js'" وكل البوابات التانية كانت خضرا لأنها
