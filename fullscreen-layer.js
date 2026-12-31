@@ -163,6 +163,19 @@
       /* العنصر ده عنده transform بيوسّطه (-نص العرض/الارتفاع) فبيطلع فوق الشاشة. */
       f.style.setProperty('transform', 'none', 'important');
     }
+    /* عناصر الطالب إنها تختفي في الملء (عنوان الكارت وتلميحه): بتختفي بالكامل. */
+    var hid = [];
+    var own = el.querySelectorAll('[data-fs-hide]');
+    for (i = 0; i < own.length; i++) hid.push(own[i]);
+    /* عنوان الكارت وتلميحه بيكونوا إخوة للحاوية اللي بتكبر، مش جواها. */
+    if (el.parentElement) {
+      var sib = el.parentElement.querySelectorAll('[data-fs-hide]');
+      for (i = 0; i < sib.length; i++) hid.push(sib[i]);
+    }
+    for (i = 0; i < hid.length; i++) {
+      isolated.push([hid[i], hid[i].style.getPropertyValue('display'), hid[i].style.getPropertyPriority('display')]);
+      hid[i].style.setProperty('display', 'none', 'important');
+    }
     var all = el.querySelectorAll('*');
     for (i = 0; i < all.length; i++) {
       var x = all[i];
@@ -217,6 +230,8 @@
     fire(el, true);
     /* بعد ما الطبقة تعيد رسم نفسها على الحدث، بنكبّر المشهد لو لسه صغير. */
     isolate(el, true);
+    /* بعد ما العنوان والتلميح والشرح يختفوا المساحة بتكبر: بنبلّغ الطبقات تقيس تاني. */
+    setTimeout(function () { if (current === el) fire(el, true); }, 30);
     setTimeout(function () { if (current === el) fit(el); }, 80);
     setTimeout(function () { if (current === el) fit(el); }, 400);
   }
