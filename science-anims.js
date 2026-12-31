@@ -17,7 +17,10 @@
     'science:0:1': ['reaction-anim', 'redox-anim']
   };
 
-  var CAP_INSIDE = { 'atom-anim-science': 1 };
+  /* الطبقات اللي كابشنها مغطّى جوه الملء: atom بيرسمه جوه الكانفس، وbond عنده
+     لوحة شرح كاملة بنفس الجملة، فالشريط الثابت بيبقى تكرار. الاتنين كابشنهم
+     الـHTML بيتخفي في الملء بدل ما يتثبّت. */
+  var CAP_INSIDE = { 'atom-anim-science': 1, 'bond-anim': 1 };
 
   var TITLES = {
     'atom-anim-science': 'بناء الذرة: النواة والإلكترونات',
