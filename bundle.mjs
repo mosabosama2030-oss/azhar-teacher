@@ -170,6 +170,16 @@ if (!Object.keys(figureData).length) {
         }
         console.log("fonts copied to dist/assets/fonts");
       }
+      /* طبقة الجرافيكس (scene-kit): ملفات جانب الـHTML زي الصور */
+      const gsrc = join(root, "assets", "graphics"), gdst = join(root, "dist", "assets", "graphics");
+      if (existsSync(gsrc)) {
+        mkdirSync(gdst, { recursive: true });
+        for (const f of readdirSync(gsrc)) {
+          if (!/\\.(css|js|json|svg|png|jpg)$/i.test(f)) continue;
+          writeFileSync(join(gdst, f), readFileSync(join(gsrc, f)));
+        }
+        console.log("graphics copied to dist/assets/graphics");
+      }
     }
   } catch (e) { console.log("figures copy skipped: " + e.message); }
 }
