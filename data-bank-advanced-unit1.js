@@ -8,8 +8,8 @@
 (function () {
   var Q = (window.QUIZZES = window.QUIZZES || {});
   var t = (Q.advanced = Q.advanced || {
-    title: "المستوى الرفيع",
-    subjectId: "advanced",
+    title: "بنك الكتاب — English (A-LEVEL)",
+    subjectId: "english",
     source: "ENGLISH for Al-Azhar Gen Z — Preparatory Three (A-LEVEL)، قطاع المعاهد الأزهرية"
   });
   var SRC = "ENGLISH for Al-Azhar Gen Z — Preparatory Three — Student's Book (A-LEVEL)، قطاع المعاهد الأزهرية";
