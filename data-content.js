@@ -171,26 +171,29 @@ window.OUTLINE = {
   },
   english: {
     termScope: "term1",
-    book: "English for Preparatory 3 — SB 3 (مقرر اللغة الأجنبية)",
+    book: "English for Preparatory 3 — Student's Book, Term 1 (Al-Azhar Institutes Sector)",
     verified: true,
-    note: "مقرر الترم الأول من خطة توزيع المنهج الرسمية لقطاع المعاهد الأزهرية: الوحدات ١–٦ مع المراجعتين الأولى والثانية، ثم امتحان الفصل الأول في يناير.",
+    note: "الفهرس من صفحة المحتويات في الكتاب الرسمي نفسه (G9-SB-Term1 من بوابة الأزهر): أربع وحدات، كل وحدة ثلاثة دروس، وأرقام الصفحات هي الصفحات المطبوعة داخل الكتاب.",
     units: [
-      { title:"Term 1 — September/October", page:null, lessons:[
-        { title:"Unit 1", page:null },
-        { title:"Unit 2", page:null }
+      { title:"Unit 1: The Holy Mosque", page:1, lessons:[
+        { title:"Lesson 1: The Holy Mosque", page:2 },
+        { title:"Lesson 2: Al-Masjid an-Nabawi", page:18 },
+        { title:"Lesson 3: Pilgrimage (Hajj)", page:31 }
       ]},
-      { title:"Term 1 — November", page:null, lessons:[
-        { title:"Unit 3", page:null },
-        { title:"Revision 1", page:null },
-        { title:"Unit 4", page:null }
+      { title:"Unit 2: Smart World around You", page:48, lessons:[
+        { title:"Lesson 1: Technology in our Daily Life", page:49 },
+        { title:"Lesson 2: Modern Technology and Life Aspects", page:65 },
+        { title:"Lesson 3: Modern Technology in Education", page:76 }
       ]},
-      { title:"Term 1 — December", page:null, lessons:[
-        { title:"Unit 5", page:null },
-        { title:"Unit 6", page:null }
+      { title:"Unit 3: Time Management", page:90, lessons:[
+        { title:"Lesson 1: Time Management", page:91 },
+        { title:"Lesson 2: Time Management Significance", page:107 },
+        { title:"Lesson 3: Mastering Time Management", page:116 }
       ]},
-      { title:"Term 1 — January", page:null, lessons:[
-        { title:"Revision 2", page:null },
-        { title:"First Term Exam", page:null }
+      { title:"Unit 4: Human Brain", page:131, lessons:[
+        { title:"Lesson 1: Human Brain", page:132 },
+        { title:"Lesson 2: A Sound Mind in a Sound Body", page:149 },
+        { title:"Lesson 3: Keep Your Brain Healthy", page:164 }
       ]}
     ]
   },
