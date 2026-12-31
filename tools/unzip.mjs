@@ -48,7 +48,7 @@ export function readZip(buf) {
   return out;
 }
 
-/* بيفكّ كل حزمة zip في جذر المستودع جوه assets/ (المدخلات جوّاها بتبدأ بـ
+/* أسماء الملفات جوه الحزم فيها رموز مش مسموحة على ويندوز (: * ? " < > |). بنبدّلها بـ- وقت الفك، ونفس الاستبدال في app.js و bundle.mjs عشان المسار يطابق الملف على كل الأنظمة. */ export function safePath(rel) { return String(rel).replace(/[<>:"|?*]/g, "-"); } /* بيفكّ كل حزمة zip في جذر المستودع جوه assets/ (المدخلات جوّاها بتبدأ بـ
    figures/ أو fonts/ أو assets/). الملف الموجود مش بيتكتب تاني، فإعادة البناء
    على نسخة فيها assets/ جاهزة مش بتلمس حاجة. */
 export function unpackAssetZips(root) {
@@ -61,7 +61,7 @@ export function unpackAssetZips(root) {
     packs++;
     for (const e of entries) {
       const rel = e.name.replace(/\\/g, "/");
-      const dest = rel.startsWith("assets/") ? rel : "assets/" + rel;
+      const dest = safePath(rel.startsWith("assets/") ? rel : "assets/" + rel);
       const out = join(root, dest);
       if (existsSync(out)) continue;
       mkdirSync(dirname(out), { recursive: true });
