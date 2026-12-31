@@ -132,7 +132,7 @@
       if (getComputedStyle(fx[i]).position !== 'fixed') continue;
       var f = fx[i];
       isolated.push([f, f.style.getPropertyValue('display'), f.style.getPropertyPriority('display')]);
-      f.__fsFix = ['top', 'left', 'right', 'bottom', 'z-index'].map(function (k) {
+      f.__fsFix = ['top', 'left', 'right', 'bottom', 'z-index', 'transform'].map(function (k) {
         return [k, f.style.getPropertyValue(k), f.style.getPropertyPriority(k)];
       });
       f.style.setProperty('top', '8px', 'important');
@@ -140,6 +140,8 @@
       f.style.setProperty('right', '12px', 'important');
       f.style.setProperty('bottom', 'auto', 'important');
       f.style.setProperty('z-index', '6', 'important');
+      /* العنصر ده عنده transform بيوسّطه (-نص العرض/الارتفاع) فبيطلع فوق الشاشة. */
+      f.style.setProperty('transform', 'none', 'important');
     }
     var all = el.querySelectorAll('*');
     for (i = 0; i < all.length; i++) {
