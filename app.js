@@ -1497,8 +1497,9 @@
 
     /* ودجت المعمل التفاعلي للدرس (ملفات widget-*.js) — بيركّب نفسه جوه صفحة الدرس */
     /* ودجت المعادلات بيتحط جوه درس التفاعلات (science:0:0) جنب ودجت الدرس */
-    var extraWidgets = (key === "science:0:0") ? ["widget-equations"] : (key === "science:0:1" ? ["widget-science-0-1-lab"] : []);
-    var widgetId = "widget-" + String(key).replace(/:/g, "-");
+    var page = (window.AzharScience && AzharScience.lessons && AzharScience.lessons[key]) || null;
+    var extraWidgets = (key === "science:0:0" && !page) ? ["widget-equations"] : (key === "science:0:1" ? ["widget-science-0-1-lab"] : []);
+    var widgetId = (page && page.widget) || ("widget-" + String(key).replace(/:/g, "-"));
     var hasWidget = false;
     try { hasWidget = !!(window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[widgetId]); } catch (e) {}
     if (hasWidget || extraWidgets.length) {
@@ -1521,7 +1522,7 @@
     if (L.source || L.pages) body += '<p class="muted" style="margin-top:26px;font-size:13px">المصدر: ' + esc(L.source || "") + (L.pages ? ' — ' + esc(L.pages) : '') + '</p>';
     document.getElementById("focus-body").innerHTML = body;
     try {
-      var wid2 = "widget-" + String(key).replace(/:/g, "-");
+      var wid2 = (page && page.widget) || ("widget-" + String(key).replace(/:/g, "-"));
       var wn2 = document.querySelector('#focus-body [data-science-widget="' + wid2 + '"]');
       extraWidgets.forEach(function (wid) {
         var en = document.querySelector('#focus-body [data-science-widget="' + wid + '"]');
