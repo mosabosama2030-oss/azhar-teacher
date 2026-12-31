@@ -94,6 +94,12 @@
   }
 
   /* المستحق النهاردة — الأقدم أولًا (تاريخ الاستحقاق، وبعده تاريخ آخر إجابة) */
+  /* خريطة الأسئلة المتجاوبة من حالة التطبيق — المراجعة بتبدأ باللي لسه ما اتجاوبش */
+  function answeredMap() {
+    var s = A().state || {};
+    return (s.progress && s.progress.answered) || {};
+  }
+
   function due(day) {
     var m = store(), t = day || todayStr(), out = [];
     if (!m) return out;
@@ -103,7 +109,10 @@
       if (!trackable(code)) return;
       out.push({ code: code, entry: e, it: window.ITEMS[code], overdue: daysBetween(e.due, t) });
     });
+    var am = answeredMap();
     out.sort(function (x, y) {
+      var qx = (am[x.code] && am[x.code].at) ? 1 : 0, qy = (am[y.code] && am[y.code].at) ? 1 : 0;
+      if (qx !== qy) return qx - qy;
       if (x.entry.due !== y.entry.due) return x.entry.due < y.entry.due ? -1 : 1;
       var ax = x.entry.at || "", ay = y.entry.at || "";
       if (ax !== ay) return ax < ay ? -1 : 1;
@@ -241,7 +250,8 @@
       'مستحق النهاردة: <strong>' + arNum(d.length) + '</strong> سؤال' +
       (oldest > 0 ? ' — أقدمهم مستني من ' + arNum(oldest) + ' يوم' : '') +
       '. مرتبين بالأقدم، والمراجعة بتتسجّل في السجل زي أي إجابة تانية.</p></div>';
-    h += '<div style="margin-bottom:16px"><button class="primary-btn" data-review-start="1">ابدأي المراجعة (' + arNum(d.length) + ')</button></div>';
+    h += '<div style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="primary-btn" data-review-start="1">ابدأي المراجعة (' + arNum(d.length) + ')</button>' +
+      '<button class="ghost-btn dark" data-route-go="errors">صفحة الأخطاء</button></div>';
     h += '<div class="card">';
     d.forEach(function (x) {
       var e = x.entry;
@@ -252,6 +262,7 @@
         '</span><span class="pg">' +
         (x.overdue > 0 ? 'متأخر ' + arNum(x.overdue) + ' يوم' : 'النهاردة') +
         (e.wrong ? ' · غلط ' + arNum(e.wrong) + ' مرة' : '') +
+        ((answeredMap()[x.code] && answeredMap()[x.code].at) ? ' · ✓ اتحل' : '') +
         '</span></div>';
     });
     h += '</div>';

@@ -37,6 +37,37 @@
     try { if (window.AZHAR && window.AZHAR.store) window.AZHAR.store.write(payload); } catch (e) {}
   }
 
+  /* ---------- تتبّع الأسئلة المتجاوبة ---------- */
+  /* خريطة كود السؤال → آخر إجابة عليه. مصدرها الحالة المحفوظة، فبتفضل موجودة بعد الترقية
+     وبعد قفل التطبيق. بتستخدمها شاشة الأخطاء، وشارة «اتحل»، وترتيب بداية أي جلسة. */
+  function answeredMap() {
+    if (!state.progress) state.progress = {};
+    if (!state.progress.answered) state.progress.answered = {};
+    return state.progress.answered;
+  }
+  function answeredEntry(code) {
+    var a = answeredMap()[code];
+    return (a && a.at) ? a : null;
+  }
+  function isAnswered(code) { return !!answeredEntry(code); }
+  function answeredInQuiz(quizId) {
+    var m = answeredMap(), n = 0;
+    Object.keys(m).forEach(function (c) { if (c.indexOf(quizId + ":q") === 0 && m[c] && m[c].at) n++; });
+    return n;
+  }
+  /* الأسئلة اللي آخر إجابة عليها كانت غلط — دي مادة صفحة الأخطاء */
+  function wrongCodes() {
+    var m = answeredMap(), out = [];
+    Object.keys(m).forEach(function (c) {
+      var e = m[c];
+      if (!e || !e.at || e.ok) return;
+      if (!ITEMS[c]) return;              /* سؤال اتشال من المنهج في نسخة أحدث */
+      out.push(c);
+    });
+    out.sort(function (x, y) { return (m[y].at || "") < (m[x].at || "") ? -1 : 1; });
+    return out;
+  }
+
   /* ---------- helpers ---------- */
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -595,7 +626,10 @@
     header("quizzes", "الاختبارات");
     var all = Object.keys(QUIZZES);
     var ids = all.filter(function (id) { return srcAllowed(QUIZZES[id].subjectId); });
-    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل سؤال إجابته من نص الكتاب الرسمي بصفحته. النتيجة بتتحفظ على الجهاز.</p></div>';
+    var wrongN = wrongCodes().length;
+    var h = '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0">كل سؤال إجابته من نص الكتاب الرسمي بصفحته. النتيجة بتتحفظ على الجهاز.</p>' +
+      '<div style="margin-top:10px"><button class="primary-btn" data-route-go="errors">صفحة الأخطاء' +
+      (wrongN ? ' (' + arNum(wrongN) + ')' : '') + '</button></div></div>';
     if (all.length && ids.length < all.length) {
       h += '<div class="card tight" style="margin-bottom:16px;background:#fdf6e8"><span class="hint">' +
         'مخفي حسب إعدادات المصادر: ' + (all.length - ids.length) + ' بنك أسئلة من أصل ' + all.length + '. ' +
@@ -607,10 +641,11 @@
     }
     h += '<div class="grid auto">';
     ids.forEach(function (id) {
-      var q = QUIZZES[id], r = state.progress.quizzes[id];
+      var q = QUIZZES[id], r = state.progress.quizzes[id], doneN = answeredInQuiz(id);
       h += '<div class="subj-card" data-quiz="' + id + '"><div class="subj-icon">✎</div>' +
         '<div class="subj-name">' + esc(q.title) + '</div>' +
         '<div class="subj-meta">' + q.questions.length + ' سؤال' + ((q.essays || []).length ? ' · ' + q.essays.length + ' مقالي' : '') + ' · ' + esc(q.source) + '</div>' +
+        (doneN ? '<span class="badge ok">اتحل ' + arNum(doneN) + ' من ' + arNum(q.questions.length) + '</span>' : '') +
         (r ? '<span class="badge ok">أفضل نتيجة ' + r.best + ' / ' + q.questions.length + '</span>' : '<span class="badge muted">لسه ما اتعملش</span>') +
         '</div>';
     });
@@ -748,9 +783,22 @@
       return true;
     });
     var scored = codes.map(function (c) { return { c: c, s: itemScore(c, ITEMS[c]) }; });
-    scored.sort(function (x, y) { return y.s - x.s; });
+    /* التدريب بياخد الأسئلة اللي لسه ما اتجاوبتش الأول، وبعد كده يرتّبها بالأهمية.
+       الامتحان التجريبي زي ما هو: كل الأسئلة بتدخل. */
+    scored.sort(function (x, y) {
+      if (mode !== "mock") {
+        var ax = isAnswered(x.c) ? 1 : 0, ay = isAnswered(y.c) ? 1 : 0;
+        if (ax !== ay) return ax - ay;
+      }
+      return y.s - x.s;
+    });
     var n = mode === "mock" ? Math.min(cfg.mockCount, scored.length) : Math.min(cfg.practiceCount, scored.length);
     var picked = scored.slice(0, n).map(function (x) { return x.c; });
+    /* التدريب (مش الامتحان) بيبدأ بالأسئلة اللي لسه ما اتجاوبتش، والمتجاوب بيروح لآخر الطابور
+       عشان الطالبة تكمّل من حيث وقفت بدل ما تعيد من الأول. */
+    if (mode !== "mock") {
+      picked.sort(function (x, y) { return (isAnswered(x) ? 1 : 0) - (isAnswered(y) ? 1 : 0); });
+    }
     if (mode === "mock") {
       for (var i = picked.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1)), t = picked[i]; picked[i] = picked[j]; picked[j] = t;
@@ -988,6 +1036,16 @@
     state.log = state.log || [];
     state.log.push(rec);
     if (state.log.length > 5000) state.log = state.log.slice(-5000);
+    /* السؤال بقى «متجاوب»: بنسجّل آخر إجابة عليه عشان يبان في القوائم ويبدأ التدريب من بعده */
+    try {
+      var am = answeredMap(), prev = am[rec.code] || null;
+      am[rec.code] = {
+        ok: !!rec.correct,
+        at: rec.at,
+        chosen: (rec.chosen != null ? rec.chosen : null),
+        tries: ((prev && prev.tries) || 0) + 1
+      };
+    } catch (e) {}
     /* تجميع يومي للنجوم عشان تقرير الأسبوع يقدر يورّي الفرق */
     var day = rec.at.slice(0, 10);
     var st = state.progress.stars = state.progress.stars || {};
@@ -1331,6 +1389,66 @@
   }
 
   /* ---------- wiring ---------- */
+  /* ---------- صفحة الأخطاء: الأسئلة اللي آخر إجابة عليها غلط ---------- */
+  function startErrorsSession(codes, title) {
+    codes = (codes || []).filter(function (c) { return !!ITEMS[c]; });
+    if (!codes.length) return;
+    state.session = {
+      sid: (ITEMS[codes[0]] || {}).subjectId || "errors",
+      mode: "practice", queue: codes, idx: 0, answers: [],
+      startedAt: Date.now(), qStart: Date.now(), times: [],
+      sessionId: "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+      navRoute: "errors", title: title || "إعادة حل الأخطاء",
+      noCheckin: true, checkin: null, limitSec: null
+    };
+    save();
+    state.route = "session";
+    render();
+  }
+
+  function viewErrors() {
+    header("errors", "صفحة الأخطاء");
+    var codes = wrongCodes();
+    var h = '<button class="ghost-btn dark" data-route-go="quizzes" style="margin-bottom:16px">← رجوع للاختبارات</button>';
+    if (!codes.length) {
+      h += '<div class="card empty"><div class="big">✓</div><div><strong>مفيش أخطاء محفوظة</strong></div>' +
+        '<p class="hint" style="margin:8px 0 0">كل سؤال بتجاوبي عليه غلط بيتسجل هنا بإجابته الصح والتفسير، وتقدري تعيدي حله في أي وقت.</p>' +
+        '<div style="margin-top:14px"><button class="primary-btn" data-route-go="quizzes">افتحي الاختبارات</button></div></div>';
+      view.innerHTML = h;
+      bind();
+      return;
+    }
+    h += '<div class="card tight" style="margin-bottom:16px"><p class="hint" style="margin:0 0 10px">عندك ' + arNum(codes.length) +
+      ' سؤال آخر إجابة عليهم غلط. تحت كل سؤال إجابتك، والإجابة الصح، والتفسير.</p>' +
+      '<button class="primary-btn" data-err-retry="__all">أعيدي حل كل الأخطاء (' + arNum(codes.length) + ')</button></div>';
+    codes.forEach(function (code, i) {
+      var it = ITEMS[code] || {}, e = answeredEntry(code) || {};
+      var opts = it.options || [];
+      h += '<div class="card" style="margin-bottom:14px">' +
+        '<div class="hint" style="margin:0 0 6px">' + esc(shortName(it.subjectId || "")) + ' · سؤال ' + arNum(i + 1) + '</div>' +
+        '<div style="font-size:16px;line-height:1.9;margin-bottom:10px">' + esc(it.text || code) + '</div>';
+      opts.forEach(function (o, oi) {
+        var cls = "opt";
+        if (oi === it.answer) cls += " correct";
+        else if (e.chosen != null && oi === e.chosen) cls += " wrong";
+        h += '<div class="' + cls + '" style="margin:6px 0;padding:10px 12px;border-radius:10px">' + esc(o) +
+          (oi === it.answer ? ' <span class="badge ok">الصح</span>' : '') +
+          (e.chosen != null && oi === e.chosen && oi !== it.answer ? ' <span class="badge muted">إجابتك</span>' : '') + '</div>';
+      });
+      if (it.explain) h += '<p class="hint" style="margin:10px 0 0">التفسير: ' + esc(it.explain) + '</p>';
+      if (it.page) h += '<p class="muted" style="margin:6px 0 0;font-size:13px">صفحة ' + esc(asciiDigits(it.page)) + '</p>';
+      h += '<div style="margin-top:12px"><button class="ghost-btn dark" data-err-retry="' + esc(code) + '">أعيدي حل السؤال</button></div></div>';
+    });
+    view.innerHTML = h;
+    bind();
+    Array.prototype.forEach.call(view.querySelectorAll("[data-err-retry]"), function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-err-retry");
+        startErrorsSession(v === "__all" ? wrongCodes() : [v]);
+      });
+    });
+  }
+
   function bind() {
     Array.prototype.forEach.call(view.querySelectorAll("[data-subject]"), function (el) {
       el.addEventListener("click", function (ev) {
@@ -1531,6 +1649,7 @@
     if (state.route.indexOf("essay:") === 0) return startSession(state.route.split(":")[1], "essay");
     if (state.route === "subjects") return viewSubjects();
     if (state.route === "quizzes") return viewQuizzes();
+    if (state.route === "errors") return viewErrors();
     if (state.route === "review" || state.route.indexOf("review:") === 0) return window.AZHAR_REVIEW ? window.AZHAR_REVIEW.show() : viewHome();
     if (state.route === "external") return ext("viewExternal");
     if (state.route === "videos") return ext("viewVideos");
