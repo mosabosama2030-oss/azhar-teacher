@@ -17,6 +17,8 @@
     'science:0:1': ['reaction-anim', 'redox-anim']
   };
 
+  var CAP_INSIDE = { 'atom-anim-science': 1 };
+
   var TITLES = {
     'atom-anim-science': 'بناء الذرة: النواة والإلكترونات',
     'bond-anim': 'التكافؤ والأيونات والروابط',
@@ -55,6 +57,9 @@
     var sec = document.createElement('section');
     sec.className = 'azh-anim-sec';
     sec.setAttribute('data-azh-anim', id);
+    /* الطبقات اللي بترسم كابشنها جوه الكانفس بنفسها: كابشنها الـHTML بيتخفي في الملء
+       بدل ما يتثبّت تحت الشاشة (وإلا يبقى عندنا كابشنين). atom من النسخة v3. */
+    if (CAP_INSIDE[id]) sec.setAttribute('data-fs-cap-inside', '');
     sec.style.cssText = 'margin:26px 0 10px';
     var h = document.createElement('h3');
     h.style.cssText = 'margin:0 0 6px;font-size:17px;color:#efdca6';
