@@ -80,7 +80,7 @@
       colorDur: NARR[11].dur * 1000
     };
   })();
-  var AUDIO_BASE = 'audio/atom/';
+  var AUDIO_BASE = 'assets/audio/atom/';
 
   function E(sym) {
     for (var i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].sym === sym) return ELEMENTS[i];
