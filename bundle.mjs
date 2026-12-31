@@ -179,6 +179,21 @@ if (!Object.keys(figureData).length) {
           writeFileSync(join(gdst, f), readFileSync(join(gsrc, f)));
         }
         console.log("graphics copied to dist/assets/graphics");
+      /* حزمة الرسومات: صور webp + سكربت SCI في جذر assets */
+      const psrc = join(root, "assets", "photos"), pdst = join(root, "dist", "assets", "photos");
+      if (existsSync(psrc)) {
+        mkdirSync(pdst, { recursive: true });
+        for (const f of readdirSync(psrc)) {
+          if (!/\.(webp|png|jpg)$/i.test(f)) continue;
+          writeFileSync(join(pdst, f), readFileSync(join(psrc, f)));
+        }
+        console.log("photos copied to dist/assets/photos");
+      }
+      const sciSrc = join(root, "assets", "graphics-science.js");
+      if (existsSync(sciSrc)) {
+        writeFileSync(join(root, "dist", "assets", "graphics-science.js"), readFileSync(sciSrc));
+        console.log("graphics-science.js copied to dist/assets");
+      }
       }
     }
   } catch (e) { console.log("figures copy skipped: " + e.message); }
@@ -186,7 +201,7 @@ if (!Object.keys(figureData).length) {
 
 html = html.replace("</body>", "\n<script>window.AZHAR_VOICE_DATA = " + JSON.stringify(voice) + ";<\/script>\n<script>window.FIGURE_DATA = " + JSON.stringify(figureData) + ";<\/script>\n</body>");
 
-const scripts = ["data-config.js", "art.js", "data-themes.js", "speech.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-lessons-english.js", "data-lessons-osoul2.js", "data-lessons-arabic2.js", "data-examples-science.js", "data-examples-math.js", "analytics-performance.js", "analytics-time.js", "analytics-insights.js", "analytics-advice.js", "analytics-content.js", "data-content-report.js", "data-figures-english.js", "data-figures-advanced.js", "data-figures-arabic1.js", "data-figures-arabic2.js", "data-examples-english.js", "data-examples-advanced.js", "data-examples-arabic1.js", "data-examples-arabic2.js", "data-explain-science.js", "data-figures-science.js", "data-figures-science-real.js", "data-figures-social.js", "data-figures-culture.js", "data-figures-math.js", "data-examples-social.js", "data-examples-culture.js", "lab-electricity.js", "lab-genetics.js", "lab-geology.js", "lab-matter.js", "lab-matter-visuals-b.js", "lab-decomposition.js", "data-elements-photo.js", "widget-science-0-1.js", "widget-science-0-1-lab.js", "widget-science-0-2.js", "widget-science-1-0.js", "widget-science-1-1.js", "widget-science-1-2.js", "widget-science-2-0.js", "widget-science-2-1.js", "widget-science-3-0.js", "widget-science-3-1.js", "lab-chem-language.js", "lab-equations.js", "science-touch.js", "lesson-u1l1.js", "guided-layer.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "data-past-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "data-exam-evidence.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js", "tests-sections.js"];
+const scripts = ["data-config.js", "art.js", "data-themes.js", "speech.js", "data-timetable.js", "data-subjects.js", "data-content.js", "data-lessons.js", "data-lessons-english.js", "data-lessons-osoul2.js", "data-lessons-arabic2.js", "data-examples-science.js", "data-examples-math.js", "analytics-performance.js", "analytics-time.js", "analytics-insights.js", "analytics-advice.js", "analytics-content.js", "data-content-report.js", "data-figures-english.js", "data-figures-advanced.js", "data-figures-arabic1.js", "data-figures-arabic2.js", "data-examples-english.js", "data-examples-advanced.js", "data-examples-arabic1.js", "data-examples-arabic2.js", "data-explain-science.js", "data-figures-science.js", "data-figures-science-real.js", "data-figures-social.js", "data-figures-culture.js", "data-figures-math.js", "data-examples-social.js", "data-examples-culture.js", "lab-electricity.js", "lab-genetics.js", "lab-geology.js", "lab-matter.js", "lab-matter-visuals-b.js", "lab-decomposition.js", "data-elements-photo.js", "widget-science-0-1.js", "widget-science-0-1-lab.js", "widget-science-0-2.js", "widget-science-1-0.js", "widget-science-1-1.js", "widget-science-1-2.js", "widget-science-2-0.js", "widget-science-2-1.js", "widget-science-3-0.js", "widget-science-3-1.js", "lab-chem-language.js", "lab-equations.js", "science-touch.js", "lesson-u1l1.js", "guided-layer.js", "assets/graphics-science.js", ...bankFiles, "data-normalize.js", "data-stable-ids.js", "data-model-papers.js", "data-past-papers.js", "app-screens.js", "data-videos.js", "data-external.js", "data-items.js", "data-simple.js", "assistant.js", "data-analytics.js", "data-planner.js", "data-exam-evidence.js", "app.js", "review.js", "app-ext.js", "advisor.js", "pressure.js", "report.js", "app-export.js", "search.js", "tests-sections.js"];
 let inline = "";
 /* دروس الفقه الشافعي: تُضاف بعد data-lessons.js قبل بناء الحزمة */
 const fiqhLessonFiles = ["data-lessons-fiqh.js", "data-lessons-fiqh-b1.js", "data-lessons-fiqh-b2.js", "data-lessons-fiqh-b3.js", "data-lessons-fiqh-b4.js"];
