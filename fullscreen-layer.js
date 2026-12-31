@@ -1,0 +1,166 @@
+/* fullscreen-layer.js — زرار ملء الشاشة الموحّد لكل أنيميشن وشكل في التطبيق.
+   ليه ملف مستقل؟ عشان يشتغل على أي حاجة موجودة ([data-science-lab]، .fig-wrap،
+   أي طبقة أنيميشن جوه كارت) من غير ما يبقى جوّه أي ملف منهم، ومايتكسرش لما حد
+   يعدّل طبقة تانية. بيتحمّل آخر حاجة في index.html وفي bundle.mjs.
+
+   العقد مع أي طبقة أنيميشن:
+   - لما الكارت يدخل/يخرج من الملء بنبعت حدث 'azhar:fullscreen' على العنصر نفسه
+     و'resize' على النافذة، فأي طبقة بتعيد حساب مقاس الكانفس/الـSVG من نفس الحدثين.
+   - بنحترم prefers-reduced-motion: بنوقف الأنيميشن والانتقالات جوه الملء بس. */
+(function () {
+  'use strict';
+  var ON = 'azh-fs-on', LOCK = 'azh-fs-lock';
+  var BTN = 'azh-fs-btn', CLOSE = 'azh-fs-close';
+  var current = null, savedScroll = 0, saved = [];
+
+  var CSS = [
+    '[data-science-lab],.fig-wrap{position:relative}',
+    '.' + BTN + '{position:absolute;top:6px;left:6px;z-index:5;width:32px;height:32px;border-radius:9px;',
+    'border:1px solid rgba(18,33,27,.18);background:rgba(255,255,255,.92);color:#12211b;font:700 15px/1 Tahoma,Arial;',
+    'display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}',
+    '.' + BTN + ':focus-visible{outline:2px solid #1d6b52;outline-offset:2px}',
+    '.' + CLOSE + '{position:fixed;top:10px;left:10px;z-index:10001;width:40px;height:40px;border-radius:12px;',
+    'border:1px solid rgba(18,33,27,.2);background:#fff;color:#12211b;font:700 20px/1 Tahoma,Arial;',
+    'display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}',
+    '.' + ON + '{position:fixed!important;inset:0!important;z-index:10000!important;margin:0!important;',
+    'width:100vw!important;height:100dvh!important;max-height:100dvh!important;padding:6px!important;',
+    'background:#fff;overflow:auto;display:flex;align-items:center;justify-content:center;border:0!important;border-radius:0!important}',
+    '.' + ON + '>*{flex:0 1 auto;min-width:0}',
+    '.' + ON + ' svg,' + '.' + ON + ' canvas,' + '.' + ON + ' .fig-wrap{width:100%!important;max-width:100%!important;height:auto!important;max-height:calc(100dvh - 12px)!important}',
+    'html.' + LOCK + ',html.' + LOCK + ' body{overflow:hidden!important}',
+    '@media (prefers-reduced-motion: reduce){.' + ON + ' *{animation:none!important;transition:none!important}}',
+    '@supports not (height:100dvh){.' + ON + '{height:100vh!important;max-height:100vh!important}}'
+  ].join('');
+
+  function css() {
+    if (document.getElementById('azh-fs-style')) return;
+    var s = document.createElement('style');
+    s.id = 'azh-fs-style';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function fire(el, on) {
+    try { el.dispatchEvent(new CustomEvent('azhar:fullscreen', { bubbles: true, detail: { on: on, el: el } })); } catch (e) {}
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+  }
+
+  function enter(el) {
+    if (current === el) return;
+    if (current) exit();
+    current = el;
+    savedScroll = window.scrollY || document.documentElement.scrollTop || 0;
+    try { history.pushState({ azhFs: 1 }, ''); } catch (e) {}
+    el.classList.add(ON);
+    /* ستايل داخلي بـ!important: كروت الدروس عندها قواعد position:relative!important،
+       فأي كلاس عادي بيخسر قدامها. بنحفظ القيم القديمة ونرجّعها عند الخروج. */
+    saved = [];
+    var STY = { position: 'fixed', inset: '0', zindex: '10000', margin: '0', width: '100vw',
+                height: '100dvh', maxheight: '100dvh', padding: '6px', background: '#fff',
+                overflow: 'auto', display: 'flex', flexdirection: 'column', alignitems: 'stretch',
+                justifycontent: 'center',
+                border: '0', borderradius: '0' };
+    var MAP = { zindex: 'z-index', maxheight: 'max-height', flexdirection: 'flex-direction',
+                alignitems: 'align-items', justifycontent: 'justify-content', borderradius: 'border-radius' };
+    for (var k in STY) {
+      var prop = MAP[k] || k;
+      saved.push([prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
+      el.style.setProperty(prop, STY[k], 'important');
+    }
+    document.documentElement.classList.add(LOCK);
+    var close = document.querySelector('.' + CLOSE);
+    if (!close) {
+      close = document.createElement('button');
+      close.className = CLOSE;
+      close.type = 'button';
+      close.setAttribute('aria-label', 'خروج من ملء الشاشة');
+      close.textContent = '×';
+      close.addEventListener('click', exit);
+      document.body.appendChild(close);
+    }
+    close.style.display = 'flex';
+    var b = el.querySelector('.' + BTN);
+    if (b) b.setAttribute('aria-pressed', 'true');
+    fire(el, true);
+  }
+
+  function exit() {
+    if (!current) return;
+    var el = current;
+    current = null;
+    el.classList.remove(ON);
+    for (var i = 0; i < saved.length; i++) {
+      var prop = saved[i][0];
+      if (saved[i][1]) el.style.setProperty(prop, saved[i][1], saved[i][2] || ''); else el.style.removeProperty(prop);
+    }
+    saved = [];
+    document.documentElement.classList.remove(LOCK);
+    var close = document.querySelector('.' + CLOSE);
+    if (close) close.style.display = 'none';
+    var b = el.querySelector('.' + BTN);
+    if (b) b.setAttribute('aria-pressed', 'false');
+    try { window.scrollTo(0, savedScroll); } catch (e) {}
+    fire(el, false);
+  }
+
+  /* زر الرجوع في أندرويد: أول ضغطة تقفل الملء، والتانية تسيب الصفحة.
+     بنستخدم pushState عند الدخول، فلما ييجي popstate بنقفل ونرجّع الحالة. */
+  window.addEventListener('popstate', function () {
+    if (current) {
+      exit();
+      try { history.pushState({ azhFs: 0 }, ''); } catch (e) {}
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && current) { e.preventDefault(); exit(); }
+  });
+
+  function addButton(el) {
+    if (!el || el.querySelector('.' + BTN)) return;
+    /* الهدف الجوّه هدف تاني (شكل جوه كارت لاب) مبياخدش زراره الخاص:
+       زرار واحد للكارت الأب، وإلا بيبقى فيه زرارين فوق بعض. */
+    if (el.parentElement && el.parentElement.closest('[data-science-lab],.fig-wrap')) return;
+    var b = document.createElement('button');
+    b.className = BTN;
+    b.type = 'button';
+    b.setAttribute('aria-label', 'ملء الشاشة');
+    b.setAttribute('aria-pressed', 'false');
+    b.title = 'ملء الشاشة';
+    b.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 6V2h4M14 10v4h-4M14 6V2h-4M2 10v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    /* capture + stopPropagation: التطبيق عنده معالج كليك على مستوى الصفحة بيبلع
+       الضغطة على الكروت، فلازم ناخدها قبل ما توصل له. */
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (current === el) exit(); else enter(el);
+    }, true);
+    el.appendChild(b);
+  }
+
+  function scan() {
+    css();
+    var els = document.querySelectorAll('[data-science-lab],.fig-wrap');
+    for (var i = 0; i < els.length; i++) addButton(els[i]);
+  }
+
+  function boot() {
+    scan();
+    var pending = null;
+    var mo = new MutationObserver(function () {
+      if (pending) return;
+      pending = setTimeout(function () { pending = null; scan(); }, 250);
+    });
+    try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    window.addEventListener('azhar:figure-mounted', scan);
+    /* ممنوع fire() هنا: هو نفسه بيبعت resize، فالاستدعاء الذاتي بيلف بلا نهاية. */
+    window.addEventListener('resize', function () {
+      if (current) { try { current.dispatchEvent(new CustomEvent('azhar:resize', { bubbles: true, detail: { el: current } })); } catch (e) {} }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.AzharFullscreen = { enter: enter, exit: exit, current: function () { return current; }, scan: scan };
+})();
