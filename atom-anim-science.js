@@ -80,7 +80,7 @@
       colorDur: NARR[11].dur * 1000
     };
   })();
-  var AUDIO_BASE = 'assets/audio/atom/';
+  var AUDIO_BASE = 'audio/atom/';
 
   function E(sym) {
     for (var i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].sym === sym) return ELEMENTS[i];
@@ -241,9 +241,10 @@
 
   function geom(e, W, H) {
     var n = e.shells.length;
-    var R = Math.min(W, H) / 2 - 14;
-    var Rn = Math.min(9 + 3.2 * Math.cbrt(e.mass), R * 0.34);
-    var r0 = Math.min(Rn + 15, R * 0.42);
+    var m = Math.min(W, H);
+    var R = m / 2 - Math.max(16, m * 0.085);   /* هامش واضح عشان المدار يتقفل جوه الكادر */
+    var Rn = Math.min(9 + 3.2 * Math.cbrt(e.mass), R * 0.30) * (m > 500 ? 1.15 : 1);
+    var r0 = Math.min(Rn + 16, R * 0.44);
     var radii = [];
     for (var i = 0; i < n; i++) radii.push(n === 1 ? R : r0 + (R - r0) * Math.pow(i / (n - 1), 0.8));
     return { cx: W / 2, cy: H / 2, Rn: Rn, radii: radii };
@@ -296,6 +297,7 @@
     var stage = h('div', 'an-atom-stage');
     var cv = document.createElement('canvas');
     cv.className = 'an-atom-canvas';
+    cv.setAttribute('data-fs-noscale', '1');
     cv.setAttribute('role', 'img');
     stage.appendChild(cv);
     wrap.appendChild(stage);
@@ -776,15 +778,15 @@
         var pr = PRODUCT[e.sym];
         var kk = pr ? (S.morph || 0) * pr.k : 0;
         var R0 = g.radii[g.radii.length - 1];
-        var dd0 = R0 * 0.92, sr = R0 * 0.088;
+        var dd0 = R0 * 0.55, sr = R0 * 0.085;
         var baseC = kk > 0 ? mix('150,190,170', pr.c, kk) : '150,190,170';
         ctx.globalAlpha = cam.alpha * ca * 0.95;
-        for (var gi = -4; gi <= 4; gi++) {
-          for (var gj = -4; gj <= 4; gj++) {
+        for (var gi = -7; gi <= 7; gi++) {
+          for (var gj = -7; gj <= 7; gj++) {
             if (!gi && !gj) continue;
             var px = dd0 * (gi + gj * 0.5), py = dd0 * gj * 0.866;
             var dist = Math.sqrt(px * px + py * py);
-            if (dist > R0 * 2.6 || dist < R0 * 1.15) continue;
+            if (dist > R0 * 3.4 || dist < R0 * 1.05) continue;
             var sx = g.cx + px, sy = g.cy + py;
             ctx.beginPath();
             ctx.arc(sx, sy, sr * 1.7, 0, Math.PI * 2);
