@@ -1705,7 +1705,7 @@
   /* ------------------------------ التسجيل ------------------------------- */
   API.mount = function (root, opts) { return new Inst(root, opts); };
   API.version = '2.2.0';
-  API.audioBase = 'audio/bond/';
+  API.audioBase = 'assets/audio/bond/';
   API.resizesOwnCanvas = true;
   API.stages = STAGES;
   API.elements = ELEMENTS;
