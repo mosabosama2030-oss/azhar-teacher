@@ -1495,12 +1495,15 @@
     } catch (e) {}
 
     /* ودجت المعمل التفاعلي للدرس (ملفات widget-*.js) — بيركّب نفسه جوه صفحة الدرس */
+    /* ودجت المعادلات بيتحط جوه درس التفاعلات (science:0:0) جنب ودجت الدرس */
+    var extraWidgets = (key === "science:0:0") ? ["widget-equations"] : [];
     var widgetId = "widget-" + String(key).replace(/:/g, "-");
     var hasWidget = false;
     try { hasWidget = !!(window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[widgetId]); } catch (e) {}
-    if (hasWidget) {
-      body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">جرّب بنفسك</h3>' +
-        '<div data-science-widget="' + esc(widgetId) + '"></div>';
+    if (hasWidget || extraWidgets.length) {
+      body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">جرّب بنفسك</h3>';
+      if (hasWidget) body += '<div data-science-widget="' + esc(widgetId) + '"></div>';
+      extraWidgets.forEach(function (wid) { body += '<div data-science-widget="' + esc(wid) + '"></div>'; });
     }
 
     /* أمثلة من الحياة الواقعية للدرس (window.EXAMPLES) — بلوك بسيط تحت التفاصيل */
@@ -1519,6 +1522,10 @@
     try {
       var wid2 = "widget-" + String(key).replace(/:/g, "-");
       var wn2 = document.querySelector('#focus-body [data-science-widget="' + wid2 + '"]');
+      extraWidgets.forEach(function (wid) {
+        var en = document.querySelector('#focus-body [data-science-widget="' + wid + '"]');
+        if (en && window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[wid]) window.AzharScience.widgets[wid].mount(en);
+      });
       if (wn2 && window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[wid2]) {
         window.AzharScience.widgets[wid2].mount(wn2);
       }
