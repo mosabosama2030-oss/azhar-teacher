@@ -26,6 +26,28 @@ window.ITEMS = (function () {
         source: item.source || quiz.source || ""
       };
     });
+    /* المقالي: البنود اللي data-normalize نقلها لمصفوفة essays (بلا خيارات) بتدخل المخزن
+       بكود <quiz>:e<رقم> عشان جلسة «تدريب مقالي» تلاقيها وتقدر تعرض النموذج والروبريك. */
+    (quiz.essays || []).forEach(function (item, i) {
+      var ecode = qid + ":e" + (i + 1);
+      out[ecode] = {
+        code: ecode,
+        subjectId: quiz.subjectId,
+        quizId: qid,
+        idx: i,
+        type: "essay",
+        ev: item.ev || null,
+        format: item.format || "مقالي",
+        text: item.q,
+        options: null,
+        answer: null,
+        model: item.model || null,
+        rubric: item.rubric || null,
+        explain: item.explain || "",
+        page: item.page || "",
+        source: item.source || quiz.source || ""
+      };
+    });
   });
   return out;
 })();

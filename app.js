@@ -486,7 +486,7 @@
       '<p class="hint" style="margin:0 0 12px">' + (o && o.verified ? "المنهج من الكتاب الرسمي نفسه." : "لم يُستخرج المنهج بعد من الكتاب الرسمي — معروض كغير متحقق.") + '</p>' +
       (o && o.note ? '<p class="hint" style="margin:0 0 12px">' + esc(o.note) + '</p>' : '');
     var hasBank = !!(window.QUIZZES && QUIZZES[id] && (QUIZZES[id].questions || []).length);
-    var hasEssay = hasBank && (QUIZZES[id].questions || []).some(function (q) { return q.type === "essay"; });
+    var hasEssay = hasBank && ((QUIZZES[id].questions || []).some(function (q) { return q.type === "essay"; }) || (QUIZZES[id].essays || []).length > 0);
     if (hasBank) {
       h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px">' +
         '<button class="primary-btn" data-start="' + id + '" data-mode="practice">تدريب تكيفي</button>' +
@@ -607,7 +607,7 @@
       var q = QUIZZES[id], r = state.progress.quizzes[id];
       h += '<div class="subj-card" data-quiz="' + id + '"><div class="subj-icon">✎</div>' +
         '<div class="subj-name">' + esc(q.title) + '</div>' +
-        '<div class="subj-meta">' + q.questions.length + ' سؤال · ' + esc(q.source) + '</div>' +
+        '<div class="subj-meta">' + q.questions.length + ' سؤال' + ((q.essays || []).length ? ' · ' + q.essays.length + ' مقالي' : '') + ' · ' + esc(q.source) + '</div>' +
         (r ? '<span class="badge ok">أفضل نتيجة ' + r.best + ' / ' + q.questions.length + '</span>' : '<span class="badge muted">لسه ما اتعملش</span>') +
         '</div>';
     });
@@ -784,7 +784,7 @@
     var it = ITEMS[ss.queue[ss.idx]];
     if (!it) { ss.idx = 0; it = ITEMS[ss.queue[0]]; }
     var total = ss.queue.length;
-    view.style.justifyContent = ss.navRoute === "tests" ? "flex-start" : "";
+    view.style.justifyContent = (ss.navRoute === "tests" || ss.mode === "essay") ? "flex-start" : "";
     header(ss.navRoute || "quizzes", ss.title || ((ss.mode === "mock" ? "امتحان تجريبي — " : (ss.mode === "essay" ? "تدريب مقالي — " : "تدريب تكيفي — ")) + shortName(ss.sid)));
     if (ss.done) return viewSessionSummary();
     var h = '<div class="card tight" style="margin-bottom:12px"><div class="hint" style="margin:0 0 4px">سؤال ' + (ss.idx + 1) + ' من ' + total +
@@ -793,7 +793,7 @@
       (P && !P.showTimer ? '' : '<div id="qclock" class="clock"></div>') + '</div>';
     var answered = ss.answers.length > ss.idx;
     var P = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) ? window.AZHAR_PRESSURE.adapt() : null;
-    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0 && !ss.noCheckin)
+    var ciCard = (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff) && ss.answers.length === 0 && !ss.noCheckin && ss.mode !== "essay")
       ? window.AZHAR_PRESSURE.checkinCard() : "";
     if (ciCard) h += ciCard;
     h += '<div class="card"><h2 style="margin:0 0 10px;font-size:19px;line-height:1.7">' + esc(it.text) + '</h2>' +
@@ -823,7 +823,39 @@
       h += '</div>';
       view.innerHTML = h;
       bind();
-    if (window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) window.AZHAR_PRESSURE.bindCheckin(view);
+      /* أزرار المقالي: إظهار النموذج، بنود الروبرك، وحفظ الدرجة (كانت مربوطة في app-ext بس،
+         فكانت أزرار شاشة «تدريب مقالي» ميتة هنا). */
+      var eshow = view.querySelector("[data-essayshow]");
+      if (eshow) eshow.addEventListener("click", function () {
+        var txt = (document.getElementById("essaybox") || {}).value || "";
+        var total = (it.rubric || []).reduce(function (n, r) { return n + (r.mark || 0); }, 0);
+        ss.times[ss.idx] = Math.round((Date.now() - (ss.qStart || Date.now())) / 1000);
+        ss.answers.push({ i: ss.idx, written: txt, rub: {}, mark: 0, total: total, correct: false });
+        render();
+      });
+      Array.prototype.forEach.call(view.querySelectorAll("[data-rub]"), function (cb) {
+        cb.addEventListener("change", function () {
+          var a = ss.answers[ss.idx];
+          a.rub = a.rub || {};
+          a.rub[cb.getAttribute("data-rub")] = cb.checked;
+          var mark = 0;
+          (it.rubric || []).forEach(function (r, ri) { if (a.rub[ri]) mark += (r.mark || 0); });
+          a.mark = mark;
+          a.correct = a.total ? (mark / a.total) >= 0.5 : false;
+          render();
+        });
+      });
+      var esave = view.querySelector("[data-essaysave]");
+      if (esave) esave.addEventListener("click", function () {
+        var a = ss.answers[ss.idx];
+        recordAttempt({ code: it.code, subjectId: it.subjectId, chosen: null, correct: a.correct,
+          secs: ss.times[ss.idx], mode: ss.mode, type: "essay", mark: a.mark, total: a.total });
+        ss.idx++; ss.qStart = Date.now();
+        if (ss.idx >= ss.queue.length) ss.done = true;
+        render();
+      });
+    /* جلسة كتابة مقالي: كارت «إزاي حاسة نفسك» مالوش معنى هنا، زي ما اتشال من جلسات المراجعة */
+    if (ss.mode !== "essay" && window.AZHAR_PRESSURE && !(state.settings && state.settings.pressureOff)) window.AZHAR_PRESSURE.bindCheckin(view);
       return;
     }
     (it.options || []).forEach(function (o, i) {
