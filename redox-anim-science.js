@@ -194,6 +194,53 @@
   }
   function ctrl(a, b, i) { return { x: (a.x + b.x) / 2 + 16 + (i % 2) * 10, y: Math.max(a.y, b.y) + 42 }; }
 
+
+  /* ---------------------- الصوت: مدد حقيقية لكل مشهد ---------------------- */
+  var AUDIO_DUR = {
+    n1: 6.88, n2: 7.32, n3: 4.92, n4: 4.60, n5: 5.36, n6: 4.32, n7: 6.04, n8: 5.80, n9: 7.52,
+    m1: 5.44, m2: 5.28, m3: 5.84, m4: 6.36
+  };
+  var AUDIO_GAP = 0.22;
+  var AUDIO_IDS = {
+    'zn-cu': ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9'],
+    'mg-hcl': ['m1', 'm2', 'm3', 'm4']
+  };
+  /* أي جملة تبدأ عندها مرحلة الحركة، وأي جملة تبدأ عندها مرحلة النتيجة */
+  var AUDIO_PHASE = {
+    'zn-cu': { intro: 'n3', segEnd: 'n6' },
+    'mg-hcl': { intro: 'm2', segEnd: 'm4' }
+  };
+  var NARR = {
+    n1: 'بصّ معايا. الساق دي خارصين، ومغموسة في محلول كبريتات النحاس الأزرق.',
+    n2: 'تخيّل الساق كلها ذرات خارصين ورا بعض، والمحلول فيه أيونات نحاس كتير.',
+    n3: 'الخارصين بيسيب إلكترونين، وبيديهم لأيونات النحاس اللي جنبه.',
+    n4: 'شوف الإلكترونين ماشيين في مسار واضح، لحد أيون النحاس.',
+    n5: 'أيون النحاس خد الإلكترونين، وبقى نحاس أحمر. لاحظ الفرق.',
+    n6: 'والنحاس الأحمر بيرسّب على الساق، طبقة ورا طبقة.',
+    n7: 'وبصّ على اللون: الأزرق بيخف بالتدريج، لحد ما يبقى عديم اللون.',
+    n8: 'يعني اللي فقد إلكترونات اتأكسد، واللي خدها اتختزل. واضحة؟',
+    n9: 'الخارصين هنا عامل مختزل، وأيون النحاس عامل مؤكسد. خد بالك من الفرق.',
+    m1: 'تعالى نشوف مثال تاني من الكتاب: ماغنسيوم في حمض هيدروكلوريك مخفف.',
+    m2: 'الماغنسيوم بيسيب إلكترونين، والهيدروجين بياخدهم ويتحول لغاز.',
+    m3: 'شوف الفقاعات: غاز الهيدروجين بيطلع، والماغنسيوم بيتآكل في الحمض.',
+    m4: 'الماغنسيوم عامل مختزل، والهيدروجين عامل مؤكسد. تمام؟'
+  };
+  function beatsFor(sceneId, base) {
+    var ids = AUDIO_IDS[sceneId] || [];
+    var t = 0, out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var d = AUDIO_DUR[ids[i]] || 0;
+      out.push({ id: ids[i], t0: +t.toFixed(3), t1: +(t + d).toFixed(3), text: NARR[ids[i]] || '', src: (base || '') + ids[i] + '.mp3' });
+      t += d + (i < ids.length - 1 ? AUDIO_GAP : 0);
+    }
+    return out;
+  }
+  function audioMap(base) {
+    var m = {};
+    for (var k in AUDIO_IDS) if (AUDIO_IDS.hasOwnProperty(k)) m[k] = { beats: beatsFor(k, base) };
+    return m;
+  }
+
   /* ------------------------------ المشهد ------------------------------ */
   function Scene(root, scene, opts) {
     this.root = root; this.sc = scene; this.opts = opts || {};
@@ -244,8 +291,9 @@
         ro0.observe(st0);
         this.ro = ro0;
       }
-      this.beats = this.opts.beats || [];
       this.initAudio();
+      this.applyAudioTimeline();
+      this.beats = this.opts.beats || (this.audioSpec && this.audioSpec.beats) || [];
       this.sync();
       return this;
     }
@@ -401,6 +449,7 @@
     window.addEventListener('resize', this.onWinResize);
 
     this.initAudio();
+    this.applyAudioTimeline();
     this.sync();
     return this;
   };
@@ -449,11 +498,48 @@
   };
 
   /* الصوت: ملف واحد للمشهد أو مقاطع مربوطة بخطوات، بيمشي مع الأنيميشن بالظبط */
-  Scene.prototype.initAudio = function () {
+  Scene.prototype.pickAudio = function () {
     var a = this.opts.audio;
-    if (!a || this.video) return;
+    if (!a) return null;
+    var key = (this.sc && this.sc.id) || '';
+    if (a[key]) return a[key];
+    var norm = key.replace(/[^a-z]/gi, '');
+    for (var k in a) {
+      if (!a.hasOwnProperty(k)) continue;
+      if (k.replace(/[^a-z]/gi, '') === norm) return a[k];
+    }
+    if (a.src || a.beats) return a;  /* ملف واحد لكل المشاهد */
+    return null;
+  };
+
+  /* المدد الحقيقية بتحكم الخط الزمني: كل جملة بتبدأ مع خطوتها */
+  Scene.prototype.applyAudioTimeline = function () {
+    var sp = this.audioSpec;
+    if (!sp || !sp.beats || !sp.beats.length) return;
+    var ph = AUDIO_PHASE[(this.sc && this.sc.id) || ''] || null;
+    var last = sp.beats[sp.beats.length - 1];
+    var total = last.t1;
+    if (this.opts.duration == null) this.duration = total;
+    if (ph) {
+      var t0 = null, t1b = null, i;
+      for (i = 0; i < sp.beats.length; i++) {
+        if (sp.beats[i].id === ph.intro) t0 = sp.beats[i].t0;
+        if (sp.beats[i].id === ph.segEnd) t1b = sp.beats[i].t0;
+      }
+      if (t0 != null && this.opts.intro == null) this.intro = t0;
+      if (t0 != null && t1b != null && this.opts.seg == null) this.seg = t1b - t0;
+      if (t1b != null && this.opts.hold == null) this.hold = total - t1b;
+      this.cycle = this.intro + this.transfers * this.seg;
+      if (this.opts.duration == null) this.duration = this.cycle + this.hold;
+    }
+  };
+
+  Scene.prototype.initAudio = function () {
+    var a = this.pickAudio();
+    if (!a) return;
     this.audioSpec = (typeof a === 'string') ? { src: a } : a;
     this.audioBeats = (this.audioSpec && this.audioSpec.beats) || null;
+    if (this.video) return;  /* نسخة التصوير: الـbeats للكابشن بس، مفيش تشغيل */
     if (this.audioBeats && this.audioBeats.length) {
       this.audio = new Audio();
       this.audio.preload = 'auto';
@@ -471,6 +557,7 @@
 
   Scene.prototype.audioSync = function (run) {
     var a = this.audio; if (!a) return;
+    if (this.audioHold) { if (!a.paused) { try { a.pause(); } catch (e) {} } return; }
     if (this.audioBeats) {
       var i = -1;
       for (var k = 0; k < this.audioBeats.length; k++) if (this.t >= this.audioBeats[k].t0) i = k;
@@ -487,7 +574,21 @@
       if (run && Math.abs(a.currentTime - want) > 0.35) { try { a.currentTime = want; } catch (e) {} }
     }
     if (run) {
-      if (a.paused) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (a.paused) {
+        var self3 = this;
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () {
+          /* المتصفح منع التشغيل التلقائي: بنستنى أول لمسة من المستخدم */
+          if (!self3.audioUnlock) {
+            self3.audioUnlock = function () {
+              self3.audioUnlock = null;
+              if (self3.playing && self3.audio) self3.audioSync(true);
+            };
+            document.addEventListener('pointerdown', self3.audioUnlock, { once: true });
+            document.addEventListener('keydown', self3.audioUnlock, { once: true });
+          }
+        });
+      }
     } else if (!a.paused) { try { a.pause(); } catch (e) {} }
   };
 
@@ -1152,6 +1253,7 @@
         if (s.onFs) { document.removeEventListener('azhar:fullscreen', s.onFs); if (s.root) s.root.removeEventListener('azhar:fullscreen', s.onFs); }
         if (s.onWinResize) window.removeEventListener('resize', s.onWinResize);
         if (s.audio) { try { s.audio.pause(); s.audio.src = ''; } catch (e) {} s.audio = null; }
+        if (s.audioUnlock) { document.removeEventListener('pointerdown', s.audioUnlock); document.removeEventListener('keydown', s.audioUnlock); s.audioUnlock = null; }
       });
       var prevCv = api.current && api.current.cv, snap = null;
       if (prevCv && prevCv.width && !opts.video) {
@@ -1185,6 +1287,42 @@
         };
       };
       api.resetStats = function () { s.perf = { n: 0, sum: 0, max: 0, psum: 0, pmax: 0 }; };
+      /* ------- الصوت من بره ------- */
+      api.playAudio = function () {
+        var q = api.current;
+        if (!q || !q.audio) return false;
+        q.audioHold = false;
+        q.audioSync(true);
+        return true;
+      };
+      api.pauseAudio = function () {
+        var q = api.current;
+        if (!q || !q.audio) return false;
+        q.audioHold = true;
+        try { q.audio.pause(); } catch (e) {}
+        return true;
+      };
+      api.setAudio = function (cfg) {
+        opts.audio = cfg;
+        var q = api.current;
+        if (!q) return false;
+        if (q.audio) { try { q.audio.pause(); q.audio.src = ''; } catch (e) {} q.audio = null; }
+        q.audioBeat = -1;
+        q.initAudio();
+        q.applyAudioTimeline();
+        q.sync();
+        return !!q.audio;
+      };
+      api.audioState = function () {
+        var q = api.current;
+        if (!q || !q.audio) return null;
+        return {
+          playing: !q.audio.paused,
+          time: +(q.audio.currentTime || 0).toFixed(2),
+          src: q.audio.currentSrc || q.audio.src || '',
+          scene: (q.sc && q.sc.id) || ''
+        };
+      };
       if (opts.video) { s.playing = false; s.paint(); }
       return s;
     }
@@ -1196,7 +1334,13 @@
     id: 'redox-anim',
     title: 'الأكسدة والاختزال',
     unit: 'الوحدة الأولى — التفاعلات الكيميائية وآثارها البيئية',
-    mount: mount
+    mount: mount,
+    /* خريطة الصوت الجاهزة: redox.audioMap('assets/audio/redox/') */
+    audioMap: audioMap,
+    audioDuration: function (sceneId) {
+      var b = beatsFor(sceneId, '');
+      return b.length ? b[b.length - 1].t1 : 0;
+    }
   };
 
   function auto() {
