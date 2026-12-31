@@ -91,7 +91,15 @@
       var sec = build(id);
       fb.appendChild(sec);
       try {
-        var api2 = mount(sec.querySelector('.azh-anim-host'));
+        var host = sec.querySelector('.azh-anim-host');
+        var api2;
+        if (id === 'redox-anim') {
+          /* redox: صوت لكل مشهد على حدة عن طريق audioMap(base) بتاعة الطبقة نفسها. */
+          var R = window.AzharScience && window.AzharScience.labs && window.AzharScience.labs['redox-anim'];
+          api2 = (R && typeof R.audioMap === 'function') ? mount(host, { audio: R.audioMap('assets/audio/redox/') }) : mount(host);
+        } else {
+          api2 = mount(host);
+        }
         if (id === 'reaction-anim' && api2 && typeof api2.setNarration === 'function') {
           api2.setNarration(REACTION_NARR, { base: 'assets/audio/science/' });
         }
