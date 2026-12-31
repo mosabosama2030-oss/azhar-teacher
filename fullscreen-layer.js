@@ -68,12 +68,32 @@
      بنسبة تملأ المساحة المتاحة (سقف ٣× عشان مايبقاش مكبّر بشع).
      الكانفس/الـSVG اللي بيعيد رسم نفسه على 'azhar:fullscreen' بيبان حاد،
      واللي مابيعيدش بيرتفع بالـtransform (أكبر بس أقل حِدّة). */
+  function clearTransform(v) {
+    if (!v) return;
+    v.style.removeProperty('transform');
+    v.style.removeProperty('transform-origin');
+    v.style.removeProperty('will-change');
+  }
+
+  function backingOf(el) {
+    var c = el.querySelector('canvas');
+    return c ? c.width + 'x' + c.height : null;
+  }
+
   function fit(el) {
     var pad = 12;
     var availW = (el.clientWidth || window.innerWidth) - pad;
     var availH = (el.clientHeight || window.innerHeight) - pad;
     var v = visual(el);
     if (!v) return null;
+    /* مخرج يدوي: أي عنصر عليه data-fs-noscale مابنلمسوش. */
+    if (el.querySelector('[data-fs-noscale="1"]')) { clearTransform(v); return { skipped: 'opt-out' }; }
+    /* لو الطبقة أعادت رسم الكانفس بنفسها على المقاس الكامل، التكبير بيبقى ضرر
+       (تكبير فوق رسم معمول صح). بنقارن الأبعاد الخلفية باللي كانت قبل الحدث. */
+    if (v.tagName === 'CANVAS' && el.__fsBacking0 && backingOf(el) !== el.__fsBacking0) {
+      clearTransform(v);
+      return { skipped: 'layer-redraw' };
+    }
     v.style.removeProperty('transform');
     var r = v.getBoundingClientRect();
     if (!r.width || !r.height) return null;
@@ -193,6 +213,7 @@
     }
     var b = el.querySelector('.' + BTN);
     if (b) b.setAttribute('aria-pressed', 'true');
+    el.__fsBacking0 = backingOf(el);
     fire(el, true);
     /* بعد ما الطبقة تعيد رسم نفسها على الحدث، بنكبّر المشهد لو لسه صغير. */
     isolate(el, true);
@@ -289,5 +310,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.AzharFullscreen = { enter: enter, exit: exit, fit: fit, current: function () { return current; }, scan: scan };
+  window.AzharFullscreen = { enter: enter, exit: exit, fit: fit, backing: backingOf, current: function () { return current; }, scan: scan };
 })();
