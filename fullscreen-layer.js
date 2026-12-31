@@ -135,10 +135,10 @@
       f.__fsFix = ['top', 'left', 'right', 'bottom', 'z-index'].map(function (k) {
         return [k, f.style.getPropertyValue(k), f.style.getPropertyPriority(k)];
       });
-      f.style.setProperty('top', 'auto', 'important');
+      f.style.setProperty('top', '8px', 'important');
       f.style.setProperty('left', 'auto', 'important');
       f.style.setProperty('right', '12px', 'important');
-      f.style.setProperty('bottom', '14px', 'important');
+      f.style.setProperty('bottom', 'auto', 'important');
       f.style.setProperty('z-index', '6', 'important');
     }
     var all = el.querySelectorAll('*');
@@ -162,7 +162,7 @@
        فأي كلاس عادي بيخسر قدامها. بنحفظ القيم القديمة ونرجّعها عند الخروج. */
     saved = [];
     var STY = { position: 'fixed', inset: '0', zindex: '10000', margin: '0', width: '100vw',
-                height: '100dvh', maxheight: '100dvh', padding: '52px 6px 6px', background: '#fff',
+                height: '100dvh', maxheight: '100dvh', padding: '60px 10px 10px', background: '#fff',
                 overflow: 'auto', display: 'flex', flexdirection: 'column', alignitems: 'stretch',
                 justifycontent: 'safe center',
                 border: '0', borderradius: '0' };
