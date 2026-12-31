@@ -209,7 +209,7 @@
     /* مصطلحات الحاسب: الكتاب يذكر المصطلح العربي والإنجليزي معًا بين قوسين */
     "التجريد": "abstraction", "تجريد": "abstraction",
     "التحليل": "decomposition", "تحليل": "decomposition",
-    "الانماط": "pattern", "نمط": "pattern", "الانماط": "recognition",
+    "الانماط": "pattern", "نمط": "pattern", "التعرف": "recognition", "تعرف": "recognition",
     "الخوارزميه": "algorithm", "خوارزميه": "algorithm", "خوارزميات": "algorithms",
     "التدفق": "flowchart", "خريطه": "flowchart",
     "تسلسلي": "sequential", "تسلسليه": "sequential",
