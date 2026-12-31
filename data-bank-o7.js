@@ -25,7 +25,7 @@
     },
     {
       q: "Microplastics are:",
-      options: ["large pieces of plastic in the ocean", "a type of biodegradable plastic", "harmful chemicals that leak out of plastic bottles", "tiny plastic particles that break down from larger items or come from personal care products"],
+      options: ["large pieces of plastic that float in the ocean and on beaches every day too now as well", "a type of biodegradable plastic that breaks down quickly in the soil and water too as well", "harmful chemicals that leak out of plastic bottles into the water we drink every day", "tiny plastic particles that break down from larger items or come from personal care products"],
       answer: 3,
       page: "ص ١٤٣",
       explain: "الكتاب: «Microplastics are another concern. These tiny plastic particles break down from larger items or come from personal care products like exfoliating scrubs.»"
@@ -39,7 +39,7 @@
     },
     {
       q: "The conclusion of the plastic text says:",
-      options: ["plastic should never be used at all", "plastic may be convenient, but we should be aware of its risks and choose safer alternatives", "plastic is very useful but we must cut down on it", "only bottles are dangerous"],
+      options: ["plastic should never be used at all in our homes or schools today or later as well", "plastic may be convenient, but we should be aware of its risks and choose safer alternatives", "plastic is very useful but we must cut down on it in our homes and schools too", "only bottles are dangerous and everything else is safe to use every day as well too"],
       answer: 1,
       page: "ص ١٤٤",
       explain: "الكتاب: «Plastic may be convenient, but it’s important to be aware of its potential risks. By making smart, eco-friendly choices, we can reduce our exposure to harmful plastics.»"
@@ -67,7 +67,7 @@
     },
     {
       q: "“Sustainable” describes something that can:",
-      options: ["be thrown away quickly", "continue a long time without harming the environment", "be made from plants or animals", "change colour in the sun"],
+      options: ["be thrown away quickly after one use only", "continue a long time without harming the environment", "be made from plants or animals in nature", "change colour in the sun and in the rain too"],
       answer: 1,
       page: "ص ١٤١",
       explain: "الكتاب: تعريف sustainable: «Something that can … , a long time without harming the environment.»"
@@ -95,7 +95,7 @@
     },
     {
       q: "An argumentative essay:",
-      options: ["tells a personal story", "presents a clear position on an issue, supported with evidence", "describes a process step by step", "gives background information about a topic"],
+      options: ["tells a personal story about the writer's life only", "presents a clear position on an issue, supported with evidence", "describes a process step by step in the right order", "gives background information about a topic in the introduction"],
       answer: 1,
       page: "ص ١٤٦",
       explain: "الكتاب: «An argumentative essay presents a clear position on an issue, supported with evidence.»"
@@ -137,7 +137,7 @@
     },
     {
       q: "According to the recycling text, everyone can help by:",
-      options: ["leaving waste collection to governments only", "buying more plastic bottles", "creating better systems for collecting plastic waste", "choosing reusable items, cutting back on single-use plastics, and recycling properly"],
+      options: ["leaving waste collection to governments only in every country today too", "buying more plastic bottles and throwing them away every day too as well in the world", "creating better systems for collecting plastic waste in every city too", "choosing reusable items, cutting back on single-use plastics, and recycling properly"],
       answer: 3,
       page: "ص ١٥١",
       explain: "الكتاب: «People can reduce their plastic use by choosing reusable items. They can also cut back on single-use plastics and recycle properly.»"
@@ -165,7 +165,7 @@
     },
     {
       q: "A body paragraph in an argumentative essay includes:",
-      options: ["only a thesis statement", "a hook and a title", "a hook and some background information", "a topic sentence, reasons, evidence, explanation, and a concluding sentence"],
+      options: ["only a thesis statement and nothing else at all in it ever too now", "a hook and a title at the beginning only in the essay too as well", "a hook and some background information in the introduction too", "a topic sentence, reasons, evidence, explanation, and a concluding sentence"],
       answer: 3,
       page: "ص ١٥٦",
       explain: "الكتاب: «1 Topic sentence … 2 Reasons … 3 Evidence … 4 Explanation … 5 Concluding sentence.»"
@@ -186,7 +186,7 @@
     },
     {
       q: "A conclusion paragraph should:",
-      options: ["introduce a new argument", "repeat the introduction word for word", "restate the thesis, summarize key points, explain the significance, and call for action", "restate the thesis and introduce a new argument"],
+      options: ["introduce a new argument at the end of the essay only too as well now again as well", "repeat the introduction word for word in the conclusion only too as well", "restate the thesis, summarize key points, explain the significance, and call for action", "restate the thesis and introduce a new argument at the end only too as well"],
       answer: 2,
       page: "ص ١٦٣",
       explain: "الكتاب: «A conclusion paragraph serves to: Summarize the main argument by restating the thesis in different words … Highlight the significance of the reasons provided … Encourage the reader to take action.» وأجزاؤه: restatement, summary, significance, call to action."
