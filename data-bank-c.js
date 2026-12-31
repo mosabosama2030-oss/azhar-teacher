@@ -552,12 +552,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "الخوارزميات التسلسلية (Sequential) هي التي:",
-    "options": [
-     "تنفذ خطوة بعد خطوة بترتيب ثابت وتعتمد كل خطوة على ما قبلها",
-     "تعتمد على شرط If وتنفذ البديل إذا لم يتحقق الشرط",
-     "تكرر نفس العملية عدة مرات حتى يتحقق شرط التوقف",
-     "تبحث عن عنصر داخل قائمة ثم تطبع نتيجة البحث"
-   ],
+    "options": ["تنفذ خطوة بعد خطوة بترتيب ثابت وتعتمد كل خطوة على ما قبلها", "تعتمد على شرط If وتنفذ البديل إذا لم يتحقق الشرط في البرنامج", "تكرر نفس العملية عدة مرات حتى يتحقق شرط التوقف في البرنامج", "تبحث عن عنصر داخل قائمة ثم تطبع نتيجة البحث على الشاشة"],
     "answer": 0,
     "page": "ص ٢٠",
     "explain": "«تنفذ خطوة بعد خطوة بترتيب ثابت، حيث تعتمد كل خطوة على التي قبلها».",
@@ -651,12 +646,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "ما الخاصية المستخدمة في حل المعادلة الأسية من الصورة a^x = b؟",
-    "options": [
-     "خاصية تساوي القوى: إذا كان a^x = a^y فإن x = y حيث a > 0 و a ≠ 1",
-     "الضرب التبادلي",
-     "قانون الجذور",
-     "التحليل بإخراج عامل مشترك"
-    ],
+    "options": ["خاصية تساوي القوى: إذا كان a^x = a^y فإن x = y حيث a > 0 و a ≠ 1", "الضرب التبادلي بين طرفي المعادلة في الحل، وهو لا يصلح للمعادلات الأسية من هذه الصورة", "قانون الجذور في الجبر، وهو لا يصلح للمعادلات الأسية من هذه الصورة عندهم", "التحليل بإخراج عامل مشترك من الطرفين، وهو لا يصلح للمعادلات الأسية من هذه الصورة"],
     "answer": 0,
     "page": "ص ٧",
     "format": "تعريف",
@@ -970,12 +960,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "What effect did the cholera outbreak have on Mary's life?",
-    "options": [
-     "It killed many people, including her parents, and left her an orphan",
-     "It made her family move to England together",
-     "It only killed the servants",
-     "It had no effect on her family"
-    ],
+    "options": ["It killed many people, including her parents, and left her an orphan", "It made her family move to England together to live there", "It only killed the servants who worked in the house that year", "It made an officer take her to England to live with her uncle"],
     "answer": 0,
     "page": "ص ١١",
     "explain": "الضابط يخبرها بوباء الكوليرا وموت أمها، فتصبح بلا أب ولا أم ولا مربية."
@@ -1054,12 +1039,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "Why is Mary's smile at the end of Chapter 1 important?",
-    "options": [
-     "She experienced joy and curiosity for the first time",
-     "She found a new friend",
-     "She remembered her mother",
-     "She was planning a prank"
-    ],
+    "options": ["She experienced joy and curiosity for the first time", "She found a new friend in the house at last", "She remembered her mother and her old home in India", "She had found a friend of her own age in the garden"],
     "answer": 0,
     "page": "ص ١٥",
     "explain": "«something long asleep—had begun to wake. And for the first time in her life, Mary Lennox smiled»."
@@ -1102,12 +1082,7 @@ window.QUIZZES = Object.assign(window.QUIZZES || {}, {
    },
    {
     "q": "Who is Dickon?",
-    "options": [
-     "Martha's twelve-year-old brother who knows plants and animals",
-     "Mr. Craven's gardener",
-     "Mary's cousin",
-     "The driver of the carriage"
-    ],
+    "options": ["Martha's twelve-year-old brother who knows plants and animals", "Mr. Craven's old gardener who works in the garden every day", "Mary's cousin who lives in the big house on the moor all year", "The driver of the carriage who brought her to the house"],
     "answer": 0,
     "page": "ص ٢١",
     "explain": "Martha: «He's me brother… Twelve. But everyone says he's got a gift» مع النباتات والحيوانات."
