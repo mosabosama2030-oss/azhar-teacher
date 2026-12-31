@@ -41,8 +41,48 @@
   }
 
   function fire(el, on) {
-    try { el.dispatchEvent(new CustomEvent('azhar:fullscreen', { bubbles: true, detail: { on: on, el: el } })); } catch (e) {}
+    /* بنبعت المساحة المتاحة جوه الحدث: الطبقة اللي بتعيد رسم الكانفس محتاجاها
+       عشان ترسم على المقاس الكبير مش على مقاسها القديم. */
+    var pad = 12;
+    var box = { on: on, el: el,
+                width: (el.clientWidth || window.innerWidth) - pad,
+                height: (el.clientHeight || window.innerHeight) - pad };
+    try { el.dispatchEvent(new CustomEvent('azhar:fullscreen', { bubbles: true, detail: box })); } catch (e) {}
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+  }
+
+  /* المشهد الرئيسي جوه الكارت: أكبر canvas أو svg. */
+  function visual(el) {
+    var best = null, bestA = 0, ns = el.querySelectorAll('canvas,svg');
+    for (var i = 0; i < ns.length; i++) {
+      var r = ns[i].getBoundingClientRect();
+      if (r.width < 60 || r.height < 40) continue;
+      var a = r.width * r.height;
+      if (a > bestA) { bestA = a; best = ns[i]; }
+    }
+    return best;
+  }
+
+  /* في وضع الملء المحتوى نفسه لازم يكبر، مش الحاوية بس: بنكبّر المشهد الرئيسي
+     بنسبة تملأ المساحة المتاحة (سقف ٣× عشان مايبقاش مكبّر بشع).
+     الكانفس/الـSVG اللي بيعيد رسم نفسه على 'azhar:fullscreen' بيبان حاد،
+     واللي مابيعيدش بيرتفع بالـtransform (أكبر بس أقل حِدّة). */
+  function fit(el) {
+    var pad = 12;
+    var availW = (el.clientWidth || window.innerWidth) - pad;
+    var availH = (el.clientHeight || window.innerHeight) - pad;
+    var v = visual(el);
+    if (!v) return null;
+    v.style.removeProperty('transform');
+    var r = v.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    var k = Math.min(availW / r.width, availH / r.height, 3);
+    if (k > 1.04) {
+      v.style.setProperty('transform-origin', 'top center', 'important');
+      v.style.setProperty('transform', 'scale(' + k.toFixed(3) + ')', 'important');
+      v.style.setProperty('will-change', 'transform', 'important');
+    }
+    return { k: k, w: Math.round(r.width), h: Math.round(r.height) };
   }
 
   function enter(el) {
@@ -79,9 +119,16 @@
       document.body.appendChild(close);
     }
     close.style.display = 'flex';
+    /* الوضع الأفقي اختياري وبإذن العنصر نفسه (data-fs-landscape="1")، ومش بنفرضه. */
+    if (el.getAttribute('data-fs-landscape') === '1' && screen.orientation && screen.orientation.lock) {
+      try { var p = screen.orientation.lock('landscape'); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
     var b = el.querySelector('.' + BTN);
     if (b) b.setAttribute('aria-pressed', 'true');
     fire(el, true);
+    /* بعد ما الطبقة تعيد رسم نفسها على الحدث، بنكبّر المشهد لو لسه صغير. */
+    setTimeout(function () { if (current === el) fit(el); }, 80);
+    setTimeout(function () { if (current === el) fit(el); }, 400);
   }
 
   function exit() {
@@ -95,10 +142,17 @@
     }
     saved = [];
     document.documentElement.classList.remove(LOCK);
+    if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
     var close = document.querySelector('.' + CLOSE);
     if (close) close.style.display = 'none';
     var b = el.querySelector('.' + BTN);
     if (b) b.setAttribute('aria-pressed', 'false');
+    var vs = el.querySelectorAll('canvas,svg');
+    for (var j = 0; j < vs.length; j++) {
+      vs[j].style.removeProperty('transform');
+      vs[j].style.removeProperty('transform-origin');
+      vs[j].style.removeProperty('will-change');
+    }
     try { window.scrollTo(0, savedScroll); } catch (e) {}
     fire(el, false);
   }
@@ -155,12 +209,15 @@
     window.addEventListener('azhar:figure-mounted', scan);
     /* ممنوع fire() هنا: هو نفسه بيبعت resize، فالاستدعاء الذاتي بيلف بلا نهاية. */
     window.addEventListener('resize', function () {
-      if (current) { try { current.dispatchEvent(new CustomEvent('azhar:resize', { bubbles: true, detail: { el: current } })); } catch (e) {} }
+      if (current) {
+        try { current.dispatchEvent(new CustomEvent('azhar:resize', { bubbles: true, detail: { el: current } })); } catch (e) {}
+        setTimeout(function () { if (current) fit(current); }, 120);
+      }
     });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.AzharFullscreen = { enter: enter, exit: exit, current: function () { return current; }, scan: scan };
+  window.AzharFullscreen = { enter: enter, exit: exit, fit: fit, current: function () { return current; }, scan: scan };
 })();
