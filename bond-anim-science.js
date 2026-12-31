@@ -1426,7 +1426,7 @@
       if (raf) { cancelAnimationFrame(raf); raf = null; }
     }
     /* ------------------------------ الصوت -------------------------------- */
-    var au = null, auBeat = -1, auOn = !!(opts.audio !== false), auBase = opts.audioBase || API.audioBase || 'audio/bond/';
+    var au = null, auBeat = -1, auOn = !!(opts.audio !== false), auBase = opts.audioBase || API.audioBase || 'assets/audio/bond/';
     var needGesture = false;
 
     function beatsOf(st) { return BEATS[st] || []; }
