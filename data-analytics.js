@@ -139,6 +139,8 @@
     var lessonId = a.lessonId != null ? String(a.lessonId)
       : (a.lesson != null ? String(a.lesson)
         : (a.quizId != null ? String(a.quizId) : (a.code ? String(a.code).split(":")[0] : null)));
+    /* سجلات قديمة اتكتبت وأرقام صفحاتها عربي، وجديدة إنجليزي — التوحيد بيمنع تقسيم الدرس لدُرجين */
+    if (lessonId != null) lessonId = lessonId.replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
     var qid = a.questionId != null ? String(a.questionId) : (a.code != null ? String(a.code) : (a.id != null ? String(a.id) : "q" + i));
     return {
       at: at, day: dayKey(at), hour: hourOf(at), band: timeBand(hourOf(at)),
