@@ -95,3 +95,14 @@ jobs:
       # موجودة، وده مش كفاية — 1.0.4 عدّى check-asar وهو ميت.
       - name: Gate - the packaged app opens, navigates and scores answers
         run: node tools/verify-installer.mjs --dir verify-out
+      # بوابة التشغيل الحقيقي: بتشغّل نفس الـexe اللي المستخدم بيوصله، وتتأكد إن العملية
+      # عاشت والنافذة عرضت الشاشة الرئيسية، وتصوّرها. 1.1.5 كرشت عند الفتح بـ
+      # "Cannot find module './export/store.js'" وكل البوابات التانية كانت خضرا لأنها
+      # بتفتح index.html في متصفح ومش بتلمس العملية الرئيسية.
+      - name: Gate - the real packaged exe launches and shows the home screen
+        run: node tools/app-smoke.cjs release/win-ia32-unpacked/AzharTeacher.exe dist/app-window.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-window
+          path: dist/app-window.png
