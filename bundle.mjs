@@ -4,6 +4,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
+import { unpackAssetZips } from "./tools/unzip.mjs";
+unpackAssetZips(root);
 const read = (f) => readFileSync(join(root, f), "utf8");
 
 /* الأصول الثنائية (الخطوط وأصوات التعليقات) توصل كحزم base64 نصية، لأن محرر الويب على
