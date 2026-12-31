@@ -31,6 +31,10 @@
     'redox-anim': 'الإلكترون هو البطل: عدّاد الإلكترونات المنتقلة لازم يقفل على ٢ = ٢.'
   };
 
+  /* صوت التفاعلات: كل مشهد (rx key) له مقاطعه n1..nN في assets/audio/science/.
+     الجدول ده مبني من أسماء الملفات نفسها — ٧٤ مقطع في ١١ مشهد. */
+  var REACTION_NARR = {"scenes": [{"scene": "agcl", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "agcl-n1.mp3"}, {"id": "n2", "file": "agcl-n2.mp3"}, {"id": "n3", "file": "agcl-n3.mp3"}, {"id": "n4", "file": "agcl-n4.mp3"}, {"id": "n5", "file": "agcl-n5.mp3"}, {"id": "n6", "file": "agcl-n6.mp3"}, {"id": "n7", "file": "agcl-n7.mp3"}]}, {"scene": "caco3", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "caco3-n1.mp3"}, {"id": "n2", "file": "caco3-n2.mp3"}, {"id": "n3", "file": "caco3-n3.mp3"}, {"id": "n4", "file": "caco3-n4.mp3"}, {"id": "n5", "file": "caco3-n5.mp3"}, {"id": "n6", "file": "caco3-n6.mp3"}]}, {"scene": "ch4", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "ch4-n1.mp3"}, {"id": "n2", "file": "ch4-n2.mp3"}, {"id": "n3", "file": "ch4-n3.mp3"}, {"id": "n4", "file": "ch4-n4.mp3"}, {"id": "n5", "file": "ch4-n5.mp3"}, {"id": "n6", "file": "ch4-n6.mp3"}, {"id": "n7", "file": "ch4-n7.mp3"}]}, {"scene": "co2", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "co2-n1.mp3"}, {"id": "n2", "file": "co2-n2.mp3"}, {"id": "n3", "file": "co2-n3.mp3"}, {"id": "n4", "file": "co2-n4.mp3"}, {"id": "n5", "file": "co2-n5.mp3"}, {"id": "n6", "file": "co2-n6.mp3"}, {"id": "n7", "file": "co2-n7.mp3"}]}, {"scene": "cuo", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "cuo-n1.mp3"}, {"id": "n2", "file": "cuo-n2.mp3"}, {"id": "n3", "file": "cuo-n3.mp3"}, {"id": "n4", "file": "cuo-n4.mp3"}, {"id": "n5", "file": "cuo-n5.mp3"}, {"id": "n6", "file": "cuo-n6.mp3"}, {"id": "n7", "file": "cuo-n7.mp3"}]}, {"scene": "fe3o4", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "fe3o4-n1.mp3"}, {"id": "n2", "file": "fe3o4-n2.mp3"}, {"id": "n3", "file": "fe3o4-n3.mp3"}, {"id": "n4", "file": "fe3o4-n4.mp3"}, {"id": "n5", "file": "fe3o4-n5.mp3"}, {"id": "n6", "file": "fe3o4-n6.mp3"}, {"id": "n7", "file": "fe3o4-n7.mp3"}]}, {"scene": "hgo", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "hgo-n1.mp3"}, {"id": "n2", "file": "hgo-n2.mp3"}, {"id": "n3", "file": "hgo-n3.mp3"}, {"id": "n4", "file": "hgo-n4.mp3"}, {"id": "n5", "file": "hgo-n5.mp3"}, {"id": "n6", "file": "hgo-n6.mp3"}, {"id": "n7", "file": "hgo-n7.mp3"}]}, {"scene": "mghcl", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "mghcl-n1.mp3"}, {"id": "n2", "file": "mghcl-n2.mp3"}, {"id": "n3", "file": "mghcl-n3.mp3"}, {"id": "n4", "file": "mghcl-n4.mp3"}, {"id": "n5", "file": "mghcl-n5.mp3"}, {"id": "n6", "file": "mghcl-n6.mp3"}]}, {"scene": "mgo", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "mgo-n1.mp3"}, {"id": "n2", "file": "mgo-n2.mp3"}, {"id": "n3", "file": "mgo-n3.mp3"}, {"id": "n4", "file": "mgo-n4.mp3"}, {"id": "n5", "file": "mgo-n5.mp3"}, {"id": "n6", "file": "mgo-n6.mp3"}, {"id": "n7", "file": "mgo-n7.mp3"}]}, {"scene": "naoh", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "naoh-n1.mp3"}, {"id": "n2", "file": "naoh-n2.mp3"}, {"id": "n3", "file": "naoh-n3.mp3"}, {"id": "n4", "file": "naoh-n4.mp3"}, {"id": "n5", "file": "naoh-n5.mp3"}, {"id": "n6", "file": "naoh-n6.mp3"}]}, {"scene": "zncu", "base": "assets/audio/science/", "beats": [{"id": "n1", "file": "zncu-n1.mp3"}, {"id": "n2", "file": "zncu-n2.mp3"}, {"id": "n3", "file": "zncu-n3.mp3"}, {"id": "n4", "file": "zncu-n4.mp3"}, {"id": "n5", "file": "zncu-n5.mp3"}, {"id": "n6", "file": "zncu-n6.mp3"}, {"id": "n7", "file": "zncu-n7.mp3"}]}]};
+
   function api(id) {
     var S = window.AzharScience || {};
     if (S.labs && S.labs[id] && typeof S.labs[id].mount === 'function') return S.labs[id].mount;
@@ -86,7 +90,13 @@
       if (!mount) continue;
       var sec = build(id);
       fb.appendChild(sec);
-      try { mount(sec.querySelector('.azh-anim-host')); mounted++; } catch (e) {}
+      try {
+        var api2 = mount(sec.querySelector('.azh-anim-host'));
+        if (id === 'reaction-anim' && api2 && typeof api2.setNarration === 'function') {
+          api2.setNarration(REACTION_NARR, { base: 'assets/audio/science/' });
+        }
+        mounted++;
+      } catch (e) {}
     }
     return mounted;
   }
