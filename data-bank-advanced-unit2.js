@@ -29,46 +29,46 @@
       options: ["essential / vital", "unimportant / unnecessary", "temporary", "optional"], answer: 0, page: "٤٩",
       explain: "الكتاب (ص ٤٩): جدول المفردات — Integral: Synonym/Closest Meaning = Essential - vital، والعكس unimportant - unnecessary." });
   q({ q: "In the unit's vocabulary table, \"revolutionized\" is given as a synonym of …………………… .",
-      options: ["transformed / changed", "lessened", "restricted", "destroyed"], answer: 0, page: "٤٩",
+      options: ["transformed / changed", "lessened or reduced gradually", "restricted or limited in scope", "destroyed or removed completely"], answer: 0, page: "٤٩",
       explain: "الكتاب (ص ٤٩): Revolutionized — Synonym/Closest Meaning = Transformed - changed." });
   q({ q: "According to the text, in the past people relied on …………………… to stay in touch with loved ones.",
       options: ["letters or landline phones", "social media platforms", "video calls", "instant messaging applications"], answer: 0, page: "٥٢",
       explain: "الكتاب (ص ٥٢): «In the past, people relied on traditional methods such as letters or landline phones to stay in touch with loved ones»." });
   q({ q: "With the advent of smartphones and the internet, communication has become …………………… .",
-      options: ["instantaneous and effortless", "slow and expensive", "limited to letters", "less frequent"], answer: 0, page: "٥٢",
+      options: ["instantaneous and effortless", "slow, expensive, and limited in reach", "limited to written letters and telegrams", "less frequent and less personal than before"], answer: 0, page: "٥٢",
       explain: "الكتاب (ص ٥٢): «with the advent of smartphones and the internet, communication has become instantaneous and effortless»." });
   q({ q: "According to the text, technology has enhanced our access to information by means of …………………… .",
       options: ["search engines", "printed encyclopedias", "public libraries", "letters"], answer: 0, page: "٥٣",
       explain: "الكتاب (ص ٥٣): «Today, with just a few clicks on a search engine, we can access a vast amount of information on any topic imaginable»." });
   q({ q: "Easy access to information has made learning more convenient and has …………………… .",
-      options: ["empowered individuals to stay informed about current events and global issues", "increased the cost of knowledge", "limited access to global issues", "replaced teachers completely"], answer: 0, page: "٥٣",
+      options: ["empowered individuals to stay informed about current events and global issues", "increased the cost of knowledge and made it much harder for people to reach it easily", "limited access to global issues and to current events", "replaced teachers completely in schools and universities"], answer: 0, page: "٥٣",
       explain: "الكتاب (ص ٥٣): «has not only made learning more convenient but has also empowered individuals to stay informed about current events and global issues»." });
   q({ q: "With streaming services, we can now …………………… .",
-      options: ["watch our favourite shows and movies anytime, anywhere", "only watch shows broadcast on television", "wait for films to be broadcast", "record shows on video tapes"], answer: 0, page: "٥٣",
+      options: ["watch our favourite shows and movies anytime, anywhere", "only watch the shows that are broadcast on television at fixed times", "wait for films to be broadcast and then record them", "record shows on video tapes and watch them later"], answer: 0, page: "٥٣",
       explain: "الكتاب (ص ٥٣): «With streaming services, we can now watch our favorite shows and movies anytime, anywhere»." });
   q({ q: "Which forms of entertainment does the text mention as new products of technology?",
-      options: ["Video games, virtual reality experiences, and online platforms for music and art", "Cinemas and theatres", "Radio and newspapers", "Books and magazines"], answer: 0, page: "٥٣",
+      options: ["Video games, virtual reality experiences, and online platforms for music and art", "Cinemas, theatres, and the other traditional places where people used to spend their free time", "Radio, newspapers, and other old forms of mass media", "Books, magazines, and printed stories for young readers"], answer: 0, page: "٥٣",
       explain: "الكتاب (ص ٥٣): «technology has given rise to various forms of entertainment, such as video games, virtual reality experiences, and online platforms for music and art»." });
   q({ q: "Technology has also opened up new avenues for …………………… , allowing individuals to start their own businesses online.",
       options: ["entrepreneurship", "sedentary lifestyles", "social isolation", "physical inactivity"], answer: 0, page: "٥٤",
       explain: "الكتاب (ص ٥٤): «Technology has also opened up new avenues for entrepreneurship, allowing individuals to start their own businesses online and reach a global audience»." });
   q({ q: "According to the text, the overuse of technology can lead to …………………… .",
-      options: ["sedentary lifestyles, decreased physical activity, and social isolation", "better physical fitness", "more human interaction", "increased physical activity"], answer: 0, page: "٥٤",
+      options: ["sedentary lifestyles, decreased physical activity, and social isolation", "increased physical activity, better health in general, and more time spent outdoors with friends", "more human interaction and stronger relationships", "better physical fitness and more time outdoors"], answer: 0, page: "٥٤",
       explain: "الكتاب (ص ٥٤): «The overuse of technology can lead to sedentary lifestyles, decreased physical activity, and social isolation»." });
   q({ q: "What does the text recommend at the end?",
-      options: ["Using technology responsibly and finding a healthy balance between its benefits and drawbacks", "Avoiding technology completely", "Using technology without any limits", "Replacing real-life experiences with technology"], answer: 0, page: "٥٤",
+      options: ["Using technology responsibly and finding a healthy balance between its benefits and drawbacks", "Avoiding technology completely and returning to the older ways of life that people had before it appeared", "Using technology without any limits or controls at all", "Replacing real-life experiences with technology in every part of life"], answer: 0, page: "٥٤",
       explain: "الكتاب (ص ٥٤): «it is essential to use technology responsibly and find a healthy balance between its benefits and potential drawbacks»." });
   q({ q: "In the text, technology is described in the conclusion as an …………………… part of our daily lives.",
-      options: ["indispensable", "unnecessary", "optional", "avoidable"], answer: 0, page: "٥٤",
+      options: ["indispensable", "unnecessary and avoidable", "optional and replaceable", "avoidable but useful"], answer: 0, page: "٥٤",
       explain: "الكتاب (ص ٥٤): «In conclusion, technology has become an indispensable part of our daily lives»." });
   q({ q: "The text says technology has made many tasks that were once time-consuming and labour-intensive …………………… .",
-      options: ["completed efficiently and quickly", "slower and harder", "more expensive", "impossible to finish"], answer: 0, page: "٥٣",
+      options: ["completed efficiently and quickly", "slower, harder, and much more expensive to finish", "more expensive and difficult to complete", "impossible to finish without help from others"], answer: 0, page: "٥٣",
       explain: "الكتاب (ص ٥٣): «many tasks that were once time-consuming and labor-intensive can now be completed efficiently and quickly»." });
   q({ q: "Technology has made it possible to collaborate with colleagues remotely and even …………………… .",
-      options: ["attend virtual meetings", "cancel all meetings", "avoid work documents", "stop using computers"], answer: 0, page: "٥٣",
+      options: ["attend virtual meetings", "cancel all meetings and work documents", "avoid work documents and printed files", "stop using computers in the workplace"], answer: 0, page: "٥٣",
       explain: "الكتاب (ص ٥٣–٥٤): «We can now collaborate with colleagues remotely, access work-related documents from anywhere, and even attend virtual meetings»." });
   q({ q: "According to the book's printed answer (p. 55), the correct supporting detail for the main idea in paragraph 1 is the one that …………………… .",
-      options: ["provides specific examples of how technology has revolutionized the way we communicate", "lists the drawbacks of technology", "compares the past and the future of work", "defines the word technology"], answer: 0, page: "٥٥",
+      options: ["provides specific examples of how technology has revolutionized the way we communicate", "lists the drawbacks of technology and its negative effect on the health of young people today", "compares the past and the future of work in offices", "defines the word technology and gives its history"], answer: 0, page: "٥٥",
       explain: "الكتاب (ص ٥٥): «The correct supporting detail is A. This is because it provides specific examples of how technology has revolutionized the way we communicate»." });
   q({ q: "Technology has made communication limited to landline phones.", options: ["خطأ", "صواب"], answer: 0, page: "٥٢",
       explain: "الكتاب (ص ٥٢): الاتصال تطوّر بالهواتف الذكية والإنترنت وصار فوريًا، والهواتف الأرضية من طرق الماضي." });
@@ -85,25 +85,25 @@
       options: ["a fixed timetable", "a promise", "a threat", "a previous arrangement"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): المثال نفسه تحت قاعدة المضارع البسيط للتوقيت الثابت (fixed timetable)." });
   q({ q: "The present continuous tense is used to express a future action that is …………………… .",
-      options: ["previously prepared", "a fixed timetable", "a sudden prediction", "a threat"], answer: 0, page: "٦١",
+      options: ["previously prepared", "a fixed timetable of the school", "a sudden prediction about the future", "a threat or a warning about the future"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): «We can use the present continuous tense to express a future action that is previously prepared»." });
   q({ q: "\"We are travelling to Luxor next week. Everything is arranged.\" This sentence expresses …………………… .",
-      options: ["a previously prepared future action", "a fixed timetable", "a promise", "a prediction"], answer: 0, page: "٦١",
+      options: ["a previously prepared future action", "a fixed timetable that cannot be changed", "a promise made to someone at the moment", "a prediction based on what we think will happen"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): المثال نفسه تحت قاعدة المضارع المستمر للترتيب السابق (previously prepared)." });
   q({ q: "(am / is / are) going to + infinitive is used to express a future action that is …………………… .",
-      options: ["planned or intended", "a fixed timetable", "a sudden decision", "a request"], answer: 0, page: "٦١",
+      options: ["planned or intended", "a fixed timetable set by the school", "a sudden decision made at the moment", "a request made politely to someone"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): «We can use (am/ is/ are) going to + inf. to express a future action that is planned or intended»." });
   q({ q: "\"Mohamed is going to sell his old car.\" The form \"is going to sell\" expresses …………………… .",
-      options: ["a plan or an intention", "a fixed timetable", "a promise", "a threat"], answer: 0, page: "٦١",
+      options: ["a plan or an intention", "a fixed timetable for the coming week", "a promise made at the moment of speaking", "a threat or a warning about the future"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): المثال نفسه تحت قاعدة going to للخطة أو النية." });
   q({ q: "The future simple tense (will) is used to express …………………… .",
-      options: ["a promise, a threat, a request, a quick decision, or a prediction", "a fixed timetable only", "a previous arrangement only", "a completed action"], answer: 0, page: "٦١",
+      options: ["a promise, a threat, a request, a quick decision, or a prediction", "a fixed timetable only, and nothing else at all in the whole sentence", "a previous arrangement only, made before speaking", "a completed action in the past, before now"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): «We can use the future simple tense to express a future action that expresses a (promise/ threaten/ request/ quick decision/ prediction)»." });
   q({ q: "\"I will get you a present if you get high marks.\" Here \"will\" expresses …………………… .",
       options: ["a promise", "a threat", "a fixed timetable", "a previous arrangement"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): المثال نفسه تحت قاعدة المستقبل البسيط للوعد (promise)." });
   q({ q: "A quick decision about the future is expressed by …………………… .",
-      options: ["the future simple (will)", "the present simple", "the present continuous", "going to"], answer: 0, page: "٦١",
+      options: ["the future simple (will)", "the present simple tense in English", "the present continuous tense in English", "the 'going to' form in English"], answer: 0, page: "٦١",
       explain: "الكتاب (ص ٦١): من استخدامات المستقبل البسيط: quick decision." });
   q({ q: "A fixed timetable for the future is expressed by …………………… .",
       options: ["the present simple", "the future simple", "going to", "the present perfect"], answer: 0, page: "٦١",
@@ -119,16 +119,16 @@
 
   /* ---- Writing File: Writing a blog (ص ٦٣) ---- */
   q({ q: "According to the book, the blog introduction includes …………………… .",
-      options: ["a topic sentence, a background sentence, and the main ideas", "a title only", "a conclusion and a recommendation", "a list of references"], answer: 0, page: "٦٣",
+      options: ["a topic sentence, a background sentence, and the main ideas", "a title only, with no other sentences at all in the whole introduction", "a conclusion and a recommendation at the end", "a list of references and the writer's name"], answer: 0, page: "٦٣",
       explain: "الكتاب (ص ٦٣): «The introduction includes: - Topic sentence … - Background sentence … - Main ideas»." });
   q({ q: "The function of the topic sentence in a blog introduction is to …………………… .",
-      options: ["clearly state the main topic or focus of the content", "provide background information", "list the references", "summarise the conclusion"], answer: 0, page: "٦٣",
+      options: ["clearly state the main topic or focus of the content", "provide background information about the topic for the reader", "list the references used in the blog entry", "summarise the conclusion at the end of the blog"], answer: 0, page: "٦٣",
       explain: "الكتاب (ص ٦٣): «The introduction of the blog should clearly state the main topic or focus of the content»." });
   q({ q: "The background sentence in a blog introduction should …………………… .",
-      options: ["provide relevant information or context related to the topic", "state the writer's name", "give the conclusion", "list the main ideas only"], answer: 0, page: "٦٣",
+      options: ["provide relevant information or context related to the topic", "state the writer's name, the date of writing and the blog address", "give the conclusion before the main ideas", "list the main ideas only, without any details"], answer: 0, page: "٦٣",
       explain: "الكتاب (ص ٦٣): «The background sentence should provide relevant information or context related to the topic»." });
   q({ q: "According to the book's steps for writing a blog entry, after deciding on a topic you should …………………… .",
-      options: ["do some research about the topic", "publish the blog immediately", "check for grammar mistakes", "create an outline"], answer: 0, page: "٦٣",
+      options: ["do some research about the topic", "publish the blog immediately without any research", "check the blog for grammar mistakes first", "create an outline of the main ideas only"], answer: 0, page: "٦٣",
       explain: "الكتاب (ص ٦٣): الخطوات بالترتيب: 1) decide on a topic 2) do some research about the topic 3) create an outline 4) use clear and concise language 5) check for grammar and spelling mistakes, publish your blog." });
 
   e({ q: "Explain the four future forms in the Grammar File, with one example of each.",
@@ -149,19 +149,19 @@
       options: ["to make strenuous efforts toward any goal", "to gain or obtain by effort", "to overlay computer-generated images on a real environment", "to perform programmed operations"], answer: 0, page: "٦٦",
       explain: "الكتاب (ص ٦٦): تعريف (E) — «to make strenuous efforts toward any goal» يقابل كلمة Strive." });
   q({ q: "Artificial Intelligence is defined in the book as …………………… .",
-      options: ["the capacity of a computer, robot, or other programmed mechanical device to perform operations and tasks", "an environment as viewed on a screen with computer-generated images", "instruments used for discovering something", "the change from an agricultural economy to machine manufacturing"], answer: 0, page: "٦٦",
+      options: ["the capacity of a computer, robot, or other programmed mechanical device to perform operations and tasks", "an environment as viewed on a screen or other display, produced by overlaying computer-generated images on the real world", "instruments used for discovering something", "the change from an agricultural economy to machine manufacturing"], answer: 0, page: "٦٦",
       explain: "الكتاب (ص ٦٦): تعريف (B) لكلمة Artificial Intelligence." });
   q({ q: "Augmented reality means …………………… .",
-      options: ["an environment as viewed on a screen or other display, produced by overlaying computer-generated images, sounds, or other data on a real-world environment", "the capacity of a robot to perform tasks", "unusual things that happen or exist", "the act of replacing humans with machines"], answer: 0, page: "٦٦",
+      options: ["an environment as viewed on a screen or other display, produced by overlaying computer-generated images, sounds, or other data on a real-world environment", "the capacity of a computer, robot, or other programmed mechanical device to perform operations and tasks that normally require human intelligence and decision making", "an environment that is completely virtual, where the user cannot see the real world at all and interacts only with computer-generated objects", "unusual things that happen or exist in nature, especially those that cannot be explained by science and are studied by scientists today"], answer: 0, page: "٦٦",
       explain: "الكتاب (ص ٦٦): تعريف (C) لكلمة Augmented reality." });
   q({ q: "The word \"crucial\" is defined in the book as …………………… .",
-      options: ["involving an extremely important decision or result", "unusual things that happen or exist", "a new or improved product", "precautions against internet crime"], answer: 0, page: "٦٦",
+      options: ["involving an extremely important decision or result", "unusual things that happen or exist in the world around us", "a new or improved product or service", "precautions taken against internet crime"], answer: 0, page: "٦٦",
       explain: "الكتاب (ص ٦٦): تعريف (A) لكلمة Crucial." });
   q({ q: "Which term matches the definition: \"The change from an agricultural and handicraft economy to one dominated by machine manufacturing\"?",
       options: ["Industrial revolution", "Cloud computing", "Technological innovations", "Supercomputing systems"], answer: 0, page: "٦٩",
       explain: "الكتاب (ص ٦٩): جدول المصطلحات والتعريفات — تعريف (E) يقابل Industrial revolution." });
   q({ q: "Which term matches the definition: \"It enables customers to use applications via the internet without installing them\"?",
-      options: ["Cloud computing", "Detectors", "Phenomena", "Cybersecurity"], answer: 0, page: "٦٩",
+      options: ["Cloud computing", "Detectors and sensors", "Natural phenomena", "Cybersecurity systems"], answer: 0, page: "٦٩",
       explain: "الكتاب (ص ٦٩): تعريف (G) يقابل Cloud computing." });
   q({ q: "Which term matches the definition: \"A new or improved product or process whose technological characteristics are significantly different from before\"?",
       options: ["Technological innovations", "Industrial revolution", "Automated process", "Magnetic resonance imaging"], answer: 0, page: "٦٩",
@@ -173,7 +173,7 @@
       options: ["Detectors", "Phenomena", "Automated process", "Cloud computing"], answer: 0, page: "٦٩",
       explain: "الكتاب (ص ٦٩): تعريف (C) يقابل Detectors." });
   q({ q: "Which term matches the definition: \"It is a medical imaging technique that uses a magnetic field and computer-generated radio waves to create detailed images of the organs and tissues in your body\"?",
-      options: ["Magnetic resonance imaging", "Supercomputing systems", "Detectors", "Cybersecurity"], answer: 0, page: "٦٩",
+      options: ["Magnetic resonance imaging", "Supercomputing systems and networks", "Detectors and sensors used in medicine", "Cybersecurity and data protection tools"], answer: 0, page: "٦٩",
       explain: "الكتاب (ص ٦٩): تعريف (D) يقابل Magnetic resonance imaging." });
   q({ q: "Which term matches the definition: \"The act of replacing humans with machines when executing a sequence of activities\"?",
       options: ["Automated process", "Industrial revolution", "Technological innovations", "Cloud computing"], answer: 0, page: "٦٩",
@@ -182,13 +182,13 @@
       options: ["Phenomena", "Detectors", "Cloud computing", "Automated process"], answer: 0, page: "٦٩",
       explain: "الكتاب (ص ٦٩): تعريف (H) يقابل Phenomena." });
   q({ q: "According to the Pronunciation File, a triphthong is …………………… .",
-      options: ["three vowel sounds that occur consecutively and can be separated in different syllables", "two consonant sounds that occur together", "a single long vowel sound", "a stressed syllable at the end of a word"], answer: 0, page: "٧٠",
+      options: ["three vowel sounds that occur consecutively and can be separated in different syllables", "two consonant sounds that occur together in the same syllable and are pronounced as one sound", "a single long vowel sound in one syllable", "a stressed syllable at the end of a word"], answer: 0, page: "٧٠",
       explain: "الكتاب (ص ٧٠): «Triphthongs are three vowel sounds that occur consecutively and can be separated in different syllables»." });
   q({ q: "According to the book, the words that have triphthongs have …………………… somewhere in the clustering.",
-      options: ["a consonant written", "a silent vowel", "a double letter", "a final /h/"], answer: 0, page: "٧٠",
+      options: ["a consonant written", "a silent vowel in the middle", "a double letter in the spelling", "a final /h/ at the end of the word"], answer: 0, page: "٧٠",
       explain: "الكتاب (ص ٧٠): «The words with triphthongs have a consonant written somewhere in the clustering»." });
   q({ q: "Which group of words does the book give as examples of the triphthong /eɪ/ + /ə/ = [eɪə]?",
-      options: ["layer, mayor, player", "hour, power, tower", "fire, hire, admire", "care, board, health"], answer: 0, page: "٧٠",
+      options: ["layer, mayor, player", "hour, power, tower", "fire, hire, admire", "care, board, health, and bear"], answer: 0, page: "٧٠",
       explain: "الكتاب (ص ٧٠): «/eɪ/ + /ə/ : layer, mayor, player»." });
   q({ q: "In reported speech, we do not change tenses nor adverbs of time or place if the reporting verb is …………………… .",
       options: ["at the present", "in the past", "in the future", "in the imperative"], answer: 0, page: "٧١",
@@ -217,22 +217,22 @@
       options: ["reduce", "enough", "outmode", "disengagement"], answer: 0, page: "٧٨",
       explain: "الكتاب (ص ٧٨): Enhance يقابلها (B) reduce." });
   q({ q: "In Lesson 3, the antonym of \"collaboration\" is …………………… .",
-      options: ["noncooperation", "separation", "enough", "reduce"], answer: 0, page: "٧٨",
+      options: ["noncooperation", "separation or division", "enough or sufficient", "reduce or make smaller"], answer: 0, page: "٧٨",
       explain: "الكتاب (ص ٧٨): Collaboration يقابلها (F) noncooperation." });
   q({ q: "In Lesson 3, the antonym of \"integration\" is …………………… .",
       options: ["separation", "disengagement", "outmode", "enough"], answer: 0, page: "٧٨",
       explain: "الكتاب (ص ٧٨): Integration يقابلها (A) separation." });
   q({ q: "According to the reading passage, \"educational technology\" means …………………… .",
-      options: ["the unity of technologies such as computers, web and multimedia, digital boards, overhead projectors, and video integration", "the use of printed textbooks only", "the training of teachers in classrooms", "the use of social media for entertainment"], answer: 0, page: "٨٠",
+      options: ["the unity of technologies such as computers, web and multimedia, digital boards, overhead projectors, and video integration", "the use of printed textbooks and traditional boards only, without any computers, web or multimedia in the classroom at all today", "the training of teachers in classrooms", "the use of social media for entertainment"], answer: 0, page: "٨٠",
       explain: "الكتاب (ص ٨٠): «Educational technology means the unity of technologies such as computers, web and multimedia, digital boards, overhead projectors, and video integration»." });
   q({ q: "According to the passage, technology helped students to …………………… .",
-      options: ["increase their engagement in learning and connect them with teachers", "decrease their communication with teachers", "avoid group interactions", "work without any information"], answer: 0, page: "٨٠",
+      options: ["increase their engagement in learning and connect them with teachers", "decrease their communication with their teachers and their classmates in class", "avoid group interactions and work alone", "work without any information or guidance"], answer: 0, page: "٨٠",
       explain: "الكتاب (ص ٨٠): «helped students to increase their engagement in learning. It connects them with teachers, increases communication, enhances group interactions…»." });
   q({ q: "For parents, the use of technology in education …………………… .",
-      options: ["boosts their confidence and helps them support their children better", "stops them from tracking their children's activities", "makes them unable to set expectations", "has no effect at all"], answer: 0, page: "٨١",
+      options: ["boosts their confidence and helps them support their children better", "stops them from tracking their children's activities and progress at school", "makes them unable to set expectations for their children", "has no effect at all on the education of their children"], answer: 0, page: "٨١",
       explain: "الكتاب (ص ٨١): «The use of technology in education boosts parents' confidence and helped them support their children better…»." });
   q({ q: "In the classroom, technology resulted in immersive and engaging learning with the use of …………………… .",
-      options: ["videos, educational TV apps, web resources, and projectors", "chalkboards and printed books only", "letters and landline phones", "detectors and sensors"], answer: 0, page: "٨١",
+      options: ["videos, educational TV apps, web resources, and projectors", "chalkboards, printed books, and handwritten notes only, as before", "letters and landline phones", "detectors and sensors in the lab"], answer: 0, page: "٨١",
       explain: "الكتاب (ص ٨١): «immersive and engaging learning with the use of videos, educational TV apps, web resources, and projectors»." });
   q({ q: "Which of the following is one of the challenges of adopting educational technology mentioned in the passage?",
       options: ["Resistance to change", "Lower internet bandwidth needs", "Fewer devices in schools", "The absence of digital boards"], answer: 0, page: "٨١",
@@ -241,11 +241,11 @@
       options: ["educational budget", "students' health", "teachers' salaries", "the school timetable"], answer: 0, page: "٨١",
       explain: "الكتاب (ص ٨١): «Technology needs to upgrade puts an additional burden on educational budget»." });
   q({ q: "To overcome the challenge of insufficient technical skills, teachers and students must …………………… .",
-      options: ["have the necessary skills to use the benefits of education technology", "stop using technology completely", "depend on printed books only", "reduce the number of devices"], answer: 0, page: "٨٢",
+      options: ["have the necessary skills to use the benefits of education technology", "stop using technology completely in their teaching and go back to printed books", "depend on printed books only in the classroom", "reduce the number of devices used in the school"], answer: 0, page: "٨٢",
       explain: "الكتاب (ص ٨٢): «Teachers and students must have the necessary skills to use the benefits of education technology»." });
   q({ q: "The use of technology in education helps students to decrease their engagement in learning.", options: ["خطأ", "صواب"], answer: 0, page: "٨٣",
       explain: "الكتاب (ص ٨٣) Task 7 و(ص ٨٠): النص يقول إن التكنولوجيا زادت انخراط الطلاب في التعلم، لا أنقصته." });
-  q({ q: "Technology resulted in immersive and engaging learning with the use of videos.", options: ["صواب", "خطأ"], answer: 0, page: "٨٣",
+  q({ q: "Technology resulted in immersive and engaging learning with the use of videos.", options: ["videos, educational TV apps, web resources, and projectors", "chalkboards, printed books, and handwritten notes only, as before", "letters and landline phones", "detectors and sensors in the lab"], answer: 0, page: "٨٣",
       explain: "الكتاب (ص ٨٣) Task 7 و(ص ٨١): «Technology has resulted in immersive and engaging learning with the use of videos…»." });
   q({ q: "Parents couldn't get help from available online resources and educational tools.", options: ["خطأ", "صواب"], answer: 0, page: "٨٣",
       explain: "الكتاب (ص ٨٣) Task 7 و(ص ٨١): النص يذكر أن التكنولوجيا ساعدت الآباء على متابعة أبنائهم ودعمهم، فالعبارة مخالفة." });
