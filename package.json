@@ -49,6 +49,8 @@
       "data-bank-fiqhexpand.js",
       "data-bank-arabic1-expand.js",
       "data-*.js",
+      "*.js",
+      "*.css",
       "export/**",
       "assets/**"
     ],

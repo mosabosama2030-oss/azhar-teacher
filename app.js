@@ -1424,16 +1424,19 @@
         body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">أشكال الدرس</h3>';
         figs.forEach(function (f) {
           /* في وضع الملفات بنستخدم النسخة المضغوطة .jpg جنب الأصل، ولو مش موجودة نرجع للأصل */
-          var jpg = String(f.src).replace(/\.png$/i, ".jpg");
+          /* أسماء بعض الأشكال فيها : (مش مسموحة على ويندوز) — الفكّ بيبدّلها بـ-
+             وبنعمل نفس الاستبدال هنا عشان المسار يطابق الملف على كل الأنظمة. */
+          var safeFig = function (q) { return String(q).replace(/[<>:"|?*]/g, "-"); };
+          var jpg = safeFig(String(f.src).replace(/\.png$/i, ".jpg"));
           var src = (window.FIGURE_DATA && window.FIGURE_DATA[f.src]) || jpg;
-          var fallback = f.src;
+          var fallback = safeFig(f.src);
           /* كابشن واحد بس: لو الصورة نفسها فيها كابشن مطبوع، السطر اللي تحتها بيبقى قصير.
              الإنجليزي: الكابشن الإنجليزي + سطر عربي أصغر. العلوم: سطر عربي واحد. */
           var cap = String(f.caption || "").trim();
           if (cap.length > 130) cap = cap.slice(0, 130).replace(/\s+\S*$/, "") + "…";
           var pageTag = f.page ? ' <span style="opacity:.75">· ص ' + esc(asciiDigits(f.page)) + '</span>' : "";
           body += '<figure style="margin:0 0 18px;padding:0">' +
-            '<img src="' + esc(src) + '" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(f.src) + '\';}else{this.style.display=\'none\'}" style="max-width:100%;border-radius:12px;display:block;background:#fff">' +
+            '<img src="' + esc(src) + '" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(fallback) + '\';}else{this.style.display=\'none\'}" style="max-width:100%;border-radius:12px;display:block;background:#fff">' +
             '<figcaption class="hint" style="margin-top:6px;line-height:1.8">' +
             (isLatin(cap) ? '<span dir="ltr" style="display:block;text-align:left">' + esc(cap) + '</span>' : esc(cap)) +
             (f.ar && isLatin(cap) ? '<div style="font-size:12px;opacity:.85;margin-top:4px">' + esc(f.ar) + pageTag + '</div>' : pageTag) +
