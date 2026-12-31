@@ -25,7 +25,7 @@
     },
     {
       q: "Auditory learners learn best:",
-      options: ["by touching and working with materials", "by drawing charts", "by watching videos", "through sound, by listening to lessons, talks, or podcasts"],
+      options: ["by touching and working with materials with their hands", "by drawing charts and diagrams in their notebooks", "by watching videos and films in the classroom too", "through sound, by listening to lessons, talks, or podcasts"],
       answer: 3,
       page: "ص ٩٤",
       explain: "الكتاب: «Auditory learners learn best through sound. They like to listen to lessons, talks, or podcasts.»"
@@ -39,14 +39,14 @@
     },
     {
       q: "According to the text, knowing your learning style helps you:",
-      options: ["choose your friends", "study in a way that helps you do your best in school", "avoid difficult subjects", "choose your subjects"],
+      options: ["choose your friends and study partners well too", "study in a way that helps you do your best in school", "avoid difficult subjects and teachers in school", "choose your subjects and your school every year"],
       answer: 1,
       page: "ص ٩٤",
       explain: "الكتاب: «When you know your learning style, you can study in a way that helps you do your best in school.»"
     },
     {
       q: "The word “aids” means:",
-      options: ["rules you must follow", "parts of a lesson", "tools or things that help you do something easier", "a picture of one main idea"],
+      options: ["rules you must follow in the classroom always", "parts of a lesson in the student's book only", "tools or things that help you do something easier", "a picture of one main idea in the lesson only"],
       answer: 2,
       page: "ص ٩٢",
       explain: "الكتاب: تعريف aids: «… or things that help you do something easier.»"
@@ -60,7 +60,7 @@
     },
     {
       q: "Reflexive pronouns are used when:",
-      options: ["the subject and the object of the verb are the same", "the sentence has no object", "the action happened in the past", "the subject is a person"],
+      options: ["the subject and the object of the verb are the same", "the sentence has no object at all in it ever", "the action happened in the past before now", "the subject is a person or a thing else too"],
       answer: 0,
       page: "ص ٩٦",
       explain: "الكتاب: «Reflexive pronouns: They refer to the subject of the sentence. They are used when the subject and the object of the verb are the same.»"
@@ -158,7 +158,7 @@
     },
     {
       q: "To “summarize” means:",
-      options: ["to copy the text word for word", "to translate the text", "to tell the main points of something in a short way", "to write down every word"],
+      options: ["to copy the text word for word in your notebook", "to translate the text into another language", "to tell the main points of something in a short way", "to write down every word of the text exactly"],
       answer: 2,
       page: "ص ١٠٦",
       explain: "الكتاب: تعريف summarize: «To tell the … of something in a short way.»"
@@ -186,7 +186,7 @@
     },
     {
       q: "A compare-and-contrast essay has:",
-      options: ["three parts: causes, effects, and solutions", "one part only", "two parts: the first explains similarities and the second explains differences", "two parts: differences first, then similarities"],
+      options: ["three parts: causes, effects, and solutions to the problem in the essay too", "one part only that explains everything in the essay in a short way too", "two parts: the first explains similarities and the second explains differences", "two parts: differences first, then similarities at the end of the essay"],
       answer: 2,
       page: "ص ١١٠",
       explain: "الكتاب: «A compare-and-contrast essay has two parts: the first part explains similarities, and the second part explains differences.»"
