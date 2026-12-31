@@ -18,7 +18,7 @@
     },
     {
       q: "Landline phones are defined in the text as:",
-      options: ["a phone that works through satellites", "the newest kind of smartphone with a camera", "the phone connection that comes into a building using cables", "a mobile connection that travels with you anywhere"],
+      options: ["a phone that works through satellites in space only", "the newest kind of smartphone with a camera and a screen", "the phone connection that comes into a building using cables", "a mobile connection that travels with you anywhere you go"],
       answer: 2,
       page: "ص ٥٠",
       explain: "الكتاب: «landline phones - the phone connection that comes into a building using cables, rather than a mobile phone connection»"
@@ -123,7 +123,7 @@
     },
     {
       q: "EdTech refers to:",
-      options: ["the training that teachers and students receive", "the use of tools like computers, tablets, and online resources to improve learning", "the process of upgrading computers and tablets in schools every year", "a company that sells computers and tablets to schools"],
+      options: ["the training that teachers and students receive in schools every year now", "the use of tools like computers, tablets, and online resources to improve learning", "the process of upgrading computers and tablets in schools every year in all classes", "a company that sells computers and tablets to schools and universities too"],
       answer: 1,
       page: "ص ٥٧",
       explain: "الكتاب: «Educational technology, or EdTech, refers to the use of tools like computers, tablets, and online resources to improve learning.»"
@@ -165,7 +165,7 @@
     },
     {
       q: "A blog is:",
-      options: ["a report that explains how technology helps students", "a printed newspaper article", "a paragraph that begins with a topic sentence and cites evidence", "an online platform where people share their thoughts, ideas, and experiences"],
+      options: ["a report that explains how technology helps students in their study", "a printed newspaper article about technology in schools today only", "a paragraph that begins with a topic sentence and cites evidence from the text", "an online platform where people share their thoughts, ideas, and experiences"],
       answer: 3,
       page: "ص ٥٣",
       explain: "الكتاب: «A blog is an online platform where people share their thoughts, ideas, and experiences on a specific topic.»"
@@ -200,7 +200,7 @@
     },
     {
       q: "The word “accurately” means:",
-      options: ["doing something exactly right, without mistakes", "doing something very quickly", "doing something with help", "doing something for the first time"],
+      options: ["doing something exactly right, without mistakes", "doing something very quickly without stopping", "doing something with help from a teacher", "doing something for the first time in your life"],
       answer: 0,
       page: "ص ٦٢",
       explain: "الكتاب: تعريف accurately: «Doing something … right, without mistakes.»"
