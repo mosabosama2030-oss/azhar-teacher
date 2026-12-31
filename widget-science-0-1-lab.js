@@ -10,6 +10,10 @@
 (function () {
   'use strict';
   var NS = (window.AzharScience = window.AzharScience || { labs: {}, widgets: {} });
+
+/* تحت ٧٢٠px مفيش سحب: ضغط على الكارت يختاره، وضغط على الركن يحطه.
+السبب إن touch-action:none على كارت جوه صفحة طويلة بيمنع سكرول الصفحة. */
+function isMobile() { try { return window.matchMedia('(max-width:720px)').matches; } catch (e) { return false; } }
   if (!NS.widgets) NS.widgets = {};
 
   var ID = 'widget-science-0-1-lab';
@@ -69,7 +73,7 @@
     '.azl .sector.filled{opacity:1;}',
     '.azl .chips{display:flex;flex-direction:column;gap:8px;min-width:150px;flex:1 1 150px;}',
     '.azl .chip{position:relative;display:flex;align-items:center;gap:9px;border:1px solid #d5e2dc;background:#fff;border-radius:14px;',
-    'padding:10px 13px 10px 13px;font-size:12.5px;font-weight:700;color:var(--green);cursor:grab;touch-action:none;user-select:none;',
+    'padding:10px 13px 10px 13px;font-size:12.5px;font-weight:700;color:var(--green);cursor:grab;touch-action:pan-y;user-select:none;',
     'box-shadow:0 2px 5px rgba(12,58,45,.10),0 10px 18px -12px rgba(12,58,45,.45);transition:transform .15s,box-shadow .15s;}',
     '.azl .chip:active{cursor:grabbing;transform:translateY(-1px);}',
     '.azl .chip.sel{box-shadow:0 0 0 2px var(--gold),0 10px 18px -12px rgba(12,58,45,.45);}',
@@ -301,8 +305,8 @@
 
   /* --------------------- محطة ١: سحب مثلث الاشتعال --------------------- */
   function stationTriangle(panel, done) {
-    panel.appendChild(h('div', 'pttl', 'المحطة ١ — اسحبي كل عنصر على ركنه في مثلث الاشتعال'));
-    panel.appendChild(h('div', 'phint', 'اسحبي الوقود والأكسجين والحرارة لمكانهم. جرّبي كمان تشيلي واحد منهم وتشوفي النار بتحصل له إيه.'));
+    panel.appendChild(h('div', 'pttl', isMobile() ? 'المحطة ١ — دوسي على العنصر وبعدين على ركنه في مثلث الاشتعال' : 'المحطة ١ — اسحبي كل عنصر على ركنه في مثلث الاشتعال'));
+    panel.appendChild(h('div', 'phint', isMobile() ? 'دوسي على الوقود والأكسجين والحرارة، وبعدين دوسي على ركنه في المثلث. جرّبي كمان تشيلي واحد منهم وتشوفي النار بتحصل له إيه.' : 'اسحبي الوقود والأكسجين والحرارة لمكانهم. جرّبي كمان تشيلي واحد منهم وتشوفي النار بتحصل له إيه.'));
 
     var wrap = h('div', 'pyramid-wrap');
     var pyr = h('div', 'pyramid flame-c');
@@ -350,7 +354,7 @@
       c.setAttribute('data-chip', s.kind);
       c.setAttribute('role', 'button');
       c.setAttribute('tabindex', '0');
-      c.setAttribute('title', 'اسحبي الكارت على ركنه في المثلث');
+      c.setAttribute('title', isMobile() ? 'دوسي على الكارت وبعدين على ركنه في المثلث' : 'اسحبي الكارت على ركنه في المثلث');
       chips.appendChild(c);
       chipEls[s.kind] = c;
     });
@@ -431,6 +435,7 @@
         selected = kind;
         Object.keys(chipEls).forEach(function (k) { chipEls[k].classList.remove('sel'); });
         el.classList.add('sel');
+if (isMobile()) return; /* موبايل: الاختيار بس، والتحطيم بالضغط على الركن */
         wrap.classList.add('dragging');
         ghost = el.cloneNode(true);
         ghost.classList.add('ghost');
