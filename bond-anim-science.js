@@ -133,8 +133,14 @@
     '.an-bond-overlay .an-bond-cap{background:rgba(9,34,27,.72);border-radius:10px;right:8px;left:8px;bottom:6px;}',
     '.an-bond-stage.an-bond-tight .an-bond-cap{font-size:11px;line-height:1.5;bottom:5px;right:6px;left:6px;}',
     '.an-bond.an-bond-fs{position:absolute;inset:0;max-width:none;margin:0;border-radius:0;overflow:hidden;',
-    'display:flex;flex-direction:column;padding:10px 12px;}',
-    '.an-bond.an-bond-fs .an-bond-stage{flex:1 1 auto;min-height:200px;}',
+    'display:flex;flex-direction:column;height:100%;min-height:0;padding:0;gap:0;box-sizing:border-box;}',
+    '.an-bond.an-bond-fs>*{flex:0 0 auto;min-height:0;min-width:0;}',
+    '.an-bond.an-bond-fs .an-bond-head{padding:8px 10px 0;}',
+    '.an-bond.an-bond-fs .an-bond-steps{padding:0 10px;}',
+    '.an-bond.an-bond-fs .an-bond-chips{padding:0 10px;}',
+    '.an-bond.an-bond-fs .an-bond-bar{padding:0 10px;}',
+    '.an-bond.an-bond-fs .an-bond-info{padding:6px 10px 8px;}',
+    '.an-bond.an-bond-fs .an-bond-stage{flex:1 1 auto;min-height:0;position:relative;}',
     '.an-bond.an-bond-fs:not(.an-bond-overlay) .an-bond-cap{display:none;}',
     '.an-bond-fscap{display:none;}',
     '.an-bond.an-bond-fs .an-bond-fscap{display:block;font-weight:700;color:var(--em3);margin:0 0 6px;line-height:1.7;}',
@@ -1385,6 +1391,7 @@
       var w, h, m;
       if (forced) {
         root.classList.add('an-bond-fs');
+        root.dataset.fsLayout = 'self';
         root.style.height = forced.h + 'px';
         wrap.style.height = '';
         root.classList.remove('an-bond-compact');
@@ -1395,6 +1402,10 @@
           root.classList.add('an-bond-compact');
           m = fsMeasure();
         }
+        if (m.h < 150) {
+          wrap.style.height = '150px';
+          m = fsMeasure();
+        }
         m.raw = raw;
         m.compact = root.classList.contains('an-bond-compact');
         w = forced.w;
@@ -1403,6 +1414,7 @@
       } else {
         root.classList.remove('an-bond-fs');
         root.classList.remove('an-bond-compact');
+        root.removeAttribute('data-fs-layout');
         root.style.height = '';
         wrap.style.height = '';
         var r = wrap.getBoundingClientRect();
