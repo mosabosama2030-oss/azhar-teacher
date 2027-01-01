@@ -83,6 +83,7 @@
   }
 
   function fit(el) {
+    unclampScene(el);
     var pad = 12;
     var availW = (el.clientWidth || window.innerWidth) - pad;
     var capH = el.__fsCapH || 0;
@@ -180,6 +181,21 @@
 
   /* حاوية المشهد في الملء مالهاش تطلع بره الشادر: بنقصّها على المساحة المتاحة
      (بعد ما الكابشن ياخد مساحته). بنحفظ القيم القديمة ونرجّعها عند الخروج. */
+  /* القص بيتشال قبل كل قياس: الطبقة اللي بتقيس حاوية المشهد بنفسها لازم تشوف
+     المساحة الحرة، مش القص اللي حطناه في اللفة اللي فاتت. */
+  function unclampScene(el) {
+    var save = el.__fsSceneSave;
+    if (!save) return;
+    var box = save[0];
+    if (box && box.__fsFix) {
+      for (var i = 0; i < box.__fsFix.length; i++) {
+        var k = box.__fsFix[i];
+        if (k[1]) box.style.setProperty(k[0], k[1], k[2] || ''); else box.style.removeProperty(k[0]);
+      }
+    }
+    el.__fsSceneSave = null;
+  }
+
   function clampScene(el, v, availH, availW) {
     var box = v.parentElement, save = el.__fsSceneSave;
     if (box && box !== el && !save) {
@@ -353,6 +369,10 @@
     setTimeout(function () { if (current === el) fit(el); }, 80);
     setTimeout(function () { if (current === el) fit(el); }, 400);
     setTimeout(function () { if (current === el) fit(el); }, 900);
+    /* بعض الطبقات بتربط مستمع 'azhar:fullscreen' بعد أول رسم، فالحدث الأول بيضيع
+       عليها وبتفضل على مقاس الكارت. بنعيد الإرسال مرتين بعد ما تكون جاهزة. */
+    setTimeout(function () { if (current === el) { fire(el, true); fit(el); } }, 700);
+    setTimeout(function () { if (current === el) { fire(el, true); fit(el); } }, 1500);
   }
 
   function exit() {
