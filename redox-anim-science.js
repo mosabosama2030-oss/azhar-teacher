@@ -446,6 +446,7 @@
     this.onWinResize = function () { self2.resize(self2.fsBox || undefined); };
     if (this.root) this.root.addEventListener('azhar:fullscreen', this.onFs);
     document.addEventListener('azhar:fullscreen', this.onFs);
+    window.addEventListener('azhar:fullscreen', this.onFs);
     window.addEventListener('resize', this.onWinResize);
 
     this.initAudio();
