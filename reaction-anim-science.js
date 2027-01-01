@@ -555,7 +555,7 @@
     '.an-rx-ct{font-size:9px;color:#9fb8ac;text-align:center;margin:0 0 5px;letter-spacing:.2px;}',
     '.an-rx-cr{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:2px 0;font-size:10px;color:#d5e8de;}',
     '.an-rx-cr b{font-size:11px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-weight:800;}',
-    '.an-rx-cr .nn{font-variant-numeric:tabular-nums;font-size:10.5px;}',
+    '.an-rx-cr .nn{font-variant-numeric:tabular-nums;font-size:10.5px;direction:ltr;unicode-bidi:isolate;}',
     '.an-rx-cr .eq{font-size:9px;color:#8fb0a1;}',
     '.an-rx-cr .ck{font-size:9px;color:#7fd39b;}',
     '.an-rx-cf{font-size:8.5px;color:#7f9b8e;text-align:center;margin-top:6px;line-height:1.5;}',
@@ -1310,13 +1310,13 @@
         if (before !== after) ok = false;
         var r = h('div', 'an-rx-cr');
         r.appendChild(h('b', null, s));
-        var nn = h('span', 'nn', arNum(before) + ' = ' + arNum(after));
+        var nn = h('span', 'nn', before + ' = ' + after);   /* أرقام ذرات في معادلة = لاتينية */
         r.appendChild(nn);
         r.appendChild(h('span', 'ck', before === after ? '✓' : '✗'));
         if (before !== after) r.style.color = '#f3b6a8';
         cntBody.appendChild(r);
         if (roll && !S.reduce && before === after && before > 0) {
-          nn.textContent = arNum(0) + ' = ' + arNum(0);
+          nn.textContent = '0 = 0';
           items.push({ el: nn, to: before, last: -1 });
         }
       });
@@ -1525,10 +1525,10 @@
         var ee = 1 - Math.pow(1 - pr, 3);
         S.roll.items.forEach(function (it) {
           var v = Math.round(it.to * ee);
-          if (v !== it.last) { it.last = v; it.el.textContent = arNum(v) + ' = ' + arNum(v); }
+          if (v !== it.last) { it.last = v; it.el.textContent = v + ' = ' + v; }
         });
         if (pr >= 1) {
-          S.roll.items.forEach(function (it) { it.el.textContent = arNum(it.to) + ' = ' + arNum(it.to); });
+          S.roll.items.forEach(function (it) { it.el.textContent = it.to + ' = ' + it.to; });
           S.roll = null;
         }
       }
@@ -1908,7 +1908,9 @@
       Object.keys(S.labels).forEach(function (key) {
         var l = S.labels[key];
         var lq = proj(l.x, l.y + (1 - l.alive) * 0.02, 0);
-        drawLabel(ctx, lq[0], Math.min(H - 10, lq[1]), l.t, l.alive);
+        /* التسمية ما تنزلش تحت بار الكابشن */
+        var lim = H - (capLayout().barH || 0) - 24;
+        drawLabel(ctx, lq[0], Math.min(lim, lq[1]), l.t, l.alive);
       });
 
       /* ---------- جزيئات صغيرة ---------- */
