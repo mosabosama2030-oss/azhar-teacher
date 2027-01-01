@@ -71,6 +71,30 @@ export function checkWiring(root) {
   return { problems, notes, counts: { lesson: [...all].filter((f) => FAMILIES[0].re.test(f)).length, lab: [...all].filter((f) => FAMILIES[1].re.test(f)).length, widget: [...all].filter((f) => FAMILIES[2].re.test(f)).length } };
 }
 
+
+/* بوابة الأشكال: كل مرجع src في data-figures-science.js لازم يلاقي ملفه في dist.
+   السبب: درس التدخين فضل ستة أسابيع بستة أشكال مكسورة لأن المرجع كان لمسار
+   مش موجود، والصور بتفشل كـload مش كـrequest فمفيش حاجة بتصرخ.
+   العلوم = فشل. باقي المواد = عدّ في الآخر بس (فيها ٨٣ مرجع ناقص معروف). */
+export function checkFigureRefs(root, distDir, failSubjects = ["science"]) {
+  const problems = [];
+  const counts = {};
+  const files = readdirSync(root).filter((f) => /^data-figures-[a-z0-9-]+\.js$/i.test(f));
+  for (const f of files) {
+    const subject = (f.match(/^data-figures-([a-z0-9-]+)\.js$/i) || [])[1] || f;
+    const src = readFileSync(join(root, f), "utf8");
+    const refs = new Set((src.match(/"(assets\/[^"]+\.(?:jpg|jpeg|png|webp|svg|gif))"/gi) || []).map((q) => q.slice(1, -1)));
+    let missing = 0;
+    for (const r of refs) {
+      if (existsSync(join(distDir, r))) continue;
+      missing++;
+      if (failSubjects.includes(subject)) problems.push({ file: f, subject, ref: r });
+    }
+    counts[subject] = { refs: refs.size, missing };
+  }
+  return { problems, counts };
+}
+
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const root = process.argv[2] ? process.argv[2] : dirname(dirname(fileURLToPath(import.meta.url)));
