@@ -2112,7 +2112,14 @@
       note.appendChild(p('azl-obs', 'رموز الحالة تُكتب صغيرة بعد الصيغة: (s) صلب، (l) سائل، (g) غاز، (aq) محلول مائي. والسهم ↑ يعني غازًا متصاعدًا، و↓ راسبًا، وΔ فوق السهم تعني التسخين، وdil تعني الحمض المخفف.'));
       note.appendChild(srcTag('كما هي مطبوعة في معادلات الكتاب ص٤–١١'));
       w.appendChild(note);
-      return w;
+      /* حفظ الرموز والصيغ (bond-anim-memory.js): بيركّب نفسه على أي حاوية
+         عليها data-an-chem-memory، فبنحطها جوه قسم لغة الكيمياء. */
+      var memHost = h('div');
+      memHost.setAttribute('data-an-chem-memory', '');
+      var wrap = h('div');
+      wrap.appendChild(w);
+      wrap.appendChild(memHost);
+      return wrap;
     });
 
     /* ٩ — الجدول الدوري */
