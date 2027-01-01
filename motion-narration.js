@@ -58,6 +58,18 @@
   };
 
   function sceneKey() {
+    /* مفتاح الدرس الحالي من بيانات الدروس نفسها: عنوان الصفحة → مفتاح الدرس.
+       الاعتماد على data-science-widget كان بيرجّع نفس المفتاح لكل الدروس. */
+    try {
+      var ft0 = document.getElementById('focus-title');
+      var L0 = window.LESSONS || {};
+      if (ft0) {
+        for (var k0 in L0) {
+          if (L0[k0] && L0[k0].title === ft0.textContent) return 'lesson:' + k0;
+        }
+      }
+      if (window.APP && window.APP.state && window.APP.state.lesson) return 'lesson:' + window.APP.state.lesson;
+    } catch (e00) {}
     /* التطبيق الحقيقي: الدرس كله صفحة واحدة في #focus-body وفيه معمل/ودجت علوم */
     try {
       var fb = document.getElementById('focus-body');
@@ -93,6 +105,17 @@
     if (key && key.indexOf('lesson:') === 0) {
       var lid = key.slice(7);
       var map = (S.data.lessons || {})[lid];
+      /* بيانات درس مفيهاش خريطة دروس: بنستخدم كل المشاهد بترتيبها. الملفات
+         بتتحط لكل درس لوحده (AZ_NARRATIONS)، فمفيش خطر إن مشهد درس يظهر في درس تاني. */
+      /* ملف الشرح بيخص درس واحد: لو خريطة الدروس مفتاحة بمفتاح تاني (زي
+         lesson-u1-l1)، بناخد مدخلها الوحيد بدل ما نرجّع فاضي. */
+      if (!map || !map.length) {
+        var lk = Object.keys(S.data.lessons || {});
+        if (lk.length === 1) map = S.data.lessons[lk[0]];
+      }
+      if ((!map || !map.length) && !(S.data.lessons && Object.keys(S.data.lessons).length)) {
+        map = (S.data.scenes || []).map(function (sc) { return sc.scene; });
+      }
       if (!map || !map.length) return out;   /* الدرس ده مالوش شرح مسجّل — منركّبش حاجة غلط */
       for (i = 0; i < map.length; i++) t = pushScene(out, S.scenes[map[i]], t);
       return out;
@@ -235,7 +258,17 @@
   function attach(opts) {
     opts = opts || {};
     styleOnce();
-    var data = opts.data || window.AZ_NARRATION;
+    /* سجل الشرح: كل درس له مدخله في AZ_NARRATIONS؛ AZ_NARRATION القديم يفضل شغال. */
+    var data = opts.data;
+    if (!data) {
+      var reg = window.AZ_NARRATIONS || {}, lid = null;
+      try {
+        var ft = document.getElementById('focus-title');
+        var L = window.LESSONS || {};
+        for (var k in L) { if (L[k] && ft && L[k].title === ft.textContent) { lid = k; break; } }
+      } catch (e1) {}
+      data = (lid && reg[lid]) || reg[window.AZ_NARRATION && window.AZ_NARRATION.lesson] || window.AZ_NARRATION;
+    }
     if (!data || !data.scenes) { try { console.warn('[narration] مفيش بيانات شرح'); } catch (e) {} return false; }
     S.data = data;
     S.base = opts.base || data.base || 'assets/audio/science-0-0/';
@@ -277,8 +310,26 @@
 
   /* كل ما المقطع يتغيّر: نوقف الصوت ونحمّل مشهده */
   var lastScene = null;
+  /* بيانات الشرح بتتغيّر مع الدرس: الملفات كلها في سجل AZ_NARRATIONS، فبنقرا
+     مدخل الدرس الحالي قبل ما نبني التايم لاين بدل ما نثبّت بيانات أول درس. */
+  function useData(lid) {
+    var reg = window.AZ_NARRATIONS || {};
+    var d = lid && reg[lid];
+    if (!d || d === S.data) return;
+    S.data = d;
+    S.base = d.base || S.base;
+    S.scenes = {};
+    for (var i = 0; i < (d.scenes || []).length; i++) S.scenes[d.scenes[i].scene] = d.scenes[i];
+    lastScene = null;
+  }
+
   function bindScene() {
     var load = function () {
+      try {
+        var ft1 = document.getElementById('focus-title'), L1 = window.LESSONS || {}, lid1 = null;
+        if (ft1) { for (var k1 in L1) { if (L1[k1] && L1[k1].title === ft1.textContent) { lid1 = k1; break; } } }
+        if (lid1) useData(lid1);
+      } catch (e9) {}
       var fb = document.getElementById('focus-body');
       var p = (fb && fb.querySelector('[data-science-lab],[data-science-widget]')) ? fb : document.querySelector('.player');
       if (p && p !== S.host) {
