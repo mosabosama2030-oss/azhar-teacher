@@ -80,7 +80,7 @@
       colorDur: NARR[11].dur * 1000
     };
   })();
-  var AUDIO_BASE = 'assets/audio/atom/';
+  var AUDIO_BASE = 'audio/atom/';
   var NARR_EL = 'Mg';   /* الشرح مكتوب لعنصر الماغنسيوم — الاسم والرمز والعدد لازم يطابقوه */
 
   function E(sym) {
@@ -348,11 +348,14 @@
     window.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
     document.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
     document.addEventListener('azhar:resize', function (ev) {
-      if (ev && ev.detail && +ev.detail.width > 40) self.onFullscreen(ev);
+      if (self.S.fs && ev && ev.detail && +ev.detail.width > 40) self.onFullscreen(ev);
       else self.resize();
     });
     window.addEventListener('azhar:resize', function (ev) {
-      if (ev && ev.detail && +ev.detail.width > 40) self.onFullscreen(ev);
+      /* المقاس اللي جاي في الحدث يتحسب ملء شاشة بس لو إحنا أصلاً في الملء.
+         بره الملء، أي resize معناه ارجع قيس من الحاوية — وإلا مقاس الكارت
+         العادي بيتلبس على إنه مقاس شاشة والكانفس ينكمش. */
+      if (self.S.fs && ev && ev.detail && +ev.detail.width > 40) self.onFullscreen(ev);
       else self.resize();
     });
     window.addEventListener('resize', function () { self.resize(); });
@@ -400,7 +403,9 @@
       var ct = this.cv.getBoundingClientRect();
       var inner = Math.max(0, ct.top - rt.top);
       var avail = Math.round(S.fs.h - Math.max(0, rt.top) - inner - 10);
-      if (avail < 260) avail = Math.round(S.fs.h * 0.6);
+      /* أرضية مطلقة: عمر الكانفس ما ينزل تحت ٢٦٠px في الملء، حتى لو
+         الحساب طلع أصغر بسبب هندسة غريبة أو حدث مقاس مش متوقع. */
+      if (avail < 260) avail = Math.max(260, Math.round(S.fs.h * 0.6));
       if (avail > S.fs.h) avail = S.fs.h;
       this.applySize(Math.round(S.fs.w), avail, 1.5);
       if (this.capEl) this.capEl.style.display = 'none';
@@ -410,6 +415,8 @@
     var w = Math.min(box.clientWidth || 320, 360);
     if (w < 40) w = 320;
     var size = Math.min(w, 340);
+    /* حماية من مقاس صغير: الكانفس عمره ما يقبل أقل من ٢٠٠px في المسار العادي */
+    if (size < 200) size = Math.min(Math.max(w, 200), 340);
     this.applySize(size, size, 2.5);
   };
 
