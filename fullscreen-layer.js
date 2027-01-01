@@ -50,12 +50,14 @@
     var box = { on: on, el: el,
                 width: (el.clientWidth || window.innerWidth) - pad,
                 height: (el.clientHeight || window.innerHeight) - pad };
+    /* الترتيب مهم: 'resize' العادي من غير تفاصيل بيتبعت الأول. لو راح آخر حاجة،
+       الطبقات اللي بتقرا e.detail بترجّع نفسها لوضع الكارت بعد ما كانت خدت مقاس
+       الملء (bond كانت بتقفل على 247px بسبب ده بالظبط). */
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
     try { el.dispatchEvent(new CustomEvent('azhar:fullscreen', { bubbles: true, detail: box })); } catch (e) {}
-    /* بعد قرار التخطيط: بعض الطبقات بتسمع azhar:resize مش الحدث التاني. */
     /* على العنصر بس: لما بنبعتها على window، e.target بيبقى window والطبقات
        اللي بتنده getComputedStyle(e.target) بترمي استثناء. */
     try { el.dispatchEvent(new CustomEvent('azhar:resize', { bubbles: true, detail: box })); } catch (e) {}
-    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
 
   /* المشهد الرئيسي جوه الكارت: أكبر canvas أو svg. */
