@@ -43,13 +43,18 @@
     (document.head || document.documentElement).appendChild(s);
   }
 
-  function fire(el, on) {
+  function fire(el, on, noSize) {
     /* بنبعت المساحة المتاحة جوه الحدث: الطبقة اللي بتعيد رسم الكانفس محتاجاها
-       عشان ترسم على المقاس الكبير مش على مقاسها القديم. */
+       عشان ترسم على المقاس الكبير مش على مقاسها القديم.
+       وعند الخروج مابنبعتش مقاس خالص (noSize): الطبقات بتقرا المقاس من الـDOM
+       بنفسها، ولو بعتنا ليها مقاس الكارت وقت الخروج (وهو لسه واخد مقاس الملء
+       من الكانفس المكبّر) بتفضل كبيرة، ولو بعتنا المقاس القديم بتحصل حلقة. */
     var pad = 12;
-    var box = { on: on, el: el,
-                width: (el.clientWidth || window.innerWidth) - pad,
-                height: (el.clientHeight || window.innerHeight) - pad };
+    var box = { on: on, el: el };
+    if (!noSize) {
+      box.width = (el.clientWidth || window.innerWidth) - pad;
+      box.height = (el.clientHeight || window.innerHeight) - pad;
+    }
     /* الترتيب مهم: 'resize' العادي من غير تفاصيل بيتبعت الأول. لو راح آخر حاجة،
        الطبقات اللي بتقرا e.detail بترجّع نفسها لوضع الكارت بعد ما كانت خدت مقاس
        الملء (bond كانت بتقفل على 247px بسبب ده بالظبط). */
@@ -329,6 +334,20 @@
   function enter(el) {
     if (current === el) return;
     if (current) exit();
+    /* سناب شوت لاين ستايل الكارت والكانفس قبل الملء: بنرجّعه بالحرف عند الخروج
+       بدل ما نسيب الطبقة تشوف مقاس الملء وهي راجعة. */
+    el.__fsSnap = [];
+    var snapNodes = [el];
+    var sv0 = el.querySelectorAll('canvas,svg');
+    for (var si = 0; si < sv0.length; si++) snapNodes.push(sv0[si]);
+    for (var ni = 0; ni < snapNodes.length; ni++) {
+      var nd = snapNodes[ni], st = nd.style, rows = [];
+      for (var pi = 0; pi < st.length; pi++) {
+        var pn = st[pi];
+        rows.push([pn, st.getPropertyValue(pn), st.getPropertyPriority(pn)]);
+      }
+      el.__fsSnap.push([nd, rows]);
+    }
     current = el;
     savedScroll = window.scrollY || document.documentElement.scrollTop || 0;
     try { history.pushState({ azhFs: 1 }, ''); } catch (e) {}
@@ -428,8 +447,19 @@
       vs[j].style.removeProperty('transform-origin');
       vs[j].style.removeProperty('will-change');
     }
+    /* رجّع اللاين ستايل زي ما كان بالحرف قبل ما الطبقات تقيس الـDOM. */
+    if (el.__fsSnap) {
+      for (var sn = 0; sn < el.__fsSnap.length; sn++) {
+        var node = el.__fsSnap[sn][0], rr = el.__fsSnap[sn][1], have = {};
+        for (var rj = 0; rj < rr.length; rj++) { have[rr[rj][0]] = 1; node.style.setProperty(rr[rj][0], rr[rj][1], rr[rj][2] || ''); }
+        var now = [];
+        for (var nj = 0; nj < node.style.length; nj++) now.push(node.style[nj]);
+        for (var nk = 0; nk < now.length; nk++) if (!have[now[nk]]) node.style.removeProperty(now[nk]);
+      }
+      el.__fsSnap = null;
+    }
     try { window.scrollTo(0, savedScroll); } catch (e) {}
-    fire(el, false);
+    fire(el, false, true);
   }
 
   /* زر الرجوع في أندرويد: أول ضغطة تقفل الملء، والتانية تسيب الصفحة.
