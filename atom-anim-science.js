@@ -346,6 +346,11 @@
     root.setAttribute('data-fs-cap-inside', '1');
     root.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
     window.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
+    document.addEventListener('azhar:fullscreen', function (ev) { self.onFullscreen(ev); });
+    document.addEventListener('azhar:resize', function (ev) {
+      if (ev && ev.detail && +ev.detail.width > 40) self.onFullscreen(ev);
+      else self.resize();
+    });
     window.addEventListener('azhar:resize', function (ev) {
       if (ev && ev.detail && +ev.detail.width > 40) self.onFullscreen(ev);
       else self.resize();
