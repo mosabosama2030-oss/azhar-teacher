@@ -95,6 +95,38 @@ export function checkFigureRefs(root, distDir, failSubjects = ["science"]) {
   return { problems, counts };
 }
 
+
+/* بوابة المعامل: ملف لاب محمّل ومش متوصّل في أي مكان = معمل بيتبعت ومش بيظهر.
+   المصادر اللي بتوصّل معمل: extraLabs في app.js، جدول LESSON_LABS في science-anims.js،
+   أو صفحة درس (lesson-*.js) بتحط له [data-science-lab]. index.html وbundle.mjs مش دليل:
+   بيذكروا اسم الملف مش إنه بيتركّب. */
+const PARKED_LABS = {
+  /* لاب مسجّل ومتوقّف عن التركيب بقرار: لسه فيه تاب (ص٩٨) هيترحّل لـlab-geotime وبعدها يتشال. */
+  "lab-geology": "parked until its ص٩٨ tab moves to lab-geotime",
+};
+
+export function checkLabMounts(root) {
+  const all = readdirSync(root);
+  const labs = all.filter((f) => /^lab-[a-z0-9-]+\.js$/i.test(f));
+  const sources = ["app.js", "science-anims.js"].concat(all.filter((f) => /^lesson-[a-z0-9-]+\.js$/i.test(f)));
+  const text = {};
+  for (const f of sources) if (existsSync(join(root, f))) text[f] = readFileSync(join(root, f), "utf8");
+  const problems = [];
+  const notes = [];
+  for (const f of labs) {
+    const id = f.replace(/\.js$/i, "");
+    /* ملفات مساعدة (زي lab-matter-visuals-b اللي بيسجّل رسّاماته في AzharScience.matterDraw
+       وlab-matter بيناديها) مش معامل ليها عنصر، فمش داخلة الفحص. */
+    const own = readFileSync(join(root, f), "utf8");
+    if (!/labs\[/.test(own)) { notes.push("not a mountable lab (no labs[] registration): " + f); continue; }
+    const where = Object.keys(text).filter((g) => text[g].includes(id));
+    if (where.length) continue;
+    if (PARKED_LABS[id]) notes.push("lab not mounted: " + id + " (" + PARKED_LABS[id] + ")");
+    else problems.push({ file: f, kind: "loaded but never mounted", detail: "not in app.js extraLabs, science-anims.js or any lesson page" });
+  }
+  return { problems, notes, labs: labs.length };
+}
+
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const root = process.argv[2] ? process.argv[2] : dirname(dirname(fileURLToPath(import.meta.url)));
