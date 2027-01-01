@@ -145,6 +145,34 @@
     try { localStorage.setItem(STORE, JSON.stringify({ v: 1, ok: s.ok })); } catch (e) { }
   }
 
+  /* أدلة من ص٩٨ — الاستنتاج من الدليل */
+  var EV = [
+    { text: 'جبال البحر الأحمر وجبل العوينات مكوّنة من صخور نارية (جرانيت) وصخور متحولة.',
+      opts: ['الجبال دي من أقدم أجزاء القشرة الأرضية، وصخورها اتكوّنت في أعماق الأرض',
+        'المنطقة كانت بحر قديم وبعدها ارتفعت',
+        'حصل انقراض جماعي مفاجئ في المنطقة'],
+      ans: 0,
+      why: 'الجرانيت بيتكوّن من تبرّد الصهارة، والمتحولة بتتكوّن بحرارة وضغط شديدين، فالنتيجة إن الصخور دي من أقدم اللي على الأرض (ص٩٨).' },
+    { text: 'غطاء من البازلت بيعلو الحجر الجيري في منطقة أبو رواش.',
+      opts: ['المنطقة كانت بيئة بحرية الأول، وبعدها حصل نشاط بركاني غطّى الصخور بالبازلت',
+        'المنطقة كانت صحرا على طول',
+        'البازلت اتكوّن من ترسيب أملاح البحر'],
+      ans: 0,
+      why: 'الحجر الجيري صخر رسوبي بيتكوّن غالبًا في قاع بحري، ووجود البازلت فوقه بيدل على نشاط بركاني حصل بعده (ص٩٨).' },
+    { text: 'حفريات بحرية موجودة على قمم جبال الهيمالايا.',
+      opts: ['الجبال كانت قاع بحر قديم وبعدها ارتفعت',
+        'الكائنات البحرية كانت عايشة على القمم',
+        'الحفريات وصلت القمم مع الرياح'],
+      ans: 0,
+      why: 'الحفريات البحرية مش بتتكوّن غير في قاع البحر، ووجودها على القمم معناه إن المكان كان بحر وبعدها ارتفع (ص٩٨).' },
+    { text: 'حفريات الديناصورات موجودة في طبقة محددة، وبعدها بتختفي تمامًا في الطبقات اللي فوقها.',
+      opts: ['انقراض جماعي مفاجئ بسبب كارثة زي نيزك أو تغيّر مناخي كبير',
+        'الديناصورات هاجرت لطبقة أعلى',
+        'الحفريات ما اتكوّنتش أصلًا في الطبقات العليا'],
+      ans: 0,
+      why: 'اختفاء الحفريات من طبقة لللي فوقها بيدل على انقراضها، والانقراض الجماعي حصل منذ نحو ٦٦ مليون سنة (ص٩٠ و٩٨).' }
+  ];
+
   function mount(root) {
     if (!root) return;
     if (!document.getElementById('azs-gt-css')) {
@@ -413,6 +441,61 @@
     });
     c5.appendChild(figs);
     box.appendChild(c5);
+
+    /* ---------------------- ٥ب) الدليل والاستنتاج ---------------------- */
+    var cEv = h('div', 'card');
+    var hEv = h('h3', null, 'الدليل والاستنتاج');
+    var pgEv = h('span', 'pg', 'ص ٩٨');
+    hEv.appendChild(document.createTextNode(' '));
+    hEv.appendChild(pgEv);
+    cEv.appendChild(hEv);
+    cEv.appendChild(h('p', 'sub',
+      'قدامك دليل من صخور مصر والعالم. اختار الاستنتاج اللي الدليل بيوصّلك ليه فعلًا.'));
+    var evWrap = h('div');
+    cEv.appendChild(evWrap);
+    box.appendChild(cEv);
+
+    var evi = 0, evSolved = false, evDone = 0;
+    function renderEv() {
+      evWrap.innerHTML = '';
+      var e = EV[evi];
+      evSolved = false;
+      evWrap.appendChild(h('div', 'q', ar(evi + 1) + ') ' + e.text));
+      var fb = h('div', 'fb');
+      e.opts.forEach(function (o, idx) {
+        var b = h('button', 'opt', o);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (evSolved) return;
+          if (idx === e.ans) {
+            evSolved = true;
+            b.className = 'opt ok';
+            fb.className = 'fb ok show';
+            fb.textContent = 'صح. ' + e.why;
+            evDone = Math.max(evDone, evi + 1);
+            progEv.textContent = 'حلّيت ' + ar(evDone) + ' من ' + ar(EV.length);
+          } else {
+            b.className = 'opt bad';
+            b.disabled = true;
+            fb.className = 'fb bad show';
+            fb.textContent = 'مش الاستنتاج الصح. اسأل نفسك: الدليل ده بيثبت إيه بالظبط؟';
+          }
+        });
+        evWrap.appendChild(b);
+      });
+      evWrap.appendChild(fb);
+      var nav = h('div', 'exnav');
+      var nb = h('button', 'btn', evi === EV.length - 1 ? 'إعادة من الأول' : 'الدليل اللي بعده');
+      nb.type = 'button';
+      nb.addEventListener('click', function () {
+        evi = evi === EV.length - 1 ? 0 : evi + 1;
+        renderEv();
+      });
+      var progEv = h('div', 'prog', 'حلّيت ' + ar(evDone) + ' من ' + ar(EV.length));
+      nav.appendChild(nb); nav.appendChild(progEv);
+      evWrap.appendChild(nav);
+    }
+    renderEv();
 
     /* ----------------------------- ٦) التمارين ----------------------------- */
     var c6 = h('div', 'card');
