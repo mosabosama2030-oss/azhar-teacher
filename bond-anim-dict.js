@@ -213,6 +213,8 @@
     '  border:1px solid rgba(0,0,0,.08);background:var(--em,#0c3a2d);color:var(--gold2,#efdca6);font-family:"Segoe UI",Tahoma,"Cairo",sans-serif;',
     '  font-size:12.5px;font-weight:800;line-height:1;letter-spacing:.2px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.26);',
     '  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;-webkit-tap-highlight-color:transparent;}',
+    '.an-bond-dict-fab.is-compact{width:44px;height:44px;padding:0;border-radius:50%;font-size:0;}',
+    '.an-bond-dict-fab.is-compact::before{content:"\\2697";font-size:20px;line-height:1;}',
     '.an-bond-dict-fab:active{transform:scale(.95);}',
     '.an-bond-dict-empty{font-size:13px;color:var(--dMuted);text-align:center;padding:18px 0;}',
     '.an-bond-dict-iso{direction:ltr;unicode-bidi:isolate;}',
@@ -309,7 +311,58 @@
     b.innerHTML = 'الجدول الدوري';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
     document.body.appendChild(b);
+    placeFab(b);
+    /* الشاشة بتتغيّر من غير إعادة تحميل، فالمكان بيتحسب تاني بعد أي رسم.
+       الشرط: مفيش أي عنصر تفاعلي تحت الزر. لو الـpill مش لاقي مكان، بيتحول دايرة 44×44. */
+    var t = null;
+    var reflow = function () {
+      if (root && root.getAttribute('data-open') === '1') return;
+      clearTimeout(t);
+      t = setTimeout(function () { placeFab(b); }, 80);
+    };
+    window.addEventListener('resize', reflow);
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(reflow).observe(document.body, { childList: true, subtree: true });
+    }
     return b;
+  }
+
+  /* يختار أقل مكان على الشمال مفيش تحته أي عنصر تفاعلي */
+  function placeFab(b) {
+    try {
+      var W = window.innerWidth, H = window.innerHeight;
+      var els = [].slice.call(document.querySelectorAll('button,a,[role=button],input,select,textarea,label,[onclick]'))
+        .filter(function (el) { return el !== b && !b.contains(el) && !el.closest('.an-bond-dict'); });
+      var rects = els.map(function (el) { return el.getBoundingClientRect(); });
+      var free = function (x, y, w, h) {
+        for (var i = 0; i < rects.length; i++) {
+          var r = rects[i];
+          if (!r.width || !r.height) continue;
+          if (!(r.right <= x || r.left >= x + w || r.bottom <= y || r.top >= y + h)) return false;
+        }
+        return true;
+      };
+      var tryFit = function (compact) {
+        b.classList.toggle('is-compact', compact);
+        var w = compact ? 44 : Math.ceil(b.offsetWidth || 111);
+        var h = compact ? 44 : Math.ceil(b.offsetHeight || 38);
+        for (var y = H - 44 - h; y >= Math.round(H * 0.30); y -= 4) {
+          for (var x = 10; x <= W - w - 10; x += 6) {
+            if (free(x, y, w, h)) {
+              b.style.left = x + 'px';
+              b.style.bottom = (H - y - h) + 'px';
+              return true;
+            }
+          }
+        }
+        return false;
+      };
+      if (!tryFit(false) && !tryFit(true)) {
+        b.classList.remove('is-compact');
+        b.style.left = '10px';
+        b.style.bottom = '88px';
+      }
+    } catch (e) {}
   }
 
   /* ---------------------------------------------------------------- عرض */
