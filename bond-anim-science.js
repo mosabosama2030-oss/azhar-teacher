@@ -21,6 +21,7 @@
 
   var NS = (window.AzharScience = window.AzharScience || { labs: {}, widgets: {}, anims: {} });
   if (!NS.anims) NS.anims = {};
+  if (!NS.labs) NS.labs = {};
   var API = (window.AzharBondAnim = window.AzharBondAnim || {});
 
   var ID = 'bond';
@@ -1298,6 +1299,7 @@
     wrap = h('div', 'an-bond-stage');
     cv = document.createElement('canvas');
     cv.className = 'an-bond-canvas';
+    cv.setAttribute('data-fs-noscale', '1');
     capEl = h('div', 'an-bond-cap');
     tipEl = h('div', 'an-bond-tip');
     wrap.appendChild(cv);
@@ -1805,20 +1807,25 @@
     }
   }
   document.addEventListener('azhar:fullscreen', function (e) { broadcastFs(e.detail, false); }, true);
+  window.addEventListener('azhar:fullscreen', function (e) { broadcastFs(e.detail, false); }, true);
+  document.addEventListener('azhar:resize', function (e) { broadcastFs(e.detail, true); }, true);
   window.addEventListener('azhar:resize', function (e) { broadcastFs(e.detail, true); }, true);
   window.addEventListener('resize', function () { broadcastFs(null, true); }, true);
 
   API.mount = function (root, opts) { return new Inst(root, opts); };
-  API.version = '2.2.0';
+  API.version = '2.3.0';
   API.audioBase = 'assets/audio/bond/';
   API.resizesOwnCanvas = true;
   API.stages = STAGES;
   API.elements = ELEMENTS;
   API.valOf = valOf;
-  NS.anims[ID] = { id: ID, title: 'التكافؤ والأيونات والروابط', mount: API.mount };
+  var LAB = { id: ID, title: 'التكافؤ والأيونات والروابط', mount: API.mount };
+  NS.anims[ID] = LAB;
+  NS.labs['bond-anim'] = LAB;
+  NS.labs[ID] = LAB;
 
   function auto() {
-    var sel = '[data-science-anim="' + ID + '"],[data-bond-anim]';
+    var sel = '[data-science-anim="' + ID + '"],[data-bond-anim],[data-science-lab="bond-anim"]';
     var nodes = document.querySelectorAll(sel);
     for (var i = 0; i < nodes.length; i++) {
       if (!nodes[i].getAttribute('data-an-bond-done')) {
@@ -1837,8 +1844,8 @@
         for (var j = 0; j < add.length; j++) {
           var n = add[j];
           if (n.nodeType === 1 && n.getAttribute) {
-            if (n.getAttribute('data-science-anim') === ID || n.hasAttribute('data-bond-anim')) auto();
-            else if (n.querySelector && n.querySelector('[data-science-anim="' + ID + '"]')) auto();
+            if (n.getAttribute('data-science-anim') === ID || n.hasAttribute('data-bond-anim') || n.getAttribute('data-science-lab') === 'bond-anim') auto();
+            else if (n.querySelector && n.querySelector('[data-science-anim="' + ID + '"],[data-science-lab="bond-anim"]')) auto();
           }
         }
       }
