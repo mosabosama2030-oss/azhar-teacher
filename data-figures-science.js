@@ -369,6 +369,10 @@ window.FIGURES["science"] = {
    "caption": "شكل (٢): انتقال المادة الوراثية من الآباء إلى الأبناء"
   },
   {
+   "src": "assets/figures/science/science-2-0-03.jpg",
+   "caption": "شكل (٦): الصفات المتضادة في نبات البازلاء — ص٦٩"
+  },
+  {
    "src": "assets/figures/science/science-2-0-04.jpg",
    "caption": "شكل (٣): الجين والأليلات المتنوعة لصفة لون العين ولون الشعر"
   },
@@ -382,7 +386,7 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-2-0-07.jpg",
-   "caption": "مربع بانيت لتوارث صفتين"
+   "caption": "جدول (٤): مربع بانيت لصفة واحدة (Yy × Yy) — ص٧٠"
   },
   {
    "src": "assets/figures/science/science-2-0-08.jpg",
@@ -390,19 +394,19 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-2-0-09.jpg",
-   "caption": "شكل (٩): تزاوج فردين هجينين RrYy × RrYy"
+   "caption": "شكل (٩): تزاوج فردين هجينين RrYy × RrYy — الجيل الأول F₁ — ص٧١"
   },
   {
    "src": "assets/figures/science/science-2-0-10.jpg",
-   "caption": "جدول بانيت لتوارث صفتين معًا"
+   "caption": "شكل (٩): مربع بانيت لتوارث صفتين معًا (RrYy × RrYy) — ص٧١"
   },
   {
    "src": "assets/figures/science/science-2-0-11.jpg",
-   "caption": "جدول رموز الأليلات والصفات الوراثية"
+   "caption": "جدول (٧): رموز أليلات طول الساق ولون القرون — ص٧٢"
   },
   {
    "src": "assets/figures/science/science-2-0-12.jpg",
-   "caption": "شكل (١١): انتقال الأمراض الوراثية"
+   "caption": "شكل (١٠): تنوع الصفات الوراثية لدى البشر — ص٧٢"
   },
   {
    "src": "assets/figures/science/science-2-0-13.jpg",
@@ -414,7 +418,11 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-2-0-15.jpg",
-   "caption": "تنوع الصفات الوراثية بين الأبناء"
+   "caption": "شكل (١١): انتقال الأمراض الوراثية — ص٧٢"
+  },
+  {
+   "src": "assets/figures/science/science-2-0-16.jpg",
+   "caption": "شكل (٧): مثال على القانون الأول لمندل — ص٦٩"
   }
  ],
  "science:2:1": [
