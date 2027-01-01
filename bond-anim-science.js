@@ -1267,6 +1267,7 @@
     /* ---------------------------- بناء الواجهة ---------------------------- */
     root.className = (root.className ? root.className + ' ' : '') + 'an-bond' + (opts.overlay ? ' an-bond-overlay' : '');
     root.setAttribute('data-fs-cap-inside', '1');
+    root.setAttribute('data-an-bond-done', '1');
     root.innerHTML = '';
 
     var head = h('div', 'an-bond-head');
@@ -1434,13 +1435,25 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       paint();
     }
-    function onFs(e) {
-      var d = e && e.detail;
-      forced = (d && d.width && d.height) ? { w: Math.round(d.width), h: Math.round(d.height) } : null;
+    /* الحدث ممكن ييجي على حاوية اتعاد بناؤها، فبنسمعه على document وwindow
+       وبنوزّعه على كل النسخ الشغالة، مش على root بس. */
+    function onFs(d, isResize) {
+      d = d || {};
+      var has = !!(d.width && d.height);
+      if (window.AZAN_DEBUG) console.log('[bond] fs event', JSON.stringify(d), 'resize=' + !!isResize);
+      if (isResize && !forced) { fit(); return; }
+      if (d.on === false || !has) { forced = null; fit(); return; }
+      forced = { w: Math.round(d.width), h: Math.round(d.height) };
       fit();
+      requestAnimationFrame(function () { requestAnimationFrame(fit); });
     }
-    root.addEventListener('azhar:fullscreen', onFs);
-    window.addEventListener('azhar:resize', onFs);
+    var api = {
+      fs: function (d, isResize) { if (root.isConnected) onFs(d, isResize); },
+      refit: function () { if (root.isConnected) fit(); }
+    };
+    LIVE.push(api);
+    this._fs = api.fs;
+    this._fit = api.refit;
 
     /* ------------------------------ الرسم -------------------------------- */
     function paint() {
@@ -1764,6 +1777,7 @@
     this.ownsCanvas = true;
     this.setFullscreen = function (w, h) { forced = (w && h) ? { w: Math.round(w), h: Math.round(h) } : null; fit(); };
     this.setAudioBase = function (b) { auBase = b; };
+    this.metrics = function () { return fsMetrics; };
     this.audioOn = function () { return auOn && !!au; };
     this.restart = function () { setStage(0, true); };
     this.destroy = function () {
@@ -1771,9 +1785,7 @@
       stopAudio();
       root.removeEventListener('click', onFirstGesture);
       root.removeEventListener('touchstart', onFirstGesture);
-      root.removeEventListener('azhar:fullscreen', onFs);
-      window.removeEventListener('azhar:resize', onFs);
-      window.removeEventListener('resize', fit);
+      for (var li = LIVE.length - 1; li >= 0; li--) if (LIVE[li] === api) LIVE.splice(li, 1);
       document.removeEventListener('visibilitychange', onVis);
       if (io) io.disconnect();
       if (ro) ro.disconnect();
@@ -1786,6 +1798,16 @@
   }
 
   /* ------------------------------ التسجيل ------------------------------- */
+  var LIVE = [];
+  function broadcastFs(detail, isResize) {
+    for (var i = 0; i < LIVE.length; i++) {
+      try { LIVE[i].fs(detail, isResize); } catch (e) {}
+    }
+  }
+  document.addEventListener('azhar:fullscreen', function (e) { broadcastFs(e.detail, false); }, true);
+  window.addEventListener('azhar:resize', function (e) { broadcastFs(e.detail, true); }, true);
+  window.addEventListener('resize', function () { broadcastFs(null, true); }, true);
+
   API.mount = function (root, opts) { return new Inst(root, opts); };
   API.version = '2.2.0';
   API.audioBase = 'assets/audio/bond/';
