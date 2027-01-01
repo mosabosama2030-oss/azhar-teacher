@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { checkWiring } from "./check-wiring.mjs";
+import { checkWiring, checkFigureRefs } from "./check-wiring.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const htmlPath = process.argv[2] ? process.argv[2] : join(root, "dist", "AzharTeacher-offline.html");
@@ -137,6 +137,32 @@ try {
   }
 } catch (e) {
   console.error("\nFAIL: wiring check crashed: " + e.message);
+  failed = true;
+}
+
+/* بوابة الأشكال: العلوم بس بتفشّل، وباقي المواد بيتطبع عدّها */
+try {
+  const figs = checkFigureRefs(root, join(root, "dist"));
+  const others = Object.keys(figs.counts).filter((s) => s !== "science").sort();
+  if (figs.problems.length) {
+    console.error("\nFAIL: figure references with no file in dist (" + figs.problems.length + "):");
+    for (const p of figs.problems.slice(0, 20)) console.error("  - " + p.ref);
+    if (figs.problems.length > 20) console.error("  ... and " + (figs.problems.length - 20) + " more");
+    failed = true;
+  } else {
+    const sc = figs.counts.science || { refs: 0, missing: 0 };
+    console.log("OK: every science figure reference resolves in dist (" + sc.refs + " refs, 0 missing).");
+  }
+  const otherMiss = others.reduce((n, s) => n + (figs.counts[s].missing || 0), 0);
+  if (otherMiss) {
+    console.log("note: other subjects still have " + otherMiss + " figure refs with no file (not failing):");
+    for (const s of others) {
+      const c = figs.counts[s];
+      if (c.missing) console.log("  - " + s + ": " + c.missing + " of " + c.refs);
+    }
+  }
+} catch (e) {
+  console.error("\nFAIL: figure check crashed: " + e.message);
   failed = true;
 }
 
