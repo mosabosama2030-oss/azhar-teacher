@@ -9,7 +9,7 @@
      <div data-science-widget="lesson-u1-l3"></div>
    أو: AzharScience.widgets['lesson-u1-l3'].mount(el)
 
-   كل نص علمي هنا من الكتاب نفسه (ص١٦–٢٤). الشرح المبسّط والأمثلة بتتقرا من
+   كل نص علمي هنا من الكتاب نفسه (ص٢٥–٣٣). الشرح المبسّط والأمثلة بتتقرا من
    data-explain-science.js وdata-examples-science.js وقت العرض، مش مكتوبة هنا.
    ===================================================================== */
 (function () {
@@ -147,7 +147,7 @@
     if (!E) return null;
     var s = h('section', 'azpg3-sec');
     var head = h('div', 'azpg3-h');
-    head.appendChild(h('div', 'k', ar(12)));
+    head.appendChild(h('div', 'k', ar(13)));
     head.appendChild(h('h2', null, 'نفس الدرس بكلام أبسط'));
     head.appendChild(h('div', 'tag', 'من data-explain-science.js'));
     s.appendChild(head);
@@ -177,7 +177,7 @@
     if (!X.length) return null;
     var s = h('section', 'azpg3-sec');
     var head = h('div', 'azpg3-h');
-    head.appendChild(h('div', 'k', ar(13)));
+    head.appendChild(h('div', 'k', ar(14)));
     head.appendChild(h('h2', null, 'من الحياة'));
     head.appendChild(h('div', 'tag', 'أمثلة من يوم الطالبة'));
     s.appendChild(head);
@@ -192,7 +192,7 @@
   function buildLab(app) {
     var s = h('section', 'azpg3-sec');
     var head = h('div', 'azpg3-h');
-    head.appendChild(h('div', 'k', ar(14)));
+    head.appendChild(h('div', 'k', ar(15)));
     head.appendChild(h('h2', null, 'التفاعل والخطوات'));
     head.appendChild(h('div', 'tag', 'ص٢٥–٣٣'));
     s.appendChild(head);
