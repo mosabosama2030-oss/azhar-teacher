@@ -27,6 +27,19 @@
     window.__AZHAR_SHUFFLED = true;
     var QZ = window.QUIZZES || {}, n = 0;
     if (QZ.highlevel && !QZ.advanced) { QZ.advanced = QZ.highlevel; delete QZ.highlevel; }
+    /* مفتاح مطبَّع للسؤال: من غير تشكيل ولا ترقيم ولا فروق رسم الحروف، وبنقارن بيه
+       على كل البنوك مش جوه المادة الواحدة، عشان نفس السؤال اللي جاي من بنكين
+       (english و english_old مثلًا) ما يتعدّش مرتين. */
+    var seenNorm = {}, dropLog = {}, dropTotal = 0;
+    function normQ(t) {
+      return String(t || '')
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+        .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+        .replace(/\u0649/g, '\u064A')
+        .replace(/\u0629/g, '\u0647')
+        .replace(/[^\p{L}\p{N}]+/gu, '')
+        .toLowerCase();
+    }
     Object.keys(QZ).forEach(function (k) {
       var c = AZHAR_CANON[k];
       if (c) { QZ[k].title = c[0]; QZ[k].source = c[1]; }
@@ -40,6 +53,9 @@
         }
         if (seenQ[q.q]) return;
         seenQ[q.q] = 1;
+        var nk = normQ(q.q);
+        if (nk && seenNorm[nk]) { dropLog[k] = (dropLog[k] || 0) + 1; dropTotal++; return; }
+        if (nk) seenNorm[nk] = k;
         keep.push(q);
         var correct = q.options[q.answer], a = q.options.slice(), i, j, t;
         for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -47,6 +63,7 @@
       });
       QZ[k].questions = keep;
     });
+    window.__AZHAR_DEDUP = { total: dropTotal, perSubject: dropLog };
     return n;
   };
 
