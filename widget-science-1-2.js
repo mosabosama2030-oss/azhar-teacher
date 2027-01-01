@@ -1,16 +1,17 @@
 /* =====================================================================
-   widget-science-1-2 — ودجت داخل شاشة الدرس
+   widget-science-1-2 — ودجت داخل شاشة الدرس (نسخة الخطوات المتسلسلة)
    الدرس: science:1:2 «القوى الكهربية والمغناطيسية» (الوحدة الثانية — ص٥٤–٦٤)
-   الفكرة الأساسية: قوة المغناطيس الكهربي تزيد بعدد لفات الملف وبشدة التيار
-   وبوجود قلب من الحديد المطاوع.
+   الفكرة الأساسية: الحفرية إيه، وفين بتتحفظ، وأنواعها، وإزاي بنقرأ منها الزمن.
+   كل خطوة ليها كابشن نصي ثابت (cap) — سكربت الصوت بيتبني على نفس الكابشن.
    الاستخدام: <div data-science-widget="widget-science-1-2"></div>
-   المصدر: كتاب العلوم — الثالث الإعدادي — الترم الأول — ص٥٥–٥٨
+   المصدر: كتاب العلوم — الثالث الإعدادي — الترم الأول — ص٥٤–٦٢
    ===================================================================== */
 (function () {
   'use strict';
   var NS = (window.AzharScience = window.AzharScience || { labs: {}, widgets: {} });
   if (!NS.widgets) NS.widgets = {};
   var ID = 'widget-science-1-2';
+  var FIG = 'assets/figures/science/';
 
   function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
 
@@ -22,45 +23,80 @@
     '.azw-12 .tag{background:#f7f4ec;border:1px solid #e6e1d3;color:#0c3a2d;font-size:11px;padding:3px 9px;border-radius:999px;}',
     '.azw-12 .ttl{font-weight:700;font-size:15px;color:#0c3a2d;}',
     '.azw-12 .sb{font-size:12px;color:#6c7c74;margin:2px 0 12px;line-height:1.7;}',
-    '.azw-12 .ctl{background:#f7f4ec;border:1px solid #e6e1d3;border-radius:14px;padding:10px 12px;}',
-    '.azw-12 .ctl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#15523f;margin-bottom:8px;}',
-    '.azw-12 .ctl output{color:#c8a53c;font-variant-numeric:tabular-nums;}',
-    '.azw-12 input[type=range]{width:100%;accent-color:#15523f;}',
-    '.azw-12 .core{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:#15523f;}',
-    '.azw-12 .board{margin-top:12px;background:linear-gradient(180deg,#0b2f25,#0c3a2d);border-radius:14px;padding:14px;',
-    'display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:130px;}',
-    '.azw-12 .coil{position:relative;width:96px;height:88px;flex:0 0 auto;}',
-    '.azw-12 .coil i{position:absolute;left:4px;width:66px;height:16px;border:4px solid #c8a53c;border-radius:50%;background:transparent;opacity:.95;}',
-    '.azw-12 .corebar{position:absolute;left:22px;top:6px;bottom:6px;width:12px;border-radius:4px;background:#9aa7a1;transition:background .3s;}',
-    '.azw-12 .compass{width:74px;height:74px;border-radius:50%;background:#f7f4ec;border:3px solid rgba(255,255,255,.6);',
-    'position:relative;flex:0 0 auto;}',
-    '.azw-12 .needle{position:absolute;left:50%;top:50%;width:3px;height:30px;background:#b4452f;border-radius:2px;',
-    'transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);transition:transform .35s;}',
-    '.azw-12 .needle:after{content:"";position:absolute;left:0;top:100%;width:3px;height:14px;background:#2f7d5d;border-radius:2px;}',
-    '.azw-12 .kv{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}',
-    '.azw-12 .k{flex:1 1 30%;background:#f7f4ec;border:1px solid #e6e1d3;border-radius:12px;padding:8px;text-align:center;}',
-    '.azw-12 .k b{display:block;font-size:15px;color:#0c3a2d;}',
-    '.azw-12 .k span{font-size:11px;color:#6c7c74;}',
-    '.azw-12 .note{font-size:12px;color:#6c7c74;line-height:1.85;margin-top:10px;}',
-    '.azw-12 .q{margin-top:14px;border-top:1px dashed #e6e1d3;padding-top:12px;}',
-    '.azw-12 .qt{font-size:13.5px;font-weight:700;line-height:1.7;margin-bottom:9px;}',
-    '.azw-12 .opt{display:block;width:100%;text-align:right;border:1px solid #e6e1d3;background:#f7f4ec;border-radius:12px;',
-    'padding:9px 11px;margin-bottom:7px;font-size:13px;font-family:inherit;cursor:pointer;color:#12211b;}',
-    '.azw-12 .opt:hover{background:#fff;}',
-    '.azw-12 .opt.ok{background:#2f7d5d;border-color:#2f7d5d;color:#fff;}',
-    '.azw-12 .opt.bad{background:#fbe9e5;border-color:#b4452f;color:#b4452f;}',
-    '.azw-12 .qf{display:none;font-size:12.5px;line-height:1.8;border-radius:12px;padding:10px 12px;margin-top:4px;}',
-    '.azw-12 .qf.show{display:block;}',
-    '.azw-12 .qf.ok{background:#eef7f2;border:1px solid #cbe7d9;color:#1d5b43;}',
-    '.azw-12 .qf.bad{background:#fdf1ee;border:1px solid #f2d3cb;color:#8e3a28;}',
-    '.azw-12 .src{font-size:11px;color:#6c7c74;margin-top:8px;}'
+    '.azw-12 .dots{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 12px;}',
+    '.azw-12 .dot{flex:1 1 14px;height:6px;border-radius:999px;background:#eae4d6;}',
+    '.azw-12 .dot.done{background:#9ecfb6;}',
+    '.azw-12 .dot.now{background:#0c3a2d;}',
+    '.azw-12 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}',
+    '.azw-12 .chip{font:inherit;font-size:11.5px;border:1px solid #e6e1d3;background:#fbf9f3;color:#0c3a2d;',
+    'border-radius:999px;padding:4px 10px;cursor:pointer;line-height:1.4;}',
+    '.azw-12 .chip.on{background:#0c3a2d;border-color:#0c3a2d;color:#fff;}',
+    '.azw-12 .panel{border:1px solid #e6e1d3;border-radius:14px;overflow:hidden;background:#fcfbf7;}',
+    '.azw-12 .fig{width:100%;max-height:230px;object-fit:contain;background:#f2efe6;display:block;}',
+    '.azw-12 .body{padding:12px 13px 14px;}',
+    '.azw-12 .st{font-weight:700;font-size:14px;color:#0c3a2d;margin-bottom:6px;line-height:1.6;}',
+    '.azw-12 .pg{font-size:11px;color:#8a8574;font-weight:400;}',
+    '.azw-12 .cap{font-size:12.5px;line-height:1.95;color:#26352d;background:#f7f4ec;border:1px solid #e6e1d3;',
+    'border-radius:12px;padding:10px 12px;margin-top:8px;}',
+    '.azw-12 .cap b{color:#0c3a2d;}',
+    '.azw-12 .note{font-size:12px;line-height:1.85;color:#5a4a1e;background:#fdf6e3;border:1px solid #e6d29a;',
+    'border-radius:12px;padding:9px 11px;margin-top:8px;}',
+    '.azw-12 .nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}',
+    '.azw-12 .btn{font:inherit;font-size:13px;border-radius:12px;padding:9px 16px;cursor:pointer;border:1px solid #0c3a2d;',
+    'background:#0c3a2d;color:#fff;line-height:1.4;}',
+    '.azw-12 .btn.ghost{background:#fff;color:#0c3a2d;}',
+    '.azw-12 .btn[disabled]{background:#cfd8d3;border-color:#cfd8d3;cursor:not-allowed;}',
+    '.azw-12 .src{font-size:11px;color:#6c7c74;margin-top:10px;}'
   ].join('');
 
+  /* كل خطوة: chip (اختيار سريع) + st (عنوان الخطوة) + cap (الكابشن الثابت) */
+  var STEPS = [
+    { chip: 'خردة الحديد', st: 'المغناطيس الكهربي بيرفع الحديد', page: 'ص ٥٤', fig: 'science-1-2-01.jpg',
+      cap: 'آلة نقل الخردة بتستخدم مغناطيس كهربي قوي بيرفع الحديد، ولما التيار ينقطع الحديد بيقع تاني.',
+      note: 'المغناطيس هنا شغال بالكهرباء، مش مغناطيس دائم.' },
+    { chip: 'تجربة أورستد', st: 'أورستد: التيار بيعمل مجال', page: 'ص ٥٥', fig: 'science-1-2-02.jpg',
+      cap: 'أورستد لاحظ إن مرور تيار كهربي في سلك بينتج مجال مغناطيسي حواليه، والدليل إن إبرة البوصلة بتنحرف.',
+      note: 'الانحراف ده حصل من غير أي لمس، يعني فيه أثر وصل من بعيد.' },
+    { chip: 'المجال المغناطيسي', st: 'المجال المغناطيسي حوالين السلك', page: 'ص ٥٥', fig: 'science-1-2-02.jpg',
+      cap: 'المجال المغناطيسي منطقة بتظهر فيها قوة المغناطيس أو قوة التيار، وبيتمثل بخطوط المجال.',
+      note: 'شكل الخطوط بيقولنا اتجاه المجال وقوته.' },
+    { chip: 'تركيب المغناطيس', st: 'تركيب المغناطيس الكهربي', page: 'ص ٥٦', fig: 'science-1-2-03.jpg',
+      cap: 'المغناطيس الكهربي سلك نحاسي معزول ملفوف حول قلب من الحديد المطاوع، والقلب بيتمغنط بمرور التيار.',
+      note: 'ولما التيار يتقطع، القلب بيفقد مغنطته على طول.' },
+    { chip: 'قوة المغناطيس', st: 'إيه اللي بيقوّي المغناطيس الكهربي', page: 'ص ٥٧', fig: 'science-1-2-03.jpg',
+      cap: 'قوة المغناطيس الكهربي بتزيد بزيادة عدد لفات الملف، وبزيادة شدة التيار، وباستخدام الحديد المطاوع كقلب.',
+      note: 'وفي تجربة الدبابيس، القوة بتتقاس بعدد الدبابيس اللي بيشيلها.' },
+    { chip: 'الحديد المطاوع', st: 'ليه القلب من حديد مطاوع', page: 'ص ٥٧', fig: 'science-1-2-03.jpg',
+      cap: 'القلب بيتصنع من الحديد المطاوع لأنه بيكتسب المغنطة ويفقدها بسهولة، فالمغناطيس الكهربي مغناطيس مؤقت.',
+      note: 'لو القلب فضل مغنط لفترة طويلة، الجهاز مش هيتحكم فيه.' },
+    { chip: 'الجرس', st: 'تطبيق: الجرس الكهربائي', page: 'ص ٥٨', fig: null,
+      cap: 'في الجرس الكهربائي، الضغط على الزر بيمغنط القلب فيجذب الشريحة وتضرب المطرقة الناقوس، ولحظتها الدائرة بتتفتح.',
+      note: 'الفتح والقفل المتكرر هو اللي بيعمل صوت الجرس المتصل.' },
+    { chip: 'سلك في مجال', st: 'القوة على سلك يمر به تيار', page: 'ص ٥٨', fig: 'science-1-2-05.jpg',
+      cap: 'سلك مستقيم بيمر بيه تيار وموضوع عموديًا على اتجاه مجال مغناطيسي بيتأثر بقوة مغناطيسية في اتجاه معين.',
+      note: 'ولو عكسنا اتجاه التيار، اتجاه القوة بيتعكس معاه.' },
+    { chip: 'تركيب المحرك', st: 'تركيب المحرك الكهربي', page: 'ص ٥٩', fig: 'science-1-2-06.jpg',
+      cap: 'المحرك الكهربي ملف من سلك نحاسي معزول قابل للدوران بين قطبي مغناطيس دائم قوي على شكل حرف U.',
+      note: 'وطرفي الملف بيتصلوا بالمصدر عن طريق فرشتين.' },
+    { chip: 'ليه بيدور', st: 'عزم الازدواج بيلف الملف', page: 'ص ٥٩', fig: 'science-1-2-07.jpg',
+      cap: 'القوة المغناطيسية بتتولد على الضلعين الطوليين للملف، والقوتان متساويتان ومتضادتان ومختلفتان في خط العمل، فبيدور.',
+      note: 'وده اسمه عزم الازدواج، ونفس الفكرة في مقود السيارة.' },
+    { chip: 'تحويل الطاقة', st: 'المحرك بيحوّل الطاقة', page: 'ص ٦٠', fig: 'science-1-2-06.jpg',
+      cap: 'المحرك الكهربي بيحوّل الطاقة الكهربية لطاقة حركية، وبيستخدم في الخلاطات والمراوح والغسالات والسيارات.',
+      note: 'كل جهاز فيه موتور، جواه نفس الفكرة دي.' },
+    { chip: 'المولد', st: 'المولد: حركة بتنتج كهرباء', page: 'ص ٦١', fig: 'science-1-2-10.jpg',
+      cap: 'إدارة ملف بين قطبي المغناطيس بتخلي الملف يقطع خطوط المجال، فتتولد قوة دافعة كهربية، وبتزيد بزيادة السرعة.',
+      note: 'المحرك بياخد كهرباء ويدّي حركة، والمولد بياخد حركة ويدّي كهرباء.' },
+    { chip: 'التيار المتردد', st: 'التيار المتردد من المولد', page: 'ص ٦٢', fig: 'science-1-2-12.jpg',
+      cap: 'المولدات في محطات توليد الطاقة بتنتج تيار متردد، وميزته إنه ينفع ينقل لمسافات دون فقد يُذكر في الطاقة.',
+      note: 'وبينفع يتحوّل لتيار مستمر لما نحتاجه.' }
+  ];
+
   var Q = {
-    q: 'إيه اللي يزوّد قوة المغناطيس الكهربي؟',
-    opts: ['زيادة عدد لفات الملف', 'تقليل شدة التيار', 'إزالة قلب الحديد المطاوع'],
+    q: 'إيه اللي بيحصل للمغناطيس الكهربي لما التيار يتقطع؟',
+    opts: ['القلب بيفقد مغنطته لأنه حديد مطاوع', 'القلب بيفضل مغناطيس دائم', 'القوة بتزيد مع الوقت'],
     ans: 0,
-    why: 'قوة المغناطيس الكهربي تزيد بزيادة عدد اللفات، وبزيادة شدة التيار، وبوجود قلب من الحديد المطاوع (ص٥٥–٥٦).'
+    why: 'القلب من الحديد المطاوع بيكتسب المغنطة ويفقدها بسهولة، فالمغناطيس الكهربي مغناطيس مؤقت (ص٥٦–٥٧).'
   };
 
   function mount(root) {
@@ -72,90 +108,92 @@
     var box = h('div', 'azw-12');
 
     var hd = h('div', 'hd');
-    hd.appendChild(h('span', 'tag', 'تفاعل سريع'));
-    hd.appendChild(h('span', 'ttl', 'قوة المغناطيس الكهربي'));
+    hd.appendChild(h('span', 'tag', 'خطوات متسلسلة'));
+    hd.appendChild(h('span', 'ttl', 'السجل الحفري خطوة بخطوة'));
     box.appendChild(hd);
-    box.appendChild(h('div', 'sb', 'زوّد لفات الملف أو غيّر القلب الحديدي، وشوف إبرة البوصلة بتتحرك قد إيه.'));
+    box.appendChild(h('div', 'sb', 'امشي على الخطوات بالترتيب، وكل خطوة فيها شكل من الكتاب وكابشن بيشرحها.'));
 
-    var ctl = h('div', 'ctl');
-    var lab = h('label');
-    lab.appendChild(h('span', null, 'عدد لفات الملف'));
-    var out = h('output', null, '١٠');
-    lab.appendChild(out);
-    var rng = document.createElement('input');
-    rng.type = 'range'; rng.min = '2'; rng.max = '30'; rng.step = '1'; rng.value = '10';
-    ctl.appendChild(lab); ctl.appendChild(rng);
+    var dots = h('div', 'dots');
+    var dotEls = [];
+    STEPS.forEach(function () { var d = h('div', 'dot'); dotEls.push(d); dots.appendChild(d); });
+    box.appendChild(dots);
 
-    var coreWrap = h('div', 'core');
-    var chk = document.createElement('input');
-    chk.type = 'checkbox'; chk.checked = true;
-    coreWrap.appendChild(chk);
-    coreWrap.appendChild(h('span', null, 'قلب من الحديد المطاوع داخل الملف'));
-    ctl.appendChild(coreWrap);
-    box.appendChild(ctl);
+    var chips = h('div', 'chips');
+    var chipEls = [];
+    STEPS.forEach(function (s, i) {
+      var c = h('button', 'chip', s.chip);
+      c.type = 'button';
+      c.addEventListener('click', function () { go(i); });
+      chipEls.push(c);
+      chips.appendChild(c);
+    });
+    box.appendChild(chips);
 
-    var board = h('div', 'board');
-    var coil = h('div', 'coil');
-    var corebar = h('div', 'corebar');
-    coil.appendChild(corebar);
-    var turns = [];
-    for (var i = 0; i < 14; i++) {
-      var w = h('i');
-      w.style.top = (2 + i * 5) + 'px';
-      turns.push(w);
-      coil.appendChild(w);
+    var panel = h('div', 'panel');
+    box.appendChild(panel);
+
+    var nav = h('div', 'nav');
+    var prev = h('button', 'btn ghost', 'اللي قبله');
+    var next = h('button', 'btn', 'الخطوة اللي بعدها');
+    prev.type = 'button'; next.type = 'button';
+    nav.appendChild(prev); nav.appendChild(next);
+    box.appendChild(nav);
+    box.appendChild(h('div', 'src', 'المصدر: كتاب العلوم — الثالث الإعدادي — الترم الأول — ص٥٤–٦٢.'));
+
+    var cur = 0;
+    function go(i) {
+      cur = Math.max(0, Math.min(STEPS.length - 1, i));
+      var s = STEPS[cur];
+      panel.innerHTML = '';
+      if (s.fig) {
+        var img = document.createElement('img');
+        img.className = 'fig';
+        img.src = FIG + s.fig;
+        img.alt = s.st;
+        img.loading = 'lazy';
+        panel.appendChild(img);
+      }
+
+      var body = h('div', 'body');
+      var t = h('div', 'st', s.st + ' ');
+      t.appendChild(h('span', 'pg', '(' + s.page + ')'));
+      body.appendChild(t);
+      body.appendChild(h('div', 'cap', s.cap));
+      if (s.note) body.appendChild(h('div', 'note', s.note));
+      panel.appendChild(body);
+
+      dotEls.forEach(function (d, k) { d.className = 'dot' + (k < cur ? ' done' : k === cur ? ' now' : ''); });
+      chipEls.forEach(function (c, k) { c.className = 'chip' + (k === cur ? ' on' : ''); });
+      prev.disabled = cur === 0;
+      next.disabled = cur === STEPS.length - 1;
+      next.textContent = cur === STEPS.length - 1 ? 'خلصت الخطوات' : 'الخطوة اللي بعدها';
     }
-    var compass = h('div', 'compass');
-    var needle = h('div', 'needle');
-    compass.appendChild(needle);
-    board.appendChild(coil);
-    board.appendChild(compass);
-    box.appendChild(board);
-
-    var kvs = h('div', 'kv');
-    function k(l) { var d = h('div', 'k'); var b = h('b', null, '—'); d.appendChild(b); d.appendChild(h('span', null, l)); kvs.appendChild(d); return b; }
-    var kTurns = k('عدد اللفات');
-    var kStrength = k('قوة المغناطيس');
-    box.appendChild(kvs);
-
-    var note = h('div', 'note', '');
-    box.appendChild(note);
-    box.appendChild(h('div', 'src', 'المصدر: كتاب العلوم — الثالث الإعدادي — الترم الأول — ص٥٥–٥٦ (المغناطيس الكهربي وعوامله).'));
-
-    function render() {
-      var n = parseInt(rng.value, 10);
-      var hasCore = chk.checked;
-      var strength = (n / 30) * (hasCore ? 1 : 0.45);
-      out.textContent = n;
-      kTurns.textContent = n;
-      kStrength.textContent = strength > 0.66 ? 'قوية' : strength > 0.33 ? 'متوسطة' : 'ضعيفة';
-
-      /* عدد اللفات المرسومة يعكس الشدة */
-      var show = Math.max(3, Math.round(n / 30 * 14));
-      turns.forEach(function (t, i) { t.style.display = i < show ? 'block' : 'none'; });
-      corebar.style.background = hasCore ? '#9aa7a1' : 'transparent';
-
-      var angle = -60 * strength;
-      needle.style.transform = 'translate(-50%,-100%) rotate(' + angle + 'deg)';
-      note.textContent = hasCore
-        ? 'القلب الحديدي المطاوع يزيد قوة المغناطيس الكهربي، وكل ما اللفات تزيد القوة تزيد وانحراف الإبرة يكبر.'
-        : 'من غير قلب حديدي القوة تقل كتير، حتى لو عدد اللفات كبير.';
-    }
-
-    rng.addEventListener('input', render);
-    chk.addEventListener('change', render);
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    go(0);
 
     var qw = h('div', 'q');
-    qw.appendChild(h('div', 'qt', Q.q));
-    var qf = h('div', 'qf');
+    qw.style.marginTop = '14px';
+    qw.style.borderTop = '1px dashed #e6e1d3';
+    qw.style.paddingTop = '12px';
+    var qt = h('div', 'st', Q.q);
+    qw.appendChild(qt);
+    var qf = h('div', 'note');
+    qf.style.display = 'none';
     var done = false;
-    Q.opts.forEach(function (o, kk) {
-      var b = h('button', 'opt', o);
+    Q.opts.forEach(function (o, k) {
+      var b = h('button', 'chip', o);
       b.type = 'button';
+      b.style.display = 'block';
+      b.style.width = '100%';
+      b.style.textAlign = 'right';
+      b.style.marginBottom = '7px';
+      b.style.fontSize = '13px';
+      b.style.padding = '9px 11px';
       b.addEventListener('click', function () {
         if (done) return;
-        if (kk === Q.ans) { done = true; b.className = 'opt ok'; qf.className = 'qf ok show'; qf.textContent = 'صح. ' + Q.why; }
-        else { b.className = 'opt bad'; b.disabled = true; qf.className = 'qf bad show'; qf.textContent = 'مش الإجابة. جرّب تحرّك شريط اللفات وتشيل القلب في الودجت.'; }
+        if (k === Q.ans) { done = true; b.style.background = '#2f7d5d'; b.style.color = '#fff'; qf.style.display = 'block'; qf.textContent = 'صح. ' + Q.why; }
+        else { b.disabled = true; qf.style.display = 'block'; qf.textContent = 'مش الإجابة. افتكر إن الأعمق هو الأقدم.'; }
       });
       qw.appendChild(b);
     });
@@ -163,10 +201,9 @@
     box.appendChild(qw);
 
     root.appendChild(box);
-    render();
   }
 
-  NS.widgets[ID] = { id: ID, lesson: 'science:1:2', lessonTitle: 'القوى الكهربية والمغناطيسية', title: 'قوة المغناطيس الكهربي', mount: mount };
+  NS.widgets[ID] = { id: ID, lesson: 'science:1:2', lessonTitle: 'القوى الكهربية والمغناطيسية', title: 'من أورستد للمولد خطوة بخطوة', steps: STEPS.length, mount: mount };
   function auto() {
     var n = document.querySelectorAll('[data-science-widget="' + ID + '"]');
     for (var i = 0; i < n.length; i++) mount(n[i]);
