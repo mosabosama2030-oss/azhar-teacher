@@ -83,10 +83,62 @@
     return sec;
   }
 
+  /* معامل ليها حاوية خاصة ومحدش بيحطها في صفحة الدرس: الدرس → أسماء المعامل. */
+  var LESSON_LABS = { 'science:0:2': ['lab-smoking'] };
+
+  function mountLabs() {
+    var fb = document.getElementById('focus-body');
+    if (!fb) return;
+    var ft = document.getElementById('focus-title');
+    var L = window.LESSONS || {}, key = null;
+    if (ft) { for (var k in L) { if (L[k] && L[k].title === ft.textContent) { key = k; break; } } }
+    var want = (key && LESSON_LABS[key]) || [];
+    if (!want.length) return;
+    var slots = fb.querySelectorAll('.azl-lab');
+    /* بعض الصفحات ملهاش خانات .azl-lab: بنحط المعمل جوه كارت الودجت نفسه. */
+    var host = slots.length ? slots[slots.length - 1]
+             : (function () {
+                 var w = fb.querySelector('[data-science-widget]');
+                 return w ? (w.parentElement || null) : null;
+               })();
+    if (!host) return;
+    for (var i = 0; i < want.length; i++) {
+      var id = want[i];
+      if (fb.querySelector('[data-science-lab="' + id + '"]')) continue;
+      var lab = window.AzharScience && window.AzharScience.labs && window.AzharScience.labs[id];
+      if (!lab || typeof lab.mount !== 'function') continue;
+      var box = document.createElement('div');
+      box.setAttribute('data-science-lab', id);
+      box.className = 'azh-game-host';
+      host.appendChild(box);
+      try { lab.mount(box); } catch (e) {}
+    }
+  }
+
+  /* لعبة المعادلات: ليها حاوية خاصة [data-science-lab="lab-equations-game"] ومفيش
+     حد بيحطها في صفحة الدرس. بنحطها جوه آخر خانة معمل في الصفحة ونشغّلها. */
+  function mountGame() {
+    var fb = document.getElementById('focus-body');
+    if (!fb) return;
+    if (fb.querySelector('[data-science-lab="lab-equations-game"]')) return;
+    var L = window.AzharScience && window.AzharScience.labs && window.AzharScience.labs['lab-equations-game'];
+    if (!L || typeof L.mount !== 'function') return;
+    var slots = fb.querySelectorAll('.azl-lab');
+    if (!slots.length) return;
+    var host = slots[slots.length - 1];
+    var box = document.createElement('div');
+    box.setAttribute('data-science-lab', 'lab-equations-game');
+    box.className = 'azh-game-host';
+    host.appendChild(box);
+    try { L.mount(box); } catch (e) {}
+  }
+
   function scan() {
     var fb = document.getElementById('focus-body');
     var ft = document.getElementById('focus-title');
     if (!fb || !ft) return 0;
+    /* المعامل مستقلة عن جدول الطبقات: بتتركّب حتى في درس ملهوش أنيميشن. */
+    try { mountLabs(); } catch (e) {}
     var key = keyForTitle(ft.textContent);
     var list = key && PLACEMENT[key];
     if (!list) return 0;
@@ -114,6 +166,7 @@
         mounted++;
       } catch (e) {}
     }
+    try { mountGame(); } catch (e) {}
     return mounted;
   }
 
