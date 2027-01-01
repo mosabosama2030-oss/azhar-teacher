@@ -60,10 +60,14 @@ export function unpackAssetZips(root) {
     catch (e) { console.warn("assets: skipped " + z + " — " + e.message); continue; }
     packs++;
     for (const e of entries) {
-      const rel = e.name.replace(/\\/g, "/");
+      let rel = e.name.replace(/\\/g, "/");
+      /* _replace/ يعني «ده بديل مقصود» (نفس معنى البادئة في حزم apack-*.txt):
+         بيتكتب فوق اللي قبله. من غيره الملف الموجود بيتساب زي ما هو. */
+      const force = rel.startsWith("_replace/");
+      if (force) rel = rel.slice("_replace/".length);
       const dest = safePath(rel.startsWith("assets/") ? rel : "assets/" + rel);
       const out = join(root, dest);
-      if (existsSync(out)) continue;
+      if (!force && existsSync(out)) continue;
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(out, e.data);
       files++;
