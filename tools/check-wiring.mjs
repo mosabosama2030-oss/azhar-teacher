@@ -101,8 +101,7 @@ export function checkFigureRefs(root, distDir, failSubjects = ["science"]) {
    أو صفحة درس (lesson-*.js) بتحط له [data-science-lab]. index.html وbundle.mjs مش دليل:
    بيذكروا اسم الملف مش إنه بيتركّب. */
 const PARKED_LABS = {
-  /* لاب مسجّل ومتوقّف عن التركيب بقرار: لسه فيه تاب (ص٩٨) هيترحّل لـlab-geotime وبعدها يتشال. */
-  "lab-geology": "parked until its ص٩٨ tab moves to lab-geotime",
+  /* مفيش حاليًا: lab-geology اتشال بعد ما تاباته اتغطّت في lab-strata وlab-geotime. */
 };
 
 export function checkLabMounts(root) {
