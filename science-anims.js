@@ -84,7 +84,7 @@
   }
 
   /* معامل ليها حاوية خاصة ومحدش بيحطها في صفحة الدرس: الدرس → أسماء المعامل. */
-  var LESSON_LABS = { 'science:0:2': ['lab-smoking'], 'science:1:1': ['lab-circuits'] };
+  var LESSON_LABS = { 'science:0:2': ['lab-smoking'], 'science:1:1': ['lab-circuits'], 'science:1:2': ['lab-magnetism'] };
 
   function mountLabs() {
     var fb = document.getElementById('focus-body');
