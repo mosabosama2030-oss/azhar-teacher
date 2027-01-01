@@ -204,7 +204,7 @@
     b.type = 'button';
     b.id = BTN_ID;
     b.className = 'primary-btn';
-    b.textContent = '🧪 معمل الدرس — افتحه من هنا';
+    b.textContent = '⚗ معمل الدرس — افتحه من هنا';
     b.style.cssText = 'margin:0 0 14px;font-size:16px;padding:12px 18px;width:auto';
     b.setAttribute('aria-label', 'روح لمعمل الدرس التفاعلي');
     b.addEventListener('click', jump);
