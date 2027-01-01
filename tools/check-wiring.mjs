@@ -1,0 +1,85 @@
+/* بوابة الربط: الملف اللي بيتشحن ومحدش بيحمّله هو فشل المشروع ده بالتحديد.
+   أي صفحة/معمل/ودجت جديد لازم يكون في تلات أماكن مع بعض:
+     ١) الملف نفسه في جذر المستودع
+     ٢) لستة `scripts` جوه bundle.mjs (الأوفلاين بيتبني منها)
+     ٣) وسم <script src="..."> في index.html
+   وأي اسم في (٢) أو (٣) وملفه مش موجود = فشل كمان.
+   السبب المباشر: صفحتين اتشحنوا ميتين لأن bundle.mjs عنده لستة مكتوبة بإيده.
+   التشغيل: node tools/check-wiring.mjs [root] */
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const FAMILIES = [
+  { name: "lesson", re: /^lesson-[a-z0-9-]+\.js$/i, fail: true },
+  { name: "lab", re: /^lab-[a-z0-9-]+\.js$/i, fail: true },
+  { name: "widget", re: /^widget-[a-z0-9-]+\.js$/i, fail: false },
+];
+
+export function readLists(root) {
+  const bundleSrc = readFileSync(join(root, "bundle.mjs"), "utf8");
+  const at = bundleSrc.indexOf("const scripts = [");
+  if (at < 0) throw new Error("bundle.mjs: no `const scripts = [` array found");
+  const rest = bundleSrc.slice(at);
+  const end = rest.indexOf("];");
+  if (end < 0) throw new Error("bundle.mjs: scripts array is not closed");
+  const bundle = new Set((rest.slice(0, end).match(/"([^"]+\.js)"/g) || []).map((s) => s.slice(1, -1)));
+  const indexSrc = readFileSync(join(root, "index.html"), "utf8");
+  const index = new Set([...indexSrc.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]));
+  return { bundle, index };
+}
+
+export function checkWiring(root) {
+  const { bundle, index } = readLists(root);
+  const problems = [];
+  const notes = [];
+  const all = readdirSync(root);
+
+  for (const fam of FAMILIES) {
+    const onDisk = new Set(all.filter((f) => fam.re.test(f)));
+    for (const f of onDisk) {
+      const missing = [];
+      if (!bundle.has(f)) missing.push("bundle.mjs scripts");
+      if (!index.has(f)) missing.push("index.html <script>");
+      if (missing.length) {
+        const row = { file: f, family: fam.name, kind: "not wired", detail: missing.join(" + ") };
+        (fam.fail ? problems : notes).push(fam.fail ? row : "not wired: " + f + " (" + row.detail + ")");
+      }
+    }
+    /* الاتجاه التاني: اسم مربوط وملفه مش موجود */
+    for (const [list, set] of [["bundle.mjs", bundle], ["index.html", index]]) {
+      for (const f of set) {
+        if (!fam.re.test(f)) continue;
+        if (!existsSync(join(root, f))) {
+          const row = { file: f, family: fam.name, kind: "wired but missing", detail: list };
+          (fam.fail ? problems : notes).push(fam.fail ? row : "wired but missing: " + f + " (" + list + ")");
+        }
+      }
+    }
+  }
+
+  /* لستة الأسماء المكررة في bundle (تحميل مرتين) */
+  const bundleSrc = readFileSync(join(root, "bundle.mjs"), "utf8");
+  const at = bundleSrc.indexOf("const scripts = [");
+  const rest = bundleSrc.slice(at);
+  const names = (rest.slice(0, rest.indexOf("];")).match(/"([^"]+\.js)"/g) || []).map((s) => s.slice(1, -1));
+  const seen = new Set();
+  for (const n of names) {
+    if (seen.has(n)) notes.push("bundle.mjs lists " + n + " more than once");
+    seen.add(n);
+  }
+  return { problems, notes, counts: { lesson: [...all].filter((f) => FAMILIES[0].re.test(f)).length, lab: [...all].filter((f) => FAMILIES[1].re.test(f)).length, widget: [...all].filter((f) => FAMILIES[2].re.test(f)).length } };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+  const root = process.argv[2] ? process.argv[2] : dirname(dirname(fileURLToPath(import.meta.url)));
+  const { problems, notes, counts } = checkWiring(root);
+  for (const n of notes) console.log("note: " + n);
+  if (problems.length) {
+    console.error("\nFAIL: a script file and its wiring disagree (" + problems.length + "):");
+    for (const p of problems) console.error("  - " + p.file + " [" + p.family + "]: " + p.kind + " (" + p.detail + ")");
+    process.exit(1);
+  }
+  console.log("OK: every lesson and lab file is wired in both bundle.mjs and index.html (" + counts.lesson + " lesson, " + counts.lab + " lab, " + counts.widget + " widget on disk).");
+}
