@@ -51,6 +51,10 @@
                 width: (el.clientWidth || window.innerWidth) - pad,
                 height: (el.clientHeight || window.innerHeight) - pad };
     try { el.dispatchEvent(new CustomEvent('azhar:fullscreen', { bubbles: true, detail: box })); } catch (e) {}
+    /* بعد قرار التخطيط: بعض الطبقات بتسمع azhar:resize مش الحدث التاني. */
+    /* على العنصر بس: لما بنبعتها على window، e.target بيبقى window والطبقات
+       اللي بتنده getComputedStyle(e.target) بترمي استثناء. */
+    try { el.dispatchEvent(new CustomEvent('azhar:resize', { bubbles: true, detail: box })); } catch (e) {}
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
 
@@ -337,7 +341,17 @@
                 border: '0', borderradius: '0' };
     var MAP = { zindex: 'z-index', maxheight: 'max-height', flexdirection: 'flex-direction',
                 alignitems: 'align-items', justifycontent: 'justify-content', borderradius: 'border-radius' };
+    /* opt-out للتخطيط: طبقة عليها data-fs-layout="self" بتظبط تخطيطها بنفسها في
+       الملء، فبنعمل الحاوية fullscreen بس ونسيب display/flex/padding لها.
+       باقي الطبقات مش بتحط الـattribute فمفيش أي تغيير عندها. */
+    var selfLayout = el.getAttribute('data-fs-layout') === 'self';
+    var LAYOUT = { display: 1, flexdirection: 1, alignitems: 1, justifycontent: 1, padding: 1 };
+    if (selfLayout) {
+      var LK = ['display', 'flex-direction', 'align-items', 'justify-content', 'padding'];
+      for (var li = 0; li < LK.length; li++) el.style.removeProperty(LK[li]);
+    }
     for (var k in STY) {
+      if (selfLayout && LAYOUT[k]) continue;
       var prop = MAP[k] || k;
       saved.push([prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
       el.style.setProperty(prop, STY[k], 'important');
