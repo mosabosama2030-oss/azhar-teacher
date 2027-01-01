@@ -1183,7 +1183,10 @@
       var w = Math.round(d.width || 0), h = Math.round(d.height || 0);
       var isFs = (e.type === 'azhar:fullscreen');
       if (w || h) {
-        FS = { w: w, h: h, el: e.target || root };
+        /* e.target ممكن يكون document أو window (الـhelper بيبعت الحدث عليهم)،
+           ودول مش Elements — getComputedStyle بيرمي TypeError وfit() بتفشل،
+           فالكانفس مابيكبرش في الملء. بناخد root لو الهدف مش عنصر. */
+        FS = { w: w, h: h, el: (e.target && e.target.nodeType === 1) ? e.target : root };
         root.classList.add('an-rx-fs');
       } else if (isFs) {
         /* خروج من الملء */
@@ -1196,6 +1199,8 @@
     }
     root.addEventListener('azhar:fullscreen', onFsEvent);
     window.addEventListener('azhar:fullscreen', onFsEvent);
+    document.addEventListener('azhar:fullscreen', onFsEvent);
+    document.addEventListener('azhar:resize', onFsEvent);
     root.addEventListener('azhar:resize', onFsEvent);
     window.addEventListener('azhar:resize', onFsEvent);
 
