@@ -20,8 +20,8 @@ window.FIGURES["math"] = {
  ],
  "math:1:0": [
   {
-   "src": "assets/figures/math-book/math-1-0-01.png",
-   "caption": "شكل من كتاب الوزارة: إذا كان a < 0 فالمنحنى مفتوح لأسفل، والقيمة العظمى للدالة هي f(h) = k",
+   "src": "assets/figures/math-book/math-1-0-01.jpg",
+   "caption": "شكل من كتاب الوزارة: إذا كان a < 0 فالمنحنى مفتوح لأسفل، والقيمة العظمى للدالة هي f(−b/2a)",
    "source": "book"
   },
   {
@@ -32,8 +32,8 @@ window.FIGURES["math"] = {
  ],
  "math:1:1": [
   {
-   "src": "assets/figures/math-book/math-1-1-01.png",
-   "caption": "شكل من كتاب الوزارة: ثلاثة منحنيات لدوال كثيرة الحدود، الأول يقطع محور السينات في نقطة واحدة والثاني في نقطتين والثالث في ثلاث نقاط",
+   "src": "assets/figures/math-book/math-1-1-01.jpg",
+   "caption": "شكل من كتاب الوزارة: ثلاثة منحنيات لدوال كثيرة الحدود، الأول يقطع محور السينات في نقطة واحدة والثاني في ثلاث نقاط والثالث في نقطتين",
    "source": "book"
   },
   {
@@ -65,8 +65,8 @@ window.FIGURES["math"] = {
  ],
  "math:2:0": [
   {
-   "src": "assets/figures/math-book/math-2-0-01.png",
-   "caption": "شكل من كتاب الوزارة: المضلعان المتشابهان ABCD و EFGH وأطوال أضلاعهما معطاة بالمقادير ٦ و(y+3) و(2x+1) وz مقابل ٥ و(x+2)",
+   "src": "assets/figures/math-book/math-2-0-01.jpg",
+   "caption": "شكل من كتاب الوزارة: المضلعان المتشابهان ABCD و EFGH وأطوال أضلاعهما معطاة بالمقادير ٦ و(y+3) و(2x+1) و٢z مقابل ٥ و(x+2)",
    "source": "book"
   },
   {
@@ -77,7 +77,7 @@ window.FIGURES["math"] = {
  ],
  "math:2:1": [
   {
-   "src": "assets/figures/math-book/math-2-1-01.png",
+   "src": "assets/figures/math-book/math-2-1-01.jpg",
    "caption": "شكل من كتاب الوزارة: في المثلث ABC رُسم RS عموديًا على AB، وأطوال الأضلاع ٧ و ٦ و ١٢ سم",
    "source": "book"
   },
@@ -96,7 +96,7 @@ window.FIGURES["math"] = {
  ],
  "math:2:3": [
   {
-   "src": "assets/figures/math-book/math-2-3-01.png",
+   "src": "assets/figures/math-book/math-2-3-01.jpg",
    "caption": "شكل من كتاب الوزارة: المثلث ABC القائم الزاوية في B، والزاوية الحادة θ عند الرأس C هي زاوية النسب المثلثية جا وجتا وظا",
    "source": "book"
   },
