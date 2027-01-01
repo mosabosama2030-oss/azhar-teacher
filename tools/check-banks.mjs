@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { checkWiring } from "./check-wiring.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const htmlPath = process.argv[2] ? process.argv[2] : join(root, "dist", "AzharTeacher-offline.html");
@@ -120,6 +121,23 @@ if (shadowed.length) {
 if (shared.length) {
   console.log("\nnote: these subjects are built from more than one bank, which is fine:");
   for (const s of shared) console.log("  - " + s.subject + ": " + s.files.join(", "));
+}
+
+/* بوابة الربط: نفس سبب وجود الملف ده — ملف بيتشحن ومحدش بيحمّله.
+   صفحتين اتشحنوا ميتين لأن bundle.mjs عنده لستة سكريبتات مكتوبة بإيده. */
+try {
+  const w = checkWiring(root);
+  for (const n of w.notes) console.log("note: " + n);
+  if (w.problems.length) {
+    console.error("\nFAIL: a script file and its wiring disagree (" + w.problems.length + "):");
+    for (const p of w.problems) console.error("  - " + p.file + " [" + p.family + "]: " + p.kind + " (" + p.detail + ")");
+    failed = true;
+  } else {
+    console.log("OK: every lesson and lab file is wired in bundle.mjs and index.html (" + w.counts.lesson + " lesson, " + w.counts.lab + " lab).");
+  }
+} catch (e) {
+  console.error("\nFAIL: wiring check crashed: " + e.message);
+  failed = true;
 }
 
 if (failed) process.exit(1);
