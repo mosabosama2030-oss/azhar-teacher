@@ -4129,8 +4129,7 @@
     "meaning": "حفرية بتجمع صفات مجموعتين، زي الأركيوبتركس: أسنان وذيل عظمي زي الزواحف وأجنحة بريش زي الطيور (ص ٩٣)."
    }
   ],
-  "widget": "widget-science-3-0",
-  "lab": "lab-geology"
+  "widget": "widget-science-3-0"
  },
  "science:3:1": {
   "title": "الدرس الثاني: الأزمنة الجيولوجية",
@@ -4607,8 +4606,7 @@
     "meaning": "صخور بتتكوّن نتيجة حرارة وضغط شديدين في أعماق الأرض (ص ٩٨)."
    }
   ],
-  "widget": "widget-science-3-1",
-  "lab": "lab-geology"
+  "widget": "widget-science-3-1"
  }
 };
 
