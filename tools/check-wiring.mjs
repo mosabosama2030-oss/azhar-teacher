@@ -58,6 +58,14 @@ export function checkWiring(root) {
     }
   }
 
+  /* نسخ مكررة: صفحة رفع GitHub بتعمل «اسم (2).ext» بدل ما تستبدل الملف،
+     فبيدخل المستودع ملف زيادة محدش بيحمّله. حصلت مرتين وواحدة منهم اتشحنت. */
+  for (const f of all) {
+    if (/\(\d+\)/.test(f) || /\bcopy\b/i.test(f) || /\bfinal\b/i.test(f)) {
+      problems.push({ file: f, family: "stray", kind: "duplicate-style file name", detail: "looks like an upload rename, not a real source file" });
+    }
+  }
+
   /* لستة الأسماء المكررة في bundle (تحميل مرتين) */
   const bundleSrc = readFileSync(join(root, "bundle.mjs"), "utf8");
   const at = bundleSrc.indexOf("const scripts = [");
