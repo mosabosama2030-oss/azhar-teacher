@@ -563,44 +563,44 @@ window.FIGURES["science"] = {
  ],
  "science:3:1": [
   {
-   "src": "assets/figures/science/science-3-1-01.jpg",
-   "caption": "هيكل عظمي متحجر داخل الصخر"
+    "src": "assets/figures/science/science-3-1-02.jpg",
+    "caption": "شكل (١): حفريات في صخور"
   },
   {
-   "src": "assets/figures/science/science-3-1-02.jpg",
-   "caption": "شكل (١): حفريات في صخور"
+    "src": "assets/figures/science/science-3-1-03.jpg",
+    "caption": "شكل (٢): تتابع صخري"
   },
   {
-   "src": "assets/figures/science/science-3-1-03.jpg",
-   "caption": "شكل (٢): طبقات الصخور الرسوبية"
+    "src": "assets/figures/science/science-3-1-04.jpg",
+    "caption": "شكل (٣): مقياس الزمن الجيولوجي (للاطلاع فقط)"
   },
   {
-   "src": "assets/figures/science/science-3-1-04.jpg",
-   "caption": "شكل (٣): عصور جيولوجية"
+    "src": "assets/figures/science/science-3-1-05.jpg",
+    "caption": "شكل (٤): تمثيل مقياس الزمن الجيولوجي"
   },
   {
-   "src": "assets/figures/science/science-3-1-05.jpg",
-   "caption": "شكل (٤): تمثيل مقياس الزمن الجيولوجي"
+    "src": "assets/figures/science/science-3-1-06.jpg",
+    "caption": "نشاط: جدول يربط الحدث (تشكُّل الأرض — ظهور أشكال الحياة الأولية — انقراض الديناصورات — تنوع الثدييات) بالدهر/الحقبة"
   },
   {
-   "src": "assets/figures/science/science-3-1-06.jpg",
-   "caption": "نشاط: جدول يربط الحدث (تشكُّل الأرض — ظهور أشكال الحياة الأولية — انقراض الديناصورات — تنوع الثدييات) بالدهر/الحقبة"
+    "src": "assets/figures/science/science-3-1-07.jpg",
+    "caption": "شكل (٥): قانون التعاقب الطبقي"
   },
   {
-   "src": "assets/figures/science/science-3-1-07.jpg",
-   "caption": "شكل (٥): قانون التعاقب الطبقي"
+    "src": "assets/figures/science/science-3-1-08.jpg",
+    "caption": "شكل (٦): حفرية ثلاثية الفصوص"
   },
   {
-   "src": "assets/figures/science/science-3-1-08.jpg",
-   "caption": "شكل (٦): حفرية ثلاثية الفصوص"
+    "src": "assets/figures/science/science-3-1-09.jpg",
+    "caption": "شكل (٧): تتابعان صخريان متباعدان"
   },
   {
-   "src": "assets/figures/science/science-3-1-09.jpg",
-   "caption": "الحفريات المرشدة (X) و (Y) في الطبقات"
+    "src": "assets/figures/science/science-3-1-10.jpg",
+    "caption": "شكل (٨): بلورة الزركون"
   },
   {
-   "src": "assets/figures/science/science-3-1-11.jpg",
-   "caption": "نشاط: جدول مقارنة بين تحديد العمر النسبي وتحديد العمر المطلق (المقصود بكل منهما — هل يتحدد عُمر الصخر بالسنوات — المبدأ العلمي — الغرض)"
+    "src": "assets/figures/science/science-3-1-11.jpg",
+    "caption": "نشاط: جدول مقارنة بين تحديد العمر النسبي وتحديد العمر المطلق (المقصود بكل منهما — هل يتحدد عُمر الصخر بالسنوات — المبدأ العلمي — الغرض)"
   }
- ]
+]
 };
