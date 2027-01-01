@@ -580,7 +580,26 @@
     '.an-rx-foot{font-size:10px;color:#a9b5ae;text-align:center;margin:10px 0 0;line-height:1.7;}',
     '@media(max-width:420px){.an-rx{padding:0}.an-rx-card{padding:12px;border-radius:16px}.an-rx-title{font-size:16px}',
     '.an-rx-tab{font-size:10.5px;padding:7px 4px}.an-rx-eq{font-size:14.5px}.an-rx-cnt{flex-basis:74px}.an-rx-cap{font-size:12px}}',
-    '@media (prefers-reduced-motion:reduce){.an-rx-enter{animation:none!important}.an-rx-cap{transition:none}.an-rx-dot{transition:none}}'
+    '@media (prefers-reduced-motion:reduce){.an-rx-enter{animation:none!important}.an-rx-cap{transition:none}.an-rx-dot{transition:none}}',
+    /* ملء الشاشة: بنصغّر واجهة الكارت عشان المسرح ياخد أكبر مساحة ممكنة */
+    '.an-rx-fs{padding:8px;}',
+    '.an-rx-fs .an-rx-sub,.an-rx-fs .an-rx-hint,.an-rx-fs .an-rx-foot{display:none;}',
+    '.an-rx-fs .an-rx-logo{width:28px;height:28px;border-radius:9px;font-size:12px;}',
+    '.an-rx-fs .an-rx-title{font-size:15px;}',
+    '.an-rx-fs .an-rx-tabs{margin-top:6px;gap:4px;}',
+    '.an-rx-fs .an-rx-tab{font-size:9.5px;padding:4px 3px;border-radius:8px;flex:1 1 17%;}',
+    '.an-rx-fs .an-rx-rx{margin-top:4px;gap:4px;}',
+    '.an-rx-fs .an-rx-rxb{font-size:9.5px;padding:4px 8px;}',
+    '.an-rx-fs .an-rx-ctrl{margin-top:6px;gap:4px;}',
+    '.an-rx-fs .an-rx-btn{font-size:11px;padding:6px 9px;border-radius:9px;}',
+    '.an-rx-fs .an-rx-dots{gap:3px;}',
+    '.an-rx-fs .an-rx-stage{margin-top:6px;border-radius:12px;}',
+    '.an-rx-fs .an-rx-eq{font-size:14px;padding:5px 8px;}',
+    '.an-rx-fs .an-rx-eq .pg{font-size:9.5px;margin-top:2px;}',
+    '.an-rx-fs2 .an-rx-dots{display:none;}',
+    '.an-rx-fs2 .an-rx-tab{font-size:9px;padding:3px 2px;}',
+    '.an-rx-fs2 .an-rx-btn{font-size:10px;padding:5px 8px;}',
+    '.an-rx-fs2 .an-rx-eq{font-size:13px;padding:4px 6px;}'
   ].join('');
 
   function injectCSS() {
@@ -916,6 +935,7 @@
     var cw = h('div', 'an-rx-cw');
     var cv = document.createElement('canvas');
     cv.className = 'an-rx-cv';
+    cv.setAttribute('data-fs-noscale', '1');
     cw.appendChild(cv);
     row.appendChild(cw);
 
@@ -1107,17 +1127,38 @@
     function fit() {
       var w = Math.round(cw.clientWidth || 0), h = 0;
       if (FS) {
-        /* ملء الشاشة: العرض من الحاوية نفسها (لو أخدنا detail.width
-           بالظبط الكانفس بيطلع أوسع من الحاوية فيتقص)، والارتفاع من المتاح */
+        /* ملء الشاشة: بنقيس اللي فوق المسرح واللي تحته من الـDOM الحقيقي
+           (الطبقة اللي الـhelper بيملّيها)، والمسرح بياخد الباقي. */
         w = Math.round(cw.clientWidth || 0) || Math.round(FS.w || 0);
-        /* المساحة المتاحة للمسرح = المتاح للملء ناقص كل واجهة الكارت
-           (رأس، تابات، تعليق، أزرار، معادلة) — مش ناقص التعليق بس. */
-        var topIn = Math.max(0, Math.round(stage.offsetTop - card.offsetTop));
-        var below = Math.max(0, Math.round(card.offsetHeight - topIn - stage.offsetHeight));
-        if (FS.h) h = Math.max(180, Math.round(FS.h) - topIn - below - 8);
+        /* بنقيس من هندسة الكارت نفسه (offset = تخطيط، مفيش transform فيه):
+           اللي فوق المسرح، واللي تحته، والباقي من المتاح للمسرح. */
+        var box = FS.el || card;
+        var cs = window.getComputedStyle(box);
+        var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+        var avail = Math.round(box.clientHeight - pad);
+        /* سقف أمان: عمر المسرح ما يطلع بره الشاشة الفعلية */
+        var vh = Math.round(window.innerHeight) - pad;
+        if (vh > 240) avail = Math.min(avail, vh);
+        /* لو الطبقة أطول من الشاشة الفعلية (dvh مختلف)، بنخصم الفرق عشان
+           الكارت ما يطلعش بره الشاشة وهو متوسّط. */
+        var over = Math.max(0, Math.round(box.getBoundingClientRect().height) - Math.round(window.innerHeight));
+        if (over > 0) avail = Math.max(240, avail - over);
+        if (!(avail > 240)) avail = FS.h || Math.round(window.innerHeight);
+        var above = Math.max(0, Math.round(stage.offsetTop - card.offsetTop));
+        var below = Math.max(0, Math.round(card.offsetHeight - above - stage.offsetHeight));
+        var room = Math.max(160, avail - above - below - 6);
+        if (room < 400 && !root.classList.contains('an-rx-fs2')) {
+          root.classList.add('an-rx-fs2');
+          above = Math.max(0, Math.round(stage.offsetTop - card.offsetTop));
+          below = Math.max(0, Math.round(card.offsetHeight - above - stage.offsetHeight));
+          room = Math.max(160, avail - above - below - 6);
+        }
+        h = room;
+        FS.above = above; FS.below = below; FS.room = room; FS.avail = avail;
         stage.style.height = h ? h + 'px' : '';
         cv.style.aspectRatio = 'auto';
         cv.style.width = '100%';
+        FS.above = above; FS.below = below; FS.room = room;
       } else {
         stage.style.height = '';
         cv.style.aspectRatio = '';
@@ -1140,8 +1181,17 @@
     function onFsEvent(e) {
       var d = (e && e.detail) || {};
       var w = Math.round(d.width || 0), h = Math.round(d.height || 0);
-      if (w || h) FS = { w: w, h: h };
-      else FS = null;
+      var isFs = (e.type === 'azhar:fullscreen');
+      if (w || h) {
+        FS = { w: w, h: h, el: e.target || root };
+        root.classList.add('an-rx-fs');
+      } else if (isFs) {
+        /* خروج من الملء */
+        FS = null;
+        root.classList.remove('an-rx-fs');
+        root.classList.remove('an-rx-fs2');
+      }
+      /* azhar:resize من غير مقاس = إعادة قياس بس، مش خروج */
       fit();
     }
     root.addEventListener('azhar:fullscreen', onFsEvent);

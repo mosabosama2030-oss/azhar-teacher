@@ -87,7 +87,7 @@
     'font-family:' + FONT + ';direction:rtl;text-align:right;color:var(--ink);background:var(--paper);',
     'border:1px solid var(--line);border-radius:22px;padding:16px;max-width:760px;margin:0 auto;',
     'box-shadow:0 2px 10px rgba(12,58,45,.06);}',
-    '.an-bond *{box-sizing:border-box;}',
+    '.an-bond,.an-bond *{box-sizing:border-box;}',
     '.an-bond-lat{direction:ltr;unicode-bidi:isolate;display:inline-block;}',
     '.an-bond-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;}',
     '.an-bond-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,var(--em),#0a2f25);',
@@ -132,6 +132,32 @@
     '.an-bond-overlay .an-bond-stage{flex:1 1 auto;height:auto;background:transparent;border-radius:0;}',
     '.an-bond-overlay .an-bond-cap{background:rgba(9,34,27,.72);border-radius:10px;right:8px;left:8px;bottom:6px;}',
     '.an-bond-stage.an-bond-tight .an-bond-cap{font-size:11px;line-height:1.5;bottom:5px;right:6px;left:6px;}',
+    '.an-bond.an-bond-fs{position:absolute;inset:0;max-width:none;margin:0;border-radius:0;overflow:hidden;',
+    'display:flex;flex-direction:column;padding:10px 12px;}',
+    '.an-bond.an-bond-fs .an-bond-stage{flex:1 1 auto;min-height:200px;}',
+    '.an-bond.an-bond-fs:not(.an-bond-overlay) .an-bond-cap{display:none;}',
+    '.an-bond-fscap{display:none;}',
+    '.an-bond.an-bond-fs .an-bond-fscap{display:block;font-weight:700;color:var(--em3);margin:0 0 6px;line-height:1.7;}',
+    '.an-bond.an-bond-fs .an-bond-infobody{display:none;}',
+    '.an-bond.an-bond-compact .an-bond-sub{display:none;}',
+    '.an-bond.an-bond-compact .an-bond-head{margin:0 0 6px;}',
+    '.an-bond.an-bond-compact .an-bond-logo{width:30px;height:30px;font-size:11px;border-radius:9px;}',
+    '.an-bond.an-bond-compact .an-bond-title{font-size:14px;}',
+    '.an-bond.an-bond-compact .an-bond-steps{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:0 0 6px;',
+    'scrollbar-width:none;-webkit-overflow-scrolling:touch;}',
+    '.an-bond.an-bond-compact .an-bond-steps::-webkit-scrollbar{display:none;}',
+    '.an-bond.an-bond-compact .an-bond-step{flex:0 0 auto;white-space:nowrap;}',
+    '.an-bond.an-bond-compact .an-bond-step{padding:4px 8px;font-size:10.5px;}',
+    '.an-bond.an-bond-compact .an-bond-chips{flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:6px 0 0;',
+    'scrollbar-width:none;-webkit-overflow-scrolling:touch;}',
+    '.an-bond.an-bond-compact .an-bond-chips::-webkit-scrollbar{display:none;}',
+    '.an-bond.an-bond-compact .an-bond-chip{flex:0 0 auto;white-space:nowrap;}',
+    '.an-bond.an-bond-compact .an-bond-chip{padding:3px 6px;font-size:10.5px;border-radius:9px;}',
+    '.an-bond.an-bond-compact .an-bond-chip .an-bond-sym{font-size:11px;}',
+    '.an-bond.an-bond-compact .an-bond-bar{gap:6px;margin:6px 0 0;}',
+    '.an-bond.an-bond-compact .an-bond-btn{padding:5px 9px;font-size:11.5px;border-radius:9px;}',
+    '.an-bond.an-bond-compact .an-bond-info{margin:6px 0 0;padding:7px 9px;font-size:11.5px;line-height:1.6;}',
+    '.an-bond.an-bond-compact .an-bond-note{display:none;}',
     '@media (max-width:430px){.an-bond{padding:12px;border-radius:18px;}.an-bond-stage{height:300px;}',
     '.an-bond-title{font-size:16px;}.an-bond-cap{font-size:11.5px;}}',
     '@media (prefers-reduced-motion:reduce){.an-bond *{transition:none!important;animation:none!important;}}'
@@ -1226,7 +1252,7 @@
       running: true, reduced: false, tip: null, frame: 0,
       cam: { x: 150, y: 160, z: 1 }
     };
-    var cv, ctx, wrap, capEl, tipEl, infoEl, chipsEl, pairEl, btnPlay, btnPrev, btnNext;
+    var cv, ctx, wrap, capEl, tipEl, infoEl, fsCapEl, chipsEl, pairEl, btnPlay, btnPrev, btnNext;
     var W = 300, H = 320, dpr = 1, raf = null, last = 0, visible = true, lastCap = '', lastStage = -1;
 
     var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -1234,6 +1260,7 @@
 
     /* ---------------------------- بناء الواجهة ---------------------------- */
     root.className = (root.className ? root.className + ' ' : '') + 'an-bond' + (opts.overlay ? ' an-bond-overlay' : '');
+    root.setAttribute('data-fs-cap-inside', '1');
     root.innerHTML = '';
 
     var head = h('div', 'an-bond-head');
@@ -1335,28 +1362,57 @@
     root.appendChild(bar);
 
     infoEl = h('div', 'an-bond-info');
+    fsCapEl = h('div', 'an-bond-fscap');
+    infoEl.appendChild(fsCapEl);
     root.appendChild(infoEl);
     root.appendChild(h('div', 'an-bond-note', 'الأرقام من الكتاب: ص٦ (متسلسلة النشاط) وص٩ (المركب الأيوني = أيون موجب + أيون سالب). التكافؤ محسوب من المدار الأخير، مش محفوظ في جدول.'));
 
     /* ----------------------------- المقاسات ------------------------------- */
-    /* ملء الشاشة: بنعيد الرسم على المقاس الجديد بنفس الدقة، مش بنمدّ صورة */
-    var forced = null;
+    /* ملء الشاشة: بنقيس العناصر الثابتة فعليًا من الـDOM، والمسرح بياخد الباقي */
+    var forced = null, fsMetrics = { top: 0, bottom: 0, h: 0 };
+    /* في الملء: المسرح بياخد الباقي بالـflex، وبنقيس اللي طلع فعلاً */
+    function fsMeasure() {
+      var rr = root.getBoundingClientRect();
+      var sr = wrap.getBoundingClientRect();
+      return {
+        top: Math.round(sr.top - rr.top),
+        bottom: Math.round(rr.bottom - sr.bottom),
+        h: Math.round(sr.height)
+      };
+    }
     function fit() {
-      var r = wrap.getBoundingClientRect();
       dpr = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
-      var w = forced ? forced.w : r.width;
-      var h = forced ? forced.h : r.height;
+      var w, h, m;
+      if (forced) {
+        root.classList.add('an-bond-fs');
+        root.style.height = forced.h + 'px';
+        wrap.style.height = '';
+        root.classList.remove('an-bond-compact');
+        m = fsMeasure();
+        if (m.h < 620 || forced.h < 900) {
+          root.classList.add('an-bond-compact');
+          m = fsMeasure();
+        }
+        w = forced.w;
+        h = m.h;
+        fsMetrics = m;
+      } else {
+        root.classList.remove('an-bond-fs');
+        root.classList.remove('an-bond-compact');
+        root.style.height = '';
+        wrap.style.height = '';
+        var r = wrap.getBoundingClientRect();
+        w = r.width;
+        h = r.height;
+        fsMetrics = { top: 0, bottom: 0, h: Math.round(h) };
+      }
+      API._metrics = fsMetrics;
       W = Math.max(200, Math.round(w));
       H = Math.max(150, Math.round(h));
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
-      if (forced) {
-        cv.style.width = W + 'px';
-        cv.style.height = H + 'px';
-      } else {
-        cv.style.width = '';
-        cv.style.height = '';
-      }
+      cv.style.width = '';
+      cv.style.height = '';
       wrap.classList.toggle('an-bond-tight', H < 250);
       gradCache = {};
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1408,6 +1464,7 @@
     }
 
     function setCap(s) {
+      if (fsCapEl) fsCapEl.textContent = s.replace(/%/g, '');
       capEl.innerHTML = '';
       var parts = s.split('%'), i;
       for (i = 0; i < parts.length; i++) {
@@ -1560,11 +1617,13 @@
 
     function updateInfo() {
       var e = S.el, i, o = outerOf(e), v = valOf(e);
+      var keepCap = fsCapEl ? fsCapEl.textContent : '';
       infoEl.innerHTML = '';
+      fsCapEl = h('div', 'an-bond-fscap', keepCap);
+      infoEl.appendChild(fsCapEl);
+      var body = h('div', 'an-bond-infobody');
+      infoEl.appendChild(body);
       if (S.stage === 0) {
-        var line = h('div', '');
-        line.appendChild(document.createTextNode('التوزيع الإلكتروني لـ ' + e.ar + ': '));
-        infoEl.appendChild(line);
         var sh = h('div', 'an-bond-shells');
         for (i = 0; i < e.shells.length; i++) {
           var sp = h('span', 'an-bond-shell' + (i === e.shells.length - 1 ? ' outer' : ''));
@@ -1573,29 +1632,37 @@
           sh.appendChild(sp);
         }
         infoEl.appendChild(sh);
+        var line = h('div', '');
+        line.appendChild(document.createTextNode('التوزيع الإلكتروني لـ ' + e.ar + ': '));
+        body.appendChild(line);
         var l2 = h('div', '');
         l2.style.marginTop = '8px';
         l2.appendChild(document.createTextNode('المدار الأخير فيه ' + ar(o) + ' إلكترون ← '));
         l2.appendChild(lat('b', '', 'التكافؤ = ' + ar(v)));
         l2.appendChild(document.createTextNode(' — ' + (e.how === 'give' ? 'بيديهم بسهولة فبيبقى أيون موجب.' : (e.how === 'take' ? 'ناقصه كده فبياخدهم فبيبقى أيون سالب.' : 'وبيشاركهم مع عنصر تاني.'))));
-        infoEl.appendChild(l2);
+        body.appendChild(l2);
         var l3 = h('div', '');
         l3.style.marginTop = '6px';
         l3.style.fontSize = '11.5px';
         l3.style.color = '#6c7c74';
         l3.textContent = 'القاعدة: التكافؤ = عدد إلكترونات المدار الأخير لو أقل من ٤، ولو أكتر من ٤ = ٨ ناقص العدد.';
-        infoEl.appendChild(l3);
+        body.appendChild(l3);
       } else if (S.stage === 1) {
-        infoEl.appendChild(h('div', '', 'الصوديوم تكافؤه ١ وبيدي إلكترون، والكلور تكافؤه ١ وبياخده ← يتكون كلوريد الصوديوم '));
-        infoEl.lastChild.appendChild(lat('b', '', 'NaCl'));
-        infoEl.appendChild(h('div', '', 'الرابطة اللي بينتج عنها: رابطة أيونية (جذب بين أيون موجب وأيون سالب).'));
+        body.appendChild(h('div', '', 'الصوديوم تكافؤه ١ وبيدي إلكترون، والكلور تكافؤه ١ وبياخده ← يتكون كلوريد الصوديوم '));
+        body.lastChild.appendChild(lat('b', '', 'NaCl'));
+        body.appendChild(h('div', '', 'الرابطة اللي بينتج عنها: رابطة أيونية (جذب بين أيون موجب وأيون سالب).'));
       } else if (S.stage === 2) {
-        infoEl.appendChild(h('div', '', 'المركب الأيوني بيتكوّن من أيون موجب (كاتيون) وأيون سالب (أنيون)، وبيرتبوا في شبكة بلورية.'));
-        infoEl.appendChild(h('div', '', 'الكتاب ص٩: «يتكون المركب الأيوني من جزأين: أيون موجب وأيون سالب».'));
-      } else {
+        body.appendChild(h('div', '', 'المركب الأيوني بيتكوّن من أيون موجب (كاتيون) وأيون سالب (أنيون)، وبيرتبوا في شبكة بلورية.'));
+        body.appendChild(h('div', '', 'الكتاب ص٩: «يتكون المركب الأيوني من جزأين: أيون موجب وأيون سالب».'));
+      } else if (S.stage === 3) {
         var c = COV[S.pair] || COV.Cl;
-        infoEl.appendChild(h('div', '', 'في الرابطة التساهمية مفيش إلكترون بيسيب ذرته: الذرتين بيتشاركوا إلكترونات في منطقة مشتركة.'));
-        infoEl.appendChild(h('div', '', 'مثال: ' + c.ar + ' — كل ذرة ناقصها ' + ar(c.sym === 'H' ? 1 : 8 - c.shells[c.shells.length - 1]) + ' إلكترون، والذرتين بيتشاركوا بدل ما حد ياخد من التاني.'));
+        body.appendChild(h('div', '', 'في الرابطة التساهمية مفيش إلكترون بيسيب ذرته: الذرتين بيتشاركوا إلكترونات في منطقة مشتركة.'));
+        body.appendChild(h('div', '', 'مثال: ' + c.ar + ' — كل ذرة ناقصها ' + ar(c.sym === 'H' ? 1 : 8 - c.shells[c.shells.length - 1]) + ' إلكترون، والذرتين بيتشاركوا بدل ما حد ياخد من التاني.'));
+      } else {
+        body.appendChild(h('div', '', 'الخارصين حل محل النحاس في المحلول: '));
+        body.lastChild.appendChild(lat('b', '', 'Zn + CuSO₄ → ZnSO₄ + Cu'));
+        body.appendChild(h('div', '', 'الخارصين بيدي إلكترونين (تكافؤه ٢)، والنحاس بياخدهم، فالمحلول الأزرق بيبقى عديم اللون والنحاس بيترسب بني محمر.'));
+        body.appendChild(h('div', '', 'الكتاب ص٨.'));
       }
     }
 
