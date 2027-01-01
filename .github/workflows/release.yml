@@ -67,8 +67,15 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Unpack lesson figures
-        shell: bash
-        run: mkdir -p assets && for z in figures-*.zip; do unzip -oq "$z" -d assets; done && if [ -f elements.zip ]; then unzip -oq elements.zip -d assets; fi && ls assets/figures | head && ls assets/elements | head -3
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path assets | Out-Null
+          Get-ChildItem -Filter 'figures-*.zip' | ForEach-Object {
+            Expand-Archive -LiteralPath $_.FullName -DestinationPath assets -Force
+          }
+          if (Test-Path 'elements.zip') { Expand-Archive -LiteralPath 'elements.zip' -DestinationPath assets -Force }
+          Get-ChildItem assets/figures | Select-Object -First 3 Name
+          Get-ChildItem assets/elements | Select-Object -First 3 Name
       - name: Unpack assets and sync bank list
         run: node bundle.mjs
       - name: Gate - every bank file is loaded
