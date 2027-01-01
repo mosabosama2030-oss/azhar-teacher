@@ -1389,10 +1389,14 @@
         wrap.style.height = '';
         root.classList.remove('an-bond-compact');
         m = fsMeasure();
-        if (m.h < 620 || forced.h < 900) {
+        /* القرار من المساحة الفعلية اللي طلعت، مش من رقم ثابت للشاشة */
+        var raw = m.h;
+        if (m.h < 400) {
           root.classList.add('an-bond-compact');
           m = fsMeasure();
         }
+        m.raw = raw;
+        m.compact = root.classList.contains('an-bond-compact');
         w = forced.w;
         h = m.h;
         fsMetrics = m;
