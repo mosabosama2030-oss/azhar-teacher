@@ -319,6 +319,14 @@ window.FIGURES["science"] = {
    "caption": "شكل (٣): المغناطيس الكهربي"
   },
   {
+   "src": "assets/figures/science/science-1-2-04.jpg",
+   "caption": "شكل (٤): مخطط دائرة الجرس الكهربائي"
+  },
+  {
+   "src": "assets/figures/science/science-1-2-13.jpg",
+   "caption": "شكل (٥): جهاز النشاط — ساق معدنية أسطوانية قابلة للحركة بين قطبي مغناطيس دائم"
+  },
+  {
    "src": "assets/figures/science/science-1-2-05.jpg",
    "caption": "شكل (٦): القوة المغناطيسية المؤثرة على موصل مستقيم"
   },
@@ -532,7 +540,7 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-3-1-06.jpg",
-   "caption": "جدول الحدث والدهر"
+   "caption": "نشاط: جدول يربط الحدث (تشكُّل الأرض — ظهور أشكال الحياة الأولية — انقراض الديناصورات — تنوع الثدييات) بالدهر/الحقبة"
   },
   {
    "src": "assets/figures/science/science-3-1-07.jpg",
@@ -548,7 +556,7 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-3-1-11.jpg",
-   "caption": "شكل (٨): بلورة الزركون"
+   "caption": "نشاط: جدول مقارنة بين تحديد العمر النسبي وتحديد العمر المطلق (المقصود بكل منهما — هل يتحدد عُمر الصخر بالسنوات — المبدأ العلمي — الغرض)"
   }
  ]
 };
