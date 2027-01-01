@@ -80,7 +80,7 @@
       colorDur: NARR[11].dur * 1000
     };
   })();
-  var AUDIO_BASE = 'audio/atom/';
+  var AUDIO_BASE = 'assets/audio/atom/';
   var NARR_EL = 'Mg';   /* الشرح مكتوب لعنصر الماغنسيوم — الاسم والرمز والعدد لازم يطابقوه */
 
   function E(sym) {
