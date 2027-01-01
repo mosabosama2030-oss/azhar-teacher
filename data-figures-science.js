@@ -427,20 +427,32 @@ window.FIGURES["science"] = {
    "caption": "شكل (٢): منحنى النمو"
   },
   {
+   "src": "assets/figures/science/science-2-1-03.jpg",
+   "caption": "شكل (١): نمو جماعة الأرانب في ست مراحل"
+  },
+  {
+   "src": "assets/figures/science/science-2-1-04.jpg",
+   "caption": "شكل (٣): النمو الأسى"
+  },
+  {
    "src": "assets/figures/science/science-2-1-05.jpg",
-   "caption": "تباين الصفات بين أفراد النوع الواحد"
+   "caption": "شكل (٥): الفراشات والأشنات قبل الثورة الصناعية وبعدها"
   },
   {
    "src": "assets/figures/science/science-2-1-06.jpg",
-   "caption": "تكاثر الأرانب في بيئة ذات ألوان مختلفة"
+   "caption": "شكل (٦): نسبة الأرانب السريعة والبطيئة قبل الافتراس (٦٠٪ / ٤٠٪)"
   },
   {
    "src": "assets/figures/science/science-2-1-07.jpg",
-   "caption": "تربية الأبقار لإنتاج اللبن"
+   "caption": "شكل (٧): تربية الأبقار الأعلى إنتاجًا للبن"
   },
   {
    "src": "assets/figures/science/science-2-1-08.jpg",
-   "caption": "مقارنة بين الانتخاب الطبيعي والصناعي"
+   "caption": "جدول المقارنة بين الانتخاب الطبيعي والصناعي (نشاط الطالب) — ص٨١"
+  },
+  {
+   "src": "assets/figures/science/science-2-1-09.jpg",
+   "caption": "شكل (٤): أربع حالات لتغير حجم الجماعة الحيوية"
   }
  ],
  "science:3:0": [
