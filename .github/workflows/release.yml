@@ -69,9 +69,21 @@ jobs:
       - name: Unpack lesson figures
         shell: pwsh
         run: |
+          # أسماء بعض الأشكال فيها ':' (زي figures/social/social:1:2-2.jpg) وده مش
+          # مسموح في أسماء ملفات ويندوز، فبنفك الضغط إدخال إدخال ونبدّل الرموز
+          # الممنوعة بـ '-' — نفس اللي بيعمله safeFig في app.js لما يبني المسار.
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
           New-Item -ItemType Directory -Force -Path assets | Out-Null
           Get-ChildItem -Filter 'figures-*.zip' | ForEach-Object {
-            Expand-Archive -LiteralPath $_.FullName -DestinationPath assets -Force
+            $zip = [System.IO.Compression.ZipFile]::OpenRead($_.FullName)
+            foreach ($e in $zip.Entries) {
+              if (-not $e.Name) { continue }
+              $rel = $e.FullName -replace '[<>:"|?*]', '-'
+              $dest = Join-Path 'assets' $rel
+              New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dest) | Out-Null
+              [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e, $dest, $true)
+            }
+            $zip.Dispose()
           }
           if (Test-Path 'elements.zip') { Expand-Archive -LiteralPath 'elements.zip' -DestinationPath assets -Force }
           Get-ChildItem -Path assets -Directory | Select-Object -ExpandProperty Name
