@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { checkWiring, checkFigureRefs } from "./check-wiring.mjs";
+import { checkWiring, checkFigureRefs, checkLabMounts } from "./check-wiring.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const htmlPath = process.argv[2] ? process.argv[2] : join(root, "dist", "AzharTeacher-offline.html");
@@ -137,6 +137,22 @@ try {
   }
 } catch (e) {
   console.error("\nFAIL: wiring check crashed: " + e.message);
+  failed = true;
+}
+
+/* بوابة المعامل: لاب محمّل ومش متوصّل */
+try {
+  const lm = checkLabMounts(root);
+  for (const n of lm.notes) console.log("note: " + n);
+  if (lm.problems.length) {
+    console.error("\nFAIL: a lab file is loaded but never mounted (" + lm.problems.length + "):");
+    for (const p of lm.problems) console.error("  - " + p.file + ": " + p.kind + " (" + p.detail + ")");
+    failed = true;
+  } else {
+    console.log("OK: every lab file is mounted by a lesson page, extraLabs or science-anims (" + lm.labs + " labs).");
+  }
+} catch (e) {
+  console.error("\nFAIL: lab mount check crashed: " + e.message);
   failed = true;
 }
 
