@@ -74,8 +74,7 @@ jobs:
             Expand-Archive -LiteralPath $_.FullName -DestinationPath assets -Force
           }
           if (Test-Path 'elements.zip') { Expand-Archive -LiteralPath 'elements.zip' -DestinationPath assets -Force }
-          Get-ChildItem assets/figures | Select-Object -First 3 Name
-          Get-ChildItem assets/elements | Select-Object -First 3 Name
+          Get-ChildItem -Path assets -Directory | Select-Object -ExpandProperty Name
       - name: Unpack assets and sync bank list
         run: node bundle.mjs
       - name: Gate - every bank file is loaded
