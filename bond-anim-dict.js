@@ -94,8 +94,15 @@
     return sym;
   }
   function withIso(text) {
-    return esc(text).replace(/([0-9]*[A-Za-z][A-Za-z0-9₀-₉]*)/g,
-      '<span class="an-bond-dict-iso">$1</span>');
+    return esc(text)
+      .replace(/([0-9]*[A-Za-z][A-Za-z0-9₀-₉]*)/g,
+        '<span class="an-bond-dict-iso">$1</span>')
+      .replace(/([٠-٩]+(?:\s*[+\-−=×÷]\s*[٠-٩]+)+)/g, function (m) {
+        // الأرقام الهندية بتتحسب RTL لوحدها، فبنحط علامة LRM حوالين كل معامل
+        // عشان التعبير الحسابي يتقرا من الشمال لليمين زي الكتاب.
+        return '<span class="an-bond-dict-iso">' +
+          m.replace(/([+\-−=×÷])/g, '\u200E$1\u200E') + '</span>';
+      });
   }
   function definite(name) {
     if (!name) return '';
@@ -181,7 +188,7 @@
     '  border-radius:50%;background:var(--dEm);color:#fff;font-size:12px;font-weight:800;display:flex;',
     '  align-items:center;justify-content:center;}',
     '.an-bond-dict-ex{border:1px solid var(--dLine);border-radius:16px;padding:10px 12px;margin-bottom:10px;background:var(--dCream);}',
-    '.an-bond-dict-ex .an-bond-dict-f{direction:ltr;unicode-bidi:isolate;font-size:15px;font-weight:800;color:var(--dEm);}',
+    '.an-bond-dict-ex .an-bond-dict-f{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:15px;font-weight:800;color:var(--dEm);}',
     '.an-bond-dict-ex .an-bond-dict-why{font-size:12px;color:var(--dMuted);margin-top:6px;line-height:1.6;}',
     '.an-bond-dict-pr{border:1px solid var(--dLine);border-radius:16px;padding:12px;margin-bottom:12px;background:#fff;}',
     '.an-bond-dict-pr .an-bond-dict-f{direction:ltr;unicode-bidi:isolate;display:flex;align-items:center;',
