@@ -6,14 +6,14 @@ window.FIGURES = window.FIGURES || {};
 window.FIGURES["math"] = {
  "math:0:0": [
   {
-   "src": "assets/figures/math-drawings/math-0-0-01.png",
+   "src": "assets/figures/math-drawings/math-0-0-01.jpg",
    "caption": "رسمة توضيحية: قوانين الأسس الأربعة (قوة القوة، الضرب، القسمة، الأس السالب)",
    "source": "drawing"
   }
  ],
  "math:0:1": [
   {
-   "src": "assets/figures/math-drawings/math-0-1-01.png",
+   "src": "assets/figures/math-drawings/math-0-1-01.jpg",
    "caption": "رسمة توضيحية: حل المعادلة الأسية 2ˣ = 8 بكتابة الطرفين على نفس الأساس",
    "source": "drawing"
   }
@@ -25,7 +25,7 @@ window.FIGURES["math"] = {
    "source": "book"
   },
   {
-   "src": "assets/figures/math-drawings/math-1-0-01.png",
+   "src": "assets/figures/math-drawings/math-1-0-01.jpg",
    "caption": "رسمة توضيحية: القطع المكافئ للدالة y = x² − 4x + 3 ورأسه ومحور تماثله وأصفاره",
    "source": "drawing"
   }
@@ -37,28 +37,28 @@ window.FIGURES["math"] = {
    "source": "book"
   },
   {
-   "src": "assets/figures/math-drawings/math-1-1-01.png",
+   "src": "assets/figures/math-drawings/math-1-1-01.jpg",
    "caption": "رسمة توضيحية: أصفار دالة كثيرة الحدود كنقاط تقاطع المنحنى مع محور السينات",
    "source": "drawing"
   }
  ],
  "math:1:2": [
   {
-   "src": "assets/figures/math-drawings/math-1-2-01.png",
+   "src": "assets/figures/math-drawings/math-1-2-01.jpg",
    "caption": "رسمة توضيحية: الدالة النسبية f(x) = 1/(x−2) + 1 ومقاربيها الرأسي والأفقي",
    "source": "drawing"
   }
  ],
  "math:1:3": [
   {
-   "src": "assets/figures/math-drawings/math-1-3-01.png",
+   "src": "assets/figures/math-drawings/math-1-3-01.jpg",
    "caption": "رسمة توضيحية: المجال المشترك لدالتين كسريتين ونقطة تقاطعهما",
    "source": "drawing"
   }
  ],
  "math:1:4": [
   {
-   "src": "assets/figures/math-drawings/math-1-4-01.png",
+   "src": "assets/figures/math-drawings/math-1-4-01.jpg",
    "caption": "رسمة توضيحية: جمع كسرين جبريين بتوحيد المقام",
    "source": "drawing"
   }
@@ -70,7 +70,7 @@ window.FIGURES["math"] = {
    "source": "book"
   },
   {
-   "src": "assets/figures/math-drawings/math-2-0-01.png",
+   "src": "assets/figures/math-drawings/math-2-0-01.jpg",
    "caption": "رسمة توضيحية: تشابه المضلعات وتساوي نسب الأضلاع المتناظرة",
    "source": "drawing"
   }
@@ -82,14 +82,14 @@ window.FIGURES["math"] = {
    "source": "book"
   },
   {
-   "src": "assets/figures/math-drawings/math-2-1-01.png",
+   "src": "assets/figures/math-drawings/math-2-1-01.jpg",
    "caption": "رسمة توضيحية: تشابه المثلثات عند تساوي الزوايا المتناظرة",
    "source": "drawing"
   }
  ],
  "math:2:2": [
   {
-   "src": "assets/figures/math-drawings/math-2-2-01.png",
+   "src": "assets/figures/math-drawings/math-2-2-01.jpg",
    "caption": "رسمة توضيحية: التمدد من مركز التمدد بمعامل ٢",
    "source": "drawing"
   }
@@ -101,35 +101,35 @@ window.FIGURES["math"] = {
    "source": "book"
   },
   {
-   "src": "assets/figures/math-drawings/math-2-3-01.png",
+   "src": "assets/figures/math-drawings/math-2-3-01.jpg",
    "caption": "رسمة توضيحية: النسب المثلثية جا وجتا وظا في مثلث قائم الزاوية",
    "source": "drawing"
   }
  ],
  "math:2:4": [
   {
-   "src": "assets/figures/math-drawings/math-2-4-01.png",
+   "src": "assets/figures/math-drawings/math-2-4-01.jpg",
    "caption": "رسمة توضيحية: النسب المثلثية للزوايا الخاصة ٤٥° و ٣٠° و ٦٠°",
    "source": "drawing"
   }
  ],
  "math:2:5": [
   {
-   "src": "assets/figures/math-drawings/math-2-5-01.png",
+   "src": "assets/figures/math-drawings/math-2-5-01.jpg",
    "caption": "رسمة توضيحية: ميل المستقيمات المتوازية والمتعامدة",
    "source": "drawing"
   }
  ],
  "math:2:6": [
   {
-   "src": "assets/figures/math-drawings/math-2-6-01.png",
+   "src": "assets/figures/math-drawings/math-2-6-01.jpg",
    "caption": "رسمة توضيحية: معادلة الخط المستقيم y = m x + c والمقطع الصادي والميل",
    "source": "drawing"
   }
  ],
  "math:3:0": [
   {
-   "src": "assets/figures/math-drawings/math-3-0-01.png",
+   "src": "assets/figures/math-drawings/math-3-0-01.jpg",
    "caption": "رسمة توضيحية: مقاييس التشتت والانحراف عن المتوسط الحسابي",
    "source": "drawing"
   }

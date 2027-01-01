@@ -862,7 +862,7 @@
       type: 0, rx: 0, step: 0,
       playing: false, reduce: !!(mq && mq.matches),
       visible: true, stepStart: 0,
-      narr: null, audio: null, audioBase: 'assets/audio/science/', audioExt: 'mp3', beat: null,
+      narr: null, audio: null, audioBase: '', audioExt: 'mp3', beat: null,
       cur: { heat: 0, glow: 0, tint: 0, ppt: 0, bubbles: 0 },
       target: { heat: 0, glow: 0, tint: 0, ppt: 0, bubbles: 0 },
       pos: {}, to: {},
@@ -874,7 +874,7 @@
       cam: { x: 0.5, y: 0.5, z: 1, vx: 0, vy: 0, vz: 0, tx: 0.5, ty: 0.5, tz: 1, kick: 0 },
       a: {}, sc: {}, vel: {},
       sweep: 0, t: 0, roll: null, dust: null, prof: false,
-      build: null, buildT: 0, latSym: null, latA: 0, latT: 0, latPts: null,
+      build: null, buildT: 0, capText: '', capT: 1, capL: null, latSym: null, latA: 0, latT: 0, latPts: null,
       matA: 0, matT: 0, matC: null, matN: '', matU: [], owner: {}, z: {},
       dz: 0, dzT: 0, shake: 0, flash: 0, rays: null,
       spr: null, warm: null, band: null, bg0: null, bg1: null
@@ -931,6 +931,10 @@
 
     var cap = h('div', 'an-rx-cap', '');
     stage.appendChild(cap);
+    /* الكابشن بيترسم جوه الكانفس — العنصر ده للقراءة الآلية بس */
+    cap.style.display = 'none';
+    stage.setAttribute('data-fs-cap-inside', '1');
+    root.setAttribute('data-fs-cap-inside', '1');
     card.appendChild(stage);
 
     var ctrl = h('div', 'an-rx-ctrl');
@@ -1103,16 +1107,17 @@
     function fit() {
       var w = Math.round(cw.clientWidth || 0), h = 0;
       if (FS) {
-        /* ملء الشاشة: بنرسم على المقاس المتاح بالظبط (بكسل CSS) */
-        if (FS.w) w = Math.round(FS.w);
+        /* ملء الشاشة: العرض من الحاوية نفسها (لو أخدنا detail.width
+           بالظبط الكانفس بيطلع أوسع من الحاوية فيتقص)، والارتفاع من المتاح */
+        w = Math.round(cw.clientWidth || 0) || Math.round(FS.w || 0);
         /* المساحة المتاحة للمسرح = المتاح للملء ناقص كل واجهة الكارت
            (رأس، تابات، تعليق، أزرار، معادلة) — مش ناقص التعليق بس. */
-        var chrome = Math.max(0, Math.round(card.offsetHeight - stage.offsetHeight));
-        var capH = (cap && cap.offsetHeight) ? cap.offsetHeight : 61;
-        if (FS.h) h = Math.max(160, Math.round(FS.h) - chrome - capH - 12);
-        stage.style.height = h ? (h + capH) + 'px' : '';
+        var topIn = Math.max(0, Math.round(stage.offsetTop - card.offsetTop));
+        var below = Math.max(0, Math.round(card.offsetHeight - topIn - stage.offsetHeight));
+        if (FS.h) h = Math.max(180, Math.round(FS.h) - topIn - below - 8);
+        stage.style.height = h ? h + 'px' : '';
         cv.style.aspectRatio = 'auto';
-        cv.style.width = w ? w + 'px' : '100%';
+        cv.style.width = '100%';
       } else {
         stage.style.height = '';
         cv.style.aspectRatio = '';
@@ -1126,6 +1131,7 @@
       cv.height = Math.round(S.H * S.dpr);
       cv.style.height = S.H + 'px';
       ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+      S.capL = null;
       buildSprites();
       draw();
     }
@@ -1188,7 +1194,7 @@
 
       /* بناء الذرّة + الشبيكة + لون المادة */
       S.build = step.build ? { sym: step.build, id: step.build + '1' } : null;
-      S.buildT = 0;
+      S.buildT = step.build ? 0.3 : 0;   /* النواة باينة من أول فريم */
       if (step.lat) S.latSym = step.lat;
       S.latT = step.lat ? 1 : 0;
       if (snap) S.latA = S.latT;
@@ -1207,11 +1213,11 @@
       if (snap) { S.cam.x = cm.x; S.cam.y = cm.y; S.cam.z = cm.z; S.cam.vx = 0; S.cam.vy = 0; S.cam.vz = 0; }
       S.sweep = (snap || S.reduce) ? 0 : 1;
 
-      /* مسحة ضوء + كلام جديد بيدخل */
-      if (!snap && !S.reduce) {
-        cap.classList.add('swap');
-        requestAnimationFrame(function () { cap.classList.remove('swap'); });
-      }
+      /* مسحة ضوء + كلام جديد بيدخل (الكابشن بيترسم جوه الكانفس) */
+      S.capText = step.cap || '';
+      S.capT = (snap || S.reduce) ? 1 : 0;
+      S.capL = null;
+      cap.textContent = step.cap || '';
 
       /* أسماء النواتج */
       Object.keys(S.labels).forEach(function (k) { S.labels[k].target = 0; });
@@ -1451,6 +1457,7 @@
 
       /* بناء الذرّة واللون الحقيقي للمادة */
       if (S.build && !S.reduce) S.buildT += dt;
+      if (S.capT < 1) S.capT = Math.min(1, S.capT + dt * 4.5);
       if (!S.reduce) {
         S.dz += (S.dzT - S.dz) * (1 - Math.exp(-dt * 3.2));
         if (S.shake > 0.0004) S.shake *= Math.exp(-dt * 7); else S.shake = 0;
@@ -1604,7 +1611,55 @@
     function proj(ux, uy, uz) {
       var dz = (uz || 0) - S.dz;
       var sc = FOCAL / (FOCAL + dz);
-      return [(0.5 + (ux - 0.5) * sc) * S.W, (0.5 + (uy - 0.5) * sc) * S.H, sc];
+      var hd = Math.max(80, S.H - (capLayout().barH || 0));
+      return [(0.5 + (ux - 0.5) * sc) * S.W, (0.5 + (uy - 0.5) * sc) * hd, sc];
+    }
+
+    /* ------------------------ كابشن جوه الكانفس ------------------------
+       بار غامق في قاع المسرح، نص أبيض، التفاف تلقائي، واتجاه من اليمين.
+       ---------------------------------------------------------------- */
+    function capFont(fs) {
+      return '600 ' + fs + 'px "Segoe UI",Tahoma,"Cairo","Noto Naskh Arabic",sans-serif';
+    }
+    function capLayout() {
+      if (S.capL) return S.capL;
+      var W = S.W, txt = S.capText || '';
+      var fs = Math.max(11.5, Math.min(17, Math.round(W * 0.042 * 10) / 10));
+      var padX = Math.max(12, Math.round(W * 0.045));
+      var maxW = Math.max(60, W - padX * 2);
+      var lines = [], cur = '', i, t2;
+      ctx.save();
+      ctx.font = capFont(fs);
+      var words = txt.split(' ');
+      for (i = 0; i < words.length; i++) {
+        t2 = cur ? cur + ' ' + words[i] : words[i];
+        if (cur && ctx.measureText(t2).width > maxW) { lines.push(cur); cur = words[i]; }
+        else cur = t2;
+      }
+      if (cur) lines.push(cur);
+      ctx.restore();
+      var lh = fs * 1.52, padY = fs * 0.6;
+      S.capL = { fs: fs, lines: lines, lh: lh, padX: padX, padY: padY, barH: Math.round(lines.length * lh + padY * 2) };
+      return S.capL;
+    }
+    function drawCap() {
+      var L = capLayout();
+      if (!L.lines.length) return;
+      var W = S.W, H = S.H, a = Math.min(1, (S.capT || 0) / 0.25);
+      ctx.save();
+      ctx.globalAlpha = 0.9 * a;
+      ctx.fillStyle = '#04201a';
+      ctx.fillRect(0, H - L.barH, W, L.barH);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = '#f7f4ec';
+      ctx.font = capFont(L.fs);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (var i = 0; i < L.lines.length; i++) {
+        ctx.fillText(L.lines[i], W - L.padX, H - L.barH + L.padY + L.lh * (i + 0.5));
+      }
+      ctx.restore();
     }
 
     /* ----------------------------- الرسم ----------------------------- */
@@ -1851,6 +1906,9 @@
 
       /* ---------- شريحة لون المادة ---------- */
       if (S.matA > 0.02 && S.matN) drawMatChip(W, S.matN, S.matC, S.matA);
+
+      /* ---------- الكابشن جوه الكانفس ---------- */
+      drawCap();
     }
 
     /* ------------------------ الصوت والخط الزمني ------------------------

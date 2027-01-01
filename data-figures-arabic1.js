@@ -7,58 +7,58 @@
   window.FIGURES = window.FIGURES || {};
   Object.assign(window.FIGURES, {
   "arabic1:0:0": [
-    { "src": "assets/figures/arabic1/arabic1-0-0-1.png", "caption": "جدول أنواع المنادى وحكمه: مفرد العلم والنكرة المقصودة والمضاف وشبيهه والنكرة غير المقصودة (ص ٧)" },
-    { "src": "assets/figures/arabic1/arabic1-0-0-2.png", "caption": "نموذج لإعراب المنادى كلمةً كلمةً من سورة الانفطار (ص ١٠)" }
+    { "src": "assets/figures/arabic1/arabic1-0-0-1.jpg", "caption": "جدول أنواع المنادى وحكمه: مفرد العلم والنكرة المقصودة والمضاف وشبيهه والنكرة غير المقصودة (ص ٧)" },
+    { "src": "assets/figures/arabic1/arabic1-0-0-2.jpg", "caption": "نموذج لإعراب المنادى كلمةً كلمةً من سورة الانفطار (ص ١٠)" }
   ],
   "arabic1:0:1": [
-    { "src": "assets/figures/arabic1/arabic1-0-1-1.png", "caption": "جدول حروف الجر ومعانيها مع أمثلتها من الكتاب (ص ١٤)" },
-    { "src": "assets/figures/arabic1/arabic1-0-1-2.png", "caption": "نموذج لإعراب الاسم المجرور بحرف الجر (ص ١٥)" }
+    { "src": "assets/figures/arabic1/arabic1-0-1-1.jpg", "caption": "جدول حروف الجر ومعانيها مع أمثلتها من الكتاب (ص ١٤)" },
+    { "src": "assets/figures/arabic1/arabic1-0-1-2.jpg", "caption": "نموذج لإعراب الاسم المجرور بحرف الجر (ص ١٥)" }
   ],
   "arabic1:0:2": [
-    { "src": "assets/figures/arabic1/arabic1-0-2-1.png", "caption": "جدول الجر بالمضاف: المجموعات والأمثلة وملاحظات الإضافة (ص ١٨)" },
-    { "src": "assets/figures/arabic1/arabic1-0-2-2.png", "caption": "نموذج لإعراب المضاف إليه (ص ١٩)" }
+    { "src": "assets/figures/arabic1/arabic1-0-2-1.jpg", "caption": "جدول الجر بالمضاف: المجموعات والأمثلة وملاحظات الإضافة (ص ١٨)" },
+    { "src": "assets/figures/arabic1/arabic1-0-2-2.jpg", "caption": "نموذج لإعراب المضاف إليه (ص ١٩)" }
   ],
   "arabic1:0:3": [
-    { "src": "assets/figures/arabic1/arabic1-0-3-1.png", "caption": "جدول أدوات النصب ومعانيها وأمثلتها (ص ٢٢)" },
-    { "src": "assets/figures/arabic1/arabic1-0-3-2.png", "caption": "نموذج لإعراب الفعل المضارع المنصوب (ص ٢٥)" },
-    { "src": "assets/figures/arabic1/arabic1-0-3-3.png", "caption": "(أن) الظاهرة و(أن) المضمرة بعد لام التعليل (ص ٢٨)" }
+    { "src": "assets/figures/arabic1/arabic1-0-3-1.jpg", "caption": "جدول أدوات النصب ومعانيها وأمثلتها (ص ٢٢)" },
+    { "src": "assets/figures/arabic1/arabic1-0-3-2.jpg", "caption": "نموذج لإعراب الفعل المضارع المنصوب (ص ٢٥)" },
+    { "src": "assets/figures/arabic1/arabic1-0-3-3.jpg", "caption": "(أن) الظاهرة و(أن) المضمرة بعد لام التعليل (ص ٢٨)" }
   ],
   "arabic1:0:4": [
-    { "src": "assets/figures/arabic1/arabic1-0-4-1.png", "caption": "جدول أدوات الجزم ومعانيها وأمثلتها (ص ٤٠)" },
-    { "src": "assets/figures/arabic1/arabic1-0-4-2.png", "caption": "أدوات الجزم والشرط: إذما وإن (ص ٤٦)" },
-    { "src": "assets/figures/arabic1/arabic1-0-4-3.png", "caption": "نموذج لإعراب أسلوب الشرط (ص ٥٠)" }
+    { "src": "assets/figures/arabic1/arabic1-0-4-1.jpg", "caption": "جدول أدوات الجزم ومعانيها وأمثلتها (ص ٤٠)" },
+    { "src": "assets/figures/arabic1/arabic1-0-4-2.jpg", "caption": "أدوات الجزم والشرط: إذما وإن (ص ٤٦)" },
+    { "src": "assets/figures/arabic1/arabic1-0-4-3.jpg", "caption": "نموذج لإعراب أسلوب الشرط (ص ٥٠)" }
   ],
   "arabic1:1:0": [
     { "src": "assets/figures/arabic1/arabic1-1-0-1.svg", "caption": "رسمة توضيحية لمواضع همزة الوصل في الحروف والأسماء والأفعال (ليست من الكتاب)" }
   ],
   "arabic1:1:1": [
-    { "src": "assets/figures/arabic1/arabic1-1-1-1.png", "caption": "جدول التمييز بين همزة القطع وهمزة الوصل وسبب كل منهما (ص ٦٠)" },
-    { "src": "assets/figures/arabic1/arabic1-1-1-2.png", "caption": "تكملة مواضع همزة القطع في الأسماء والأفعال والحروف (ص ٦١)" }
+    { "src": "assets/figures/arabic1/arabic1-1-1-1.jpg", "caption": "جدول التمييز بين همزة القطع وهمزة الوصل وسبب كل منهما (ص ٦٠)" },
+    { "src": "assets/figures/arabic1/arabic1-1-1-2.jpg", "caption": "تكملة مواضع همزة القطع في الأسماء والأفعال والحروف (ص ٦١)" }
   ],
   "arabic1:1:2": [
-    { "src": "assets/figures/arabic1/arabic1-1-2-1.png", "caption": "جدول مصادر الثلاثي: السماعي والقياسي وأسباب كل منهما (ص ٦٥)" },
+    { "src": "assets/figures/arabic1/arabic1-1-2-1.jpg", "caption": "جدول مصادر الثلاثي: السماعي والقياسي وأسباب كل منهما (ص ٦٥)" },
     { "src": "assets/figures/arabic1/arabic1-1-2-2.svg", "caption": "رسمة توضيحية تجمع أوزان مصادر الثلاثي القياسية بحسب معنى الفعل ولزومه (ليست من الكتاب)" }
   ],
   "arabic1:1:3": [
-    { "src": "assets/figures/arabic1/arabic1-1-3-1.png", "caption": "أوزان مصادر الرباعي والملاحظات على كل وزن (ص ٧٠)" },
-    { "src": "assets/figures/arabic1/arabic1-1-3-2.png", "caption": "تكملة أوزان مصادر الرباعي في المعتل والمهموز (ص ٧١)" }
+    { "src": "assets/figures/arabic1/arabic1-1-3-1.jpg", "caption": "أوزان مصادر الرباعي والملاحظات على كل وزن (ص ٧٠)" },
+    { "src": "assets/figures/arabic1/arabic1-1-3-2.jpg", "caption": "تكملة أوزان مصادر الرباعي في المعتل والمهموز (ص ٧١)" }
   ],
   "arabic1:1:4": [
-    { "src": "assets/figures/arabic1/arabic1-1-4-1.png", "caption": "أوزان مصادر الخماسي والسداسي وما يحدث في الكلمة من تغيير (ص ٧٦)" }
+    { "src": "assets/figures/arabic1/arabic1-1-4-1.jpg", "caption": "أوزان مصادر الخماسي والسداسي وما يحدث في الكلمة من تغيير (ص ٧٦)" }
   ],
   "arabic1:1:5": [
-    { "src": "assets/figures/arabic1/arabic1-1-5-1.png", "caption": "أوزان المصدر الميمي وسبب مجيء المصدر على كل وزن (ص ٨٢)" }
+    { "src": "assets/figures/arabic1/arabic1-1-5-1.jpg", "caption": "أوزان المصدر الميمي وسبب مجيء المصدر على كل وزن (ص ٨٢)" }
   ],
   "arabic1:1:6": [
     { "src": "assets/figures/arabic1/arabic1-1-6-1.svg", "caption": "رسمة توضيحية لصناعة المصدر الصناعي والفرق بينه وبين المصدر الميمي (ليست من الكتاب)" }
   ],
   "arabic1:1:7": [
-    { "src": "assets/figures/arabic1/arabic1-1-7-1.png", "caption": "اسم المرة على وزن فَعْلة وأسباب مجيئه عليه (ص ٩٠)" },
-    { "src": "assets/figures/arabic1/arabic1-1-7-2.png", "caption": "اسم الهيئة على وزن فِعْلة وأسباب مجيئه عليه (ص ٩١)" }
+    { "src": "assets/figures/arabic1/arabic1-1-7-1.jpg", "caption": "اسم المرة على وزن فَعْلة وأسباب مجيئه عليه (ص ٩٠)" },
+    { "src": "assets/figures/arabic1/arabic1-1-7-2.jpg", "caption": "اسم الهيئة على وزن فِعْلة وأسباب مجيئه عليه (ص ٩١)" }
   ],
   "arabic1:1:9": [
-    { "src": "assets/figures/arabic1/arabic1-1-9-1.png", "caption": "الكشف في المعجم: ما يحدث للكلمة للوصول إلى مادتها (ص ٩٧)" },
-    { "src": "assets/figures/arabic1/arabic1-1-9-2.png", "caption": "تكملة أمثلة الكشف في المعاجم: القلب والحذف (ص ٩٨)" }
+    { "src": "assets/figures/arabic1/arabic1-1-9-1.jpg", "caption": "الكشف في المعجم: ما يحدث للكلمة للوصول إلى مادتها (ص ٩٧)" },
+    { "src": "assets/figures/arabic1/arabic1-1-9-2.jpg", "caption": "تكملة أمثلة الكشف في المعاجم: القلب والحذف (ص ٩٨)" }
   ]
   });
 })();

@@ -81,6 +81,7 @@
     };
   })();
   var AUDIO_BASE = 'assets/audio/atom/';
+  var NARR_EL = 'Mg';   /* الشرح مكتوب لعنصر الماغنسيوم — الاسم والرمز والعدد لازم يطابقوه */
 
   function E(sym) {
     for (var i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].sym === sym) return ELEMENTS[i];
@@ -256,7 +257,7 @@
     var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
     this.S = {
-      el: E('Na'),
+      el: E(NARR_EL),
       t0: 0, elapsed: 0, paused: false, done: false, reduced: !!(mq && mq.matches),
       sel: null, selAt: 0, visible: true, raf: null, lastDraw: 0, list: []
     };
@@ -371,7 +372,7 @@
       }, { threshold: 0.05 }).observe(cv);
     }
     this.resize();
-    this.select('Na');
+    this.select(NARR_EL);
   }
 
   Atom.prototype.applySize = function (w, h, dprCap) {
@@ -449,11 +450,13 @@
     S.t0 = (window.performance ? performance.now() : Date.now());
     S.playT0 = S.t0;
     S.beat = 0;
-    S.capId = NARR[0].id;
+    S.narr = (sym === NARR_EL);
+    S.capId = S.narr ? NARR[0].id : '';
     S.finished = false;
     S.elapsed = 0;
     this.start();
-    this.playFrom(0);
+    if (S.narr) this.playFrom(0);
+    else { this.pauseAudio(); S.playT0 = (window.performance ? performance.now() : Date.now()); }
     this.chrome();
   };
 
@@ -577,8 +580,10 @@
       if (!S.reduced && tl > TL.clusterFrom + 200 && !S.sel && S.cam.tz > 0.6) S.cam.tz = 0.5;
 
       /* الكابشن = جملة الصوت الحالية */
-      var bi = self.beatAt(tl);
-      if (bi !== S.beat) { S.beat = bi; S.capId = NARR[bi].id; S.sel = null; }
+      if (S.narr) {
+        var bi = self.beatAt(tl);
+        if (bi !== S.beat) { S.beat = bi; S.capId = NARR[bi].id; S.sel = null; }
+      }
       self.draw();
       self.caption();
       if (tl >= TL.total) { self.stop(); self.pauseAudio(); S.finished = true; return; }
@@ -708,7 +713,10 @@
     for (var s = 0; s < g.radii.length; s++) {
       ctx.beginPath();
       ctx.arc(g.cx, g.cy, g.radii[s], 0, Math.PI * 2);
-      ctx.strokeStyle = (s === activeShell && !S.done) ? 'rgba(239,220,166,.85)' : 'rgba(196,214,205,.28)';
+      var ringCol = 'rgba(196,214,205,.28)';
+      var prr = PRODUCT[e.sym];
+      if (prr && S.morph > 0) ringCol = 'rgba(' + prr.c + ',' + (0.28 + 0.55 * S.morph).toFixed(3) + ')';
+      ctx.strokeStyle = (s === activeShell && !S.done) ? 'rgba(239,220,166,.85)' : ringCol;
       ctx.lineWidth = (s === activeShell && !S.done) ? 1.7 : 1.1;
       ctx.stroke();
       var la = -Math.PI * 0.68;
@@ -780,36 +788,38 @@
         ctx.stroke();
       }
     }
-    /* عنقود الذرات: شبيكة منتظمة من كرات متوهجة (بدون نواة/إلكترونات — الذرة البعيدة تُرى كرة) */
+    /* بودرة بيضا بتتطاير وتستقر — مسحوق أكسيد الماغنسيوم (ص١٧) */
     if (S.done && !S.reduced) {
-      var ca = clamp((S.fx || 0) / 700, 0, 1);
+      var ca = clamp((S.fx || 0) / 900, 0, 1);
       if (ca > 0.01) {
         var pr = PRODUCT[e.sym];
-        var kk = pr ? (S.morph || 0) * pr.k : 0;
-        var R0 = g.radii[g.radii.length - 1];
-        var dd0 = R0 * 0.55, sr = R0 * 0.085;
-        var baseC = kk > 0 ? mix('150,190,170', pr.c, kk) : '150,190,170';
-        ctx.globalAlpha = cam.alpha * ca * 0.95;
-        for (var gi = -7; gi <= 7; gi++) {
-          for (var gj = -7; gj <= 7; gj++) {
-            if (!gi && !gj) continue;
-            var px = dd0 * (gi + gj * 0.5), py = dd0 * gj * 0.866;
-            var dist = Math.sqrt(px * px + py * py);
-            if (dist > R0 * 3.4 || dist < R0 * 1.05) continue;
-            var sx = g.cx + px, sy = g.cy + py;
-            ctx.beginPath();
-            ctx.arc(sx, sy, sr * 1.7, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(' + baseC + ',.10)';
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(' + baseC + ',.90)';
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(sx - sr * 0.30, sy - sr * 0.34, sr * 0.50, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,' + (0.28 + 0.40 * kk).toFixed(2) + ')';
-            ctx.fill();
+        var kk2 = pr ? (S.morph || 0) * pr.k : 0;
+        if (!S.powder) {
+          var rnd2 = rngFor('powder'), pz = [], pi;
+          for (pi = 0; pi < 110; pi++) {
+            var ang2 = rnd2() * Math.PI * 2;
+            var rr2 = 0.25 + rnd2() * 1.15;
+            pz.push({ a: ang2, r: rr2, s: 0.9 + rnd2() * 1.9,
+              ph: rnd2() * Math.PI * 2, sp: 0.35 + rnd2() * 0.9, y: rnd2() * 0.3 });
           }
+          S.powder = pz;
+        }
+        var R0b = g.radii[g.radii.length - 1];
+        var t2 = (S.fx || 0) / 1000;
+        ctx.globalAlpha = cam.alpha;
+        for (var q2 = 0; q2 < S.powder.length; q2++) {
+          var P = S.powder[q2];
+          var grow = Math.min(1, (S.fx || 0) / (900 * P.sp));
+          var rad2 = R0b * (0.35 + P.r * 0.95) * (0.55 + 0.45 * grow);
+          var sway = Math.sin(t2 * 0.9 + P.ph) * R0b * 0.06;
+          var px2 = g.cx + Math.cos(P.a) * rad2 + sway;
+          var py2 = g.cy + Math.sin(P.a) * rad2 - (P.y + t2 * 0.05 * P.sp) * R0b * 0.5;
+          var alpha2 = 0.20 + 0.55 * grow;
+          ctx.beginPath();
+          ctx.arc(px2, py2, P.s, 0, Math.PI * 2);
+          ctx.fillStyle = kk2 > 0 ? 'rgba(' + pr.c + ',' + (alpha2 * (0.35 + 0.65 * kk2)).toFixed(3) + ')'
+            : 'rgba(196,214,205,' + (alpha2 * 0.55).toFixed(3) + ')';
+          ctx.fill();
         }
         ctx.globalAlpha = 1;
       }
@@ -885,7 +895,7 @@
       var ord = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس'][S.sel.s] || '';
       txt = 'الإلكترون اللي دوست عليه في مدار <b>' + sn + '</b> — ' + ord +
         ' مدار من الداخل، وفيه <b>' + plEl(S.sel.n) + '</b>.';
-    } else if (S.capId) {
+    } else if (S.narr && S.capId) {
       var bt = null, bi;
       for (bi = 0; bi < NARR.length; bi++) if (NARR[bi].id === S.capId) bt = NARR[bi];
       txt = bt ? bt.text : '';
