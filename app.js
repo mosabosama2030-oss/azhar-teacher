@@ -1516,9 +1516,8 @@
     } catch (e) {}
 
     /* ودجت المعمل التفاعلي للدرس (ملفات widget-*.js) — بيركّب نفسه جوه صفحة الدرس */
-    /* ودجت المعادلات بيتحط جوه درس التفاعلات (science:0:0) جنب ودجت الدرس */
     var page = (window.AzharScience && AzharScience.lessons && AzharScience.lessons[key]) || null;
-    var extraWidgets = (key === "science:0:0" && !page) ? ["widget-equations"] : (key === "science:0:1" ? ["widget-science-0-1-lab"] : []);
+    var extraWidgets = (key === "science:0:1") ? ["widget-science-0-1-lab"] : [];
     var widgetId = (page && page.widget) || ("widget-" + String(key).replace(/:/g, "-"));
     var hasWidget = false;
     try { hasWidget = !!(window.AzharScience && window.AzharScience.widgets && window.AzharScience.widgets[widgetId]); } catch (e) {}
