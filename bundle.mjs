@@ -30,15 +30,19 @@ function unpackAssets() {
       (parts[path] = parts[path] || []).push(line.slice(i + 1).trim());
     }
   }
-  let written = 0;
+  let written = 0, forced = 0;
   for (const [p, list] of Object.entries(parts)) {
-    const out = join(root, p);
-    if (existsSync(out)) continue;
+    /* _replace/ يعني «ده بديل مقصود»: بيتكتب دايمًا فوق اللي قبله، لأن الحزم
+       القديمة بتفك الأول ومفيش طريقة تانية تغيّر صورة موجودة في حزمة قديمة. */
+    const force = p.startsWith("_replace/");
+    const rel = force ? p.slice("_replace/".length) : p;
+    const out = join(root, rel);
+    if (!force && existsSync(out)) continue;
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, Buffer.from(list.join(""), "base64"));
-    written++;
+    if (force) forced++; else written++;
   }
-  console.log("assets: unpacked", written, "files from", packs.length, "packs");
+  console.log("assets: unpacked", written, "files from", packs.length, "packs" + (forced ? " (+" + forced + " replacements)" : ""));
 }
 unpackAssets();
 
