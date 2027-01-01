@@ -1532,7 +1532,7 @@
       "science:0:1": ["lab-matter", "lab-decomposition"],
       "science:1:0": ["lab-electricity"],
       "science:2:0": ["lab-genetics"],
-      "science:3:0": ["lab-geology"]
+      "science:3:0": ["lab-geology", "lab-strata"]
     })[key] || [];
     if (extraLabs.length) {
       body += '<h3 style="margin:26px 0 10px;font-size:17px;color:#efdca6">معمل الدرس</h3>';

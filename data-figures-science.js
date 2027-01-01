@@ -466,11 +466,19 @@ window.FIGURES["science"] = {
  "science:3:0": [
   {
    "src": "assets/figures/science/science-3-0-01.jpg",
-   "caption": "شكل (١): آثار أقدام محفوظة في الصخور"
+   "caption": "شكل (١): آثار أقدام"
   },
   {
    "src": "assets/figures/science/science-3-0-02.jpg",
-   "caption": "شكل (٢): أنواع الحفريات — في الرواسب وفي الجليد وفي الكهرمان"
+   "caption": "شكل (٢): الحفريات في أوساط مختلفة"
+  },
+  {
+   "src": "assets/figures/science/science-3-0-19.jpg",
+   "caption": "شكل (٣): حفريات جسم الكائن"
+  },
+  {
+   "src": "assets/figures/science/science-3-0-20.jpg",
+   "caption": "شكل (٤): حفريات الأثر"
   },
   {
    "src": "assets/figures/science/science-3-0-03.jpg",
@@ -486,7 +494,7 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-3-0-06.jpg",
-   "caption": "شكل (٨): نشاط صب حفرية"
+   "caption": "شكل (٨): صنع نموذج لحفرية"
   },
   {
    "src": "assets/figures/science/science-3-0-07.jpg",
@@ -494,35 +502,43 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-3-0-08.jpg",
-   "caption": "شكل (١٠): متحف الحفريات"
+   "caption": "شكل (١٠): المتحف الجيولوجي بالقاهرة"
   },
   {
-   "src": "assets/figures/science/science-3-0-09.jpg",
+   "src": "assets/figures/science/science-3-0-21.jpg",
    "caption": "شكل (١١): السجل الحفري يساعد في تتبع تطور الحياة"
   },
   {
-   "src": "assets/figures/science/science-3-0-10.jpg",
+   "src": "assets/figures/science/science-3-0-09.jpg",
    "caption": "شكل (١٢): الانقراض الجماعي"
   },
   {
-   "src": "assets/figures/science/science-3-0-11.jpg",
-   "caption": "شكل (١٣): صلة تطورية بين الفيل الآسيوي والماموث"
+   "src": "assets/figures/science/science-3-0-22.jpg",
+   "caption": "شكل (١٣): الروابط التطورية بين الفيل الآسيوي والماموث"
   },
   {
-   "src": "assets/figures/science/science-3-0-12.jpg",
+   "src": "assets/figures/science/science-3-0-11.jpg",
    "caption": "شكل (١٤): وادي الحيتان"
   },
   {
-   "src": "assets/figures/science/science-3-0-13.jpg",
+   "src": "assets/figures/science/science-3-0-12.jpg",
    "caption": "شكل (١٥): الغابة المتحجرة"
   },
   {
-   "src": "assets/figures/science/science-3-0-14.jpg",
+   "src": "assets/figures/science/science-3-0-13.jpg",
    "caption": "شكل (١٦): تنوع أشكال الحياة"
   },
   {
-   "src": "assets/figures/science/science-3-0-15.jpg",
+   "src": "assets/figures/science/science-3-0-14.jpg",
    "caption": "شكل (١٧): زواحف بحرية منقرضة"
+  },
+  {
+   "src": "assets/figures/science/science-3-0-15.jpg",
+   "caption": "شكل (١٨): الانعزال الجغرافي"
+  },
+  {
+   "src": "assets/figures/science/science-3-0-23.jpg",
+   "caption": "شكل (١٩): الانعزال الجغرافي وتنوع أشكال الحياة عبر الزمن"
   },
   {
    "src": "assets/figures/science/science-3-0-16.jpg",
@@ -530,11 +546,19 @@ window.FIGURES["science"] = {
   },
   {
    "src": "assets/figures/science/science-3-0-17.jpg",
-   "caption": "شكل (٢١): الجناح في التيروصور والخفاش"
+   "caption": "شكل (٢١): الجناح في التيروصور والخفاش والفراشة"
+  },
+  {
+   "src": "assets/figures/science/science-3-0-24.jpg",
+   "caption": "شكل (٢٢): التركيب الداخلي للجناح في التيروصور والخفاش والفراشة"
   },
   {
    "src": "assets/figures/science/science-3-0-18.jpg",
-   "caption": "شكل (٢٣): التيوبودا المنقرض"
+   "caption": "شكل (٢٣): الثيروبودا المنقرض"
+  },
+  {
+   "src": "assets/figures/science/science-3-0-25.jpg",
+   "caption": "شكل (٢٤): الأركيوبتركس المنقرض"
   }
  ],
  "science:3:1": [
