@@ -88,9 +88,43 @@
   var store = loadStore();
 
   /* ---------- قراءة النماذج ---------- */
+  /* أوراق العلوم: data-science-papers.js بيجي بشكله هو (أقسام فيها بنود على طول،
+     من غير items ← parts)، فبنحوّله لشكل MODEL_PAPERS هنا بدل ما نعدّل ملف البيانات.
+     الاختيار والصح/خطأ الاتنين بيتعرضوا كاختيار من متعدد لأن بند الصح/خطأ في الملف
+     أصلاً فيه options = [صواب، خطأ] وanswer بالفهرس، فمفيش أي تخمين في التحويل. */
+  function sciencePapers() {
+    var sp = window.SCIENCE_PAPERS;
+    if (!sp || !sp.papers || !sp.papers.length) return [];
+    return sp.papers.map(function (p) {
+      var sections = (p.sections || []).map(function (s) {
+        var items = (s.items || []).map(function (it, i) {
+          var part;
+          if (it.options && it.options.length) {
+            part = { type: "mcq", items: [{ q: it.q, options: it.options, answer: it.answer, key: it.explain || "", keyPage: it.page || "" }] };
+          } else {
+            part = { type: "essay", q: it.q, key: it.model || "", keyPage: it.page || "" };
+          }
+          return { n: i + 1, page: it.page || "", parts: [part] };
+        });
+        return { title: s.title || "", items: items };
+      });
+      return {
+        id: p.id,
+        label: p.label || p.id,
+        paperTitleAsPrinted: p.title || "",
+        stamp: "ورقة تدريب",
+        pages: "",
+        minutes: p.minutes || 90,
+        source: p.source || sp.source || "",
+        note: sp.note || "",
+        sections: sections
+      };
+    });
+  }
   function papers() {
     var p = window.MODEL_PAPERS;
-    return (p && p.length) ? p : [];
+    var all = (p && p.length) ? p.slice() : [];
+    return all.concat(sciencePapers());
   }
   function paperById(id) {
     var all = papers();
